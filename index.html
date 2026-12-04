@@ -1,0 +1,3079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRAVEBITE — Bite Into Happiness</title>
+<meta name="description" content="CRAVEBITE — freshly baked donuts, cookies, burgers and sweet treats. Bite into happiness." />
+<meta name="theme-color" content="#FF5FA2" />
+
+<!-- ============ FAVICON ============ -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='19' fill='none' stroke='%23FF5FA2' stroke-width='18'/%3E%3Ccircle cx='32' cy='34' r='9' fill='%23FFF7FA'/%3E%3C/svg%3E" />
+
+<!-- ============ FONTS ============ -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- ============ ICONS ============ -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS
+   ========================================================================== */
+:root{
+  --white:#FFFFFF;
+  --off:#FFF7FA;
+  --pink:#FF5FA2;
+  --pink-light:#FFD6E7;
+  --pink-deep:#E0357F;
+  --black:#111111;
+
+  --font-h:'Fredoka', system-ui, sans-serif;
+  --font-b:'Poppins', system-ui, sans-serif;
+
+  --r-sm:14px;
+  --r-md:22px;
+  --r-lg:32px;
+  --r-pill:999px;
+  --sh-sm:0 6px 18px rgba(17,17,17,.06);
+  --sh-md:0 18px 40px rgba(17,17,17,.08);
+  --sh-lg:0 30px 70px rgba(224,53,127,.20);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-bounce:cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ==========================================================================
+   2. RESET & BASE
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{
+  font-family:var(--font-b);
+  font-size:16px;
+  line-height:1.65;
+  color:var(--black);
+  background:var(--white);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  cursor:auto; 
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul,ol{list-style:none}
+h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+::selection{background:var(--pink);color:#fff}
+
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--off)}
+::-webkit-scrollbar-thumb{background:var(--pink-light);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--pink)}
+
+/* ==========================================================================
+   3. LAYOUT HELPERS
+   ========================================================================== */
+.container{
+  width:100%;
+  max-width:1280px;
+  margin-inline:auto;
+  padding-inline:22px;
+}
+.section{padding:88px 0;position:relative}
+.section--off{background:var(--off)}
+.section--pink{background:var(--pink)}
+.section--black{background:var(--black);color:#fff}
+
+.section-head{margin-bottom:52px;max-width:720px}
+.section-head--center{margin-inline:auto;text-align:center}
+.section-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--pink);background:var(--pink-light);
+  padding:7px 16px;border-radius:var(--r-pill);margin-bottom:16px;
+}
+.section-label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.section-title{font-size:clamp(2rem,5vw,3.4rem);font-weight:700}
+.section-title span{color:var(--pink)}
+.section-sub{margin-top:16px;color:#6b6b6b;font-size:1.02rem;max-width:560px}
+.section--black .section-sub{color:#b9b9b9}
+.section--pink .section-sub{color:#fff;opacity:.9}
+.section-head--center .section-sub{margin-inline:auto}
+
+/* ==========================================================================
+   4. BUTTONS
+   ========================================================================== */
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 32px;border-radius:var(--r-pill);
+  font-family:var(--font-b);font-weight:600;font-size:.95rem;
+  line-height:1;white-space:nowrap;
+  transition:transform .35s var(--ease-bounce), box-shadow .35s var(--ease), background .3s, color .3s, border-color .3s;
+  will-change:transform;
+}
+.btn:hover{transform:translateY(-3px) scale(1.035)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn i{font-size:.9em}
+
+.btn--dark{background:var(--black);color:#fff;box-shadow:0 12px 28px rgba(17,17,17,.22)}
+.btn--dark:hover{background:#000;box-shadow:0 18px 36px rgba(17,17,17,.3)}
+
+.btn--pink{background:var(--pink);color:#fff;box-shadow:0 12px 28px rgba(255,95,162,.35)}
+.btn--pink:hover{background:var(--pink-deep);box-shadow:0 18px 38px rgba(224,53,127,.4)}
+
+.btn--outline{background:transparent;color:var(--pink);border:2px solid var(--pink)}
+.btn--outline:hover{background:var(--pink);color:#fff}
+
+.btn--white{background:#fff;color:var(--black);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.btn--white:hover{background:var(--off)}
+
+.btn--sm{padding:12px 24px;font-size:.85rem}
+
+.ripple{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:rgba(255,255,255,.55);
+  transform:scale(0);animation:rippleAnim .7s ease-out forwards;
+}
+.btn--outline .ripple{background:rgba(255,95,162,.35)}
+@keyframes rippleAnim{to{transform:scale(2.6);opacity:0}}
+
+/* ==========================================================================
+   5. PRELOADER
+   ========================================================================== */
+#loader{
+  position:fixed;inset:0;z-index:100000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  background:var(--off);
+  transition:opacity .7s var(--ease), visibility .7s;
+}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-donut{width:96px;height:96px;animation:loaderSpin 1.4s var(--ease) infinite}
+@keyframes loaderSpin{
+  0%{transform:rotate(0) scale(1)}
+  50%{transform:rotate(180deg) scale(1.12)}
+  100%{transform:rotate(360deg) scale(1)}
+}
+.loader-logo{font-family:var(--font-h);font-size:1.6rem;font-weight:700;letter-spacing:.04em}
+.loader-logo .crave{color:var(--black)}
+.loader-logo .bite{color:var(--pink)}
+.loader-bar{width:min(260px,60vw);height:8px;border-radius:99px;background:var(--pink-light);overflow:hidden}
+.loader-bar span{display:block;height:100%;width:0%;border-radius:99px;background:var(--pink);transition:width .25s linear}
+.loader-hint{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:#b39aa6}
+
+/* ==========================================================================
+   6. SCROLL PROGRESS
+   ========================================================================== */
+#scrollProgress{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--pink),var(--pink-deep));
+  z-index:10000;border-radius:0 4px 4px 0;
+  transition:width .08s linear;
+}
+
+/* ==========================================================================
+   7. HEADER (Redesigned - Glassmorphic & Elegant)
+   ========================================================================== */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  padding:18px 0;
+  background:transparent;
+  transition:background .45s var(--ease), box-shadow .45s var(--ease), padding .45s var(--ease), backdrop-filter .45s;
+}
+.site-header.scrolled{
+  padding:8px 0;
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 10px 34px rgba(17,17,17,.09);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-mark{width:42px;height:42px;flex-shrink:0;transition:transform .5s var(--ease-bounce)}
+.logo:hover .logo-mark{transform:rotate(-18deg) scale(1.08)}
+.logo-text{
+  font-family:var(--font-h);font-weight:700;font-size:1.32rem;
+  letter-spacing:.01em;line-height:1;
+}
+.logo-text .crave{color:var(--black)}
+.logo-text .bite{color:var(--pink)}
+
+.nav{display:none}
+.nav ul{display:flex;align-items:center;gap:30px}
+.nav a{
+  position:relative;font-size:.9rem;font-weight:500;color:var(--black);
+  padding:4px 0;transition:color .3s;
+}
+.nav a::after{
+  content:'';position:absolute;left:0;bottom:-2px;height:2.5px;width:0;
+  background:var(--pink);border-radius:99px;transition:width .38s var(--ease);
+}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.nav a:hover{color:var(--pink)}
+
+.header-actions{display:flex;align-items:center;gap:12px}
+.cart-btn{
+  position:relative;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.7);
+  border:1.5px solid rgba(17,17,17,.07);
+  transition:background .3s, transform .35s var(--ease-bounce), border-color .3s;
+}
+.cart-btn:hover{background:var(--pink-light);transform:translateY(-2px) scale(1.06);border-color:var(--pink-light)}
+.cart-count{
+  position:absolute;top:-4px;right:-5px;
+  min-width:21px;height:21px;padding:0 5px;border-radius:99px;
+  background:var(--pink);color:#fff;
+  font-size:.68rem;font-weight:600;line-height:21px;text-align:center;
+  box-shadow:0 4px 12px rgba(255,95,162,.5);
+}
+.cart-count.bump{animation:badgeBump .6s var(--ease-bounce)}
+@keyframes badgeBump{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.55) rotate(-10deg)}
+  70%{transform:scale(.9)}
+  100%{transform:scale(1)}
+}
+.header-actions .btn--dark{display:none}
+
+.hamburger{
+  width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;gap:5px;
+  background:var(--black);flex-shrink:0;
+}
+.hamburger span{
+  display:block;width:19px;height:2.2px;border-radius:99px;background:#fff;
+  transition:transform .4s var(--ease), opacity .3s;
+}
+.hamburger.active span:nth-child(1){transform:translateY(7.2px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7.2px) rotate(-45deg)}
+
+/* ==========================================================================
+   8. MOBILE MENU
+   ========================================================================== */
+.mobile-menu{
+  position:fixed;inset:0;z-index:950;
+  background:var(--pink);
+  transform:translateX(100%);
+  transition:transform .65s var(--ease);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:100px 32px 48px;
+  overflow-y:auto;
+}
+.mobile-menu.open{transform:translateX(0)}
+.mm-close{
+  position:absolute;top:22px;right:22px;
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,.22);color:#fff;font-size:1.2rem;
+  display:grid;place-items:center;transition:background .3s, transform .4s var(--ease-bounce);
+}
+.mm-close:hover{background:rgba(255,255,255,.4);transform:rotate(90deg)}
+.mobile-menu ul{display:flex;flex-direction:column;gap:4px;margin-bottom:34px}
+.mobile-menu li{overflow:hidden}
+.mobile-menu a.mm-link{
+  display:block;
+  font-family:var(--font-h);font-weight:600;
+  font-size:clamp(2rem,9vw,2.9rem);
+  color:#fff;line-height:1.35;
+  transform:translateY(110%);
+  transition:transform .6s var(--ease), color .3s;
+}
+.mobile-menu.open a.mm-link{transform:translateY(0)}
+.mobile-menu a.mm-link:hover{color:var(--black)}
+.mobile-menu .btn{opacity:0;transform:translateY(20px);transition:all .5s var(--ease) .5s}
+.mobile-menu.open .btn{opacity:1;transform:translateY(0)}
+.mm-foot{margin-top:26px;color:#fff;opacity:.85;font-size:.85rem;letter-spacing:.05em}
+
+/* ==========================================================================
+   9. HERO SECTION (New 3D Scene)
+   ========================================================================== */
+.hero{
+  position:relative;
+  height:100vh;height:100svh;
+  min-height:700px;
+  display:flex;align-items:center;
+  overflow:hidden;
+  background:radial-gradient(circle at 70% 50%, var(--off) 0%, var(--white) 40%, var(--pink-light) 100%);
+}
+
+#heroCanvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:1;display:block;
+}
+
+.hero-deco{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.hero-deco span{
+  position:absolute;display:block;border-radius:99px;
+  animation:drift 9s ease-in-out infinite;
+}
+.hero-deco .s1{width:16px;height:5px;background:var(--pink);top:18%;left:8%;animation-delay:0s}
+.hero-deco .s2{width:12px;height:4px;background:var(--black);top:30%;left:46%;animation-delay:1.1s}
+.hero-deco .s3{width:20px;height:6px;background:var(--pink-deep);top:72%;left:12%;animation-delay:.6s}
+.hero-deco .s4{width:10px;height:4px;background:var(--pink);top:82%;left:38%;animation-delay:1.8s}
+.hero-deco .s5{width:14px;height:5px;background:var(--black);top:12%;left:70%;animation-delay:2.4s}
+.hero-deco .s6{width:18px;height:6px;background:var(--pink);top:64%;left:88%;animation-delay:.9s}
+.hero-deco .star{
+  width:auto;height:auto;background:none;border-radius:0;
+  color:var(--pink);font-size:1.4rem;opacity:.7;
+}
+.hero-deco .star.t2{top:76%;left:56%;font-size:1rem;color:var(--pink-deep);animation-delay:1.4s}
+.hero-deco .star.t3{top:22%;left:88%;font-size:1.1rem;color:var(--black);animation-delay:.4s}
+@keyframes drift{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  50%{transform:translate3d(14px,-22px,0) rotate(24deg)}
+}
+
+.hero-inner{
+  position:relative;z-index:4;width:100%;
+  display:flex;flex-direction:column-reverse;align-items:center;gap:40px;
+  padding-top:100px;
+  pointer-events:none;
+}
+
+.hero-text{max-width:540px;text-align:center;pointer-events:auto}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--pink-light);color:var(--pink-deep);
+  font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  padding:9px 18px;border-radius:var(--r-pill);
+  margin-bottom:22px;
+}
+.badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--pink);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.5}}
+
+.hero-title{
+  font-size:clamp(2.8rem, 7vw, 4.8rem);
+  font-weight:700;line-height:1.05;letter-spacing:-.03em;
+  margin-bottom:20px;
+}
+.hero-title span{color:var(--pink)}
+
+.hero-sub{
+  font-size:clamp(.95rem,2vw,1.1rem);
+  color:#5c5c5c;margin-bottom:32px;
+}
+
+/* ==========================================================================
+   10. MARQUEE
+   ========================================================================== */
+.marquee{
+  background:var(--black);color:#fff;
+  padding:20px 0;overflow:hidden;position:relative;
+  border-top:3px solid var(--pink);border-bottom:3px solid var(--pink);
+}
+.marquee-track{display:flex;width:max-content;animation:marqueeScroll 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;align-items:center;gap:34px;padding-right:34px}
+.marquee-group span{
+  font-family:var(--font-h);font-weight:600;font-size:clamp(1.1rem,3vw,1.7rem);
+  letter-spacing:.06em;white-space:nowrap;
+}
+.marquee-group span:nth-child(odd){color:#fff}
+.marquee-group span:nth-child(even){color:var(--pink)}
+.marquee-group i{font-size:.85rem;color:var(--pink);opacity:.7}
+@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ==========================================================================
+   11. ABOUT / STORY
+   ========================================================================== */
+.about-grid{display:grid;gap:48px;align-items:center}
+.about-media{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about-img{
+  overflow:hidden;border-radius:var(--r-lg);
+  background:linear-gradient(140deg,var(--pink-light),var(--off));
+  box-shadow:var(--sh-md);
+}
+.about-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.about-img.tall{grid-row:span 2;aspect-ratio:3/4.4}
+.about-img:last-child{aspect-ratio:3/4}
+.about-badge{
+  position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+  background:#fff;border-radius:var(--r-pill);
+  padding:12px 24px;box-shadow:var(--sh-md);
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--font-h);font-weight:600;font-size:.9rem;white-space:nowrap;
+}
+.about-badge i{color:var(--pink)}
+.about-text p{color:#5f5f5f;margin-bottom:16px;font-size:1rem}
+.about-text .lead{font-size:1.08rem;color:var(--black);font-weight:500}
+
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.counter{
+  background:#fff;border-radius:var(--r-md);
+  padding:20px 14px;text-align:center;
+  box-shadow:var(--sh-sm);border:1px solid rgba(255,95,162,.12);
+  transition:transform .4s var(--ease-bounce), box-shadow .4s;
+}
+.counter:hover{transform:translateY(-6px);box-shadow:var(--sh-md)}
+.counter b{
+  display:block;font-family:var(--font-h);font-weight:700;
+  font-size:clamp(1.5rem,4vw,2.1rem);color:var(--pink);line-height:1.1;
+}
+.counter small{font-size:.72rem;letter-spacing:.06em;color:#7a7a7a;text-transform:uppercase}
+
+/* ==========================================================================
+   12. CATEGORIES
+   ========================================================================== */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cat-card{
+  position:relative;overflow:hidden;
+  background:#fff;border-radius:var(--r-lg);
+  padding:28px 20px;text-align:center;
+  box-shadow:var(--sh-sm);border:1.5px solid rgba(17,17,17,.05);
+  transition:transform .5s var(--ease), box-shadow .5s, border-color .4s, background .4s;
+  transform-style:preserve-3d;will-change:transform;
+}
+.cat-card:hover{box-shadow:0 26px 60px rgba(224,53,127,.2);border-color:var(--pink-light);background:var(--off)}
+.cat-icon{
+  width:66px;height:66px;border-radius:24px;margin:0 auto 16px;
+  display:grid;place-items:center;font-size:1.6rem;
+  background:var(--pink-light);color:var(--pink-deep);
+  transition:transform .5s var(--ease-bounce), background .4s, color .4s;
+}
+.cat-card:hover .cat-icon{transform:rotate(-12deg) scale(1.1);background:var(--pink);color:#fff}
+.cat-card h3{font-size:1.05rem;margin-bottom:6px;font-weight:600}
+.cat-card p{font-size:.78rem;color:#8b8b8b}
+.cat-card .arrow{
+  display:inline-block;margin-top:12px;font-size:.78rem;font-weight:600;color:var(--pink);
+  opacity:0;transform:translateY(6px);transition:all .4s var(--ease);
+}
+.cat-card:hover .arrow{opacity:1;transform:translateY(0)}
+
+/* ==========================================================================
+   13. BEST SELLERS
+   ========================================================================== */
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.product{
+  position:relative;background:#fff;border-radius:var(--r-lg);
+  overflow:hidden;box-shadow:var(--sh-sm);
+  border:1px solid rgba(17,17,17,.05);
+  transition:transform .5s var(--ease), box-shadow .5s;
+}
+.product:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(224,53,127,.16)}
+.product-media{
+  position:relative;aspect-ratio:4/3;overflow:hidden;
+  background:linear-gradient(140deg,var(--pink-light),var(--off));
+}
+.product-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.product:hover .product-media img{transform:scale(1.09) rotate(1.5deg)}
+.product-tag{
+  position:absolute;top:12px;left:12px;
+  background:var(--black);color:#fff;font-size:.62rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:6px 12px;border-radius:var(--r-pill);
+}
+.product-tag.hot{background:var(--pink)}
+.product-body{padding:16px 16px 18px}
+.product-rating{font-size:.66rem;color:var(--pink);letter-spacing:1.5px;margin-bottom:6px}
+.product-rating span{color:#a0a0a0;letter-spacing:0;margin-left:4px}
+.product h3{font-size:.98rem;font-weight:600;margin-bottom:4px}
+.product p{font-size:.76rem;color:#8b8b8b;margin-bottom:14px}
+.product-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:var(--font-h);font-weight:700;font-size:1.2rem;color:var(--black)}
+.price small{font-size:.72rem;color:#a0a0a0;text-decoration:line-through;margin-left:6px;font-weight:500}
+.add-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--pink);color:#fff;
+  padding:10px 16px;border-radius:var(--r-pill);
+  font-size:.76rem;font-weight:600;
+  transition:background .3s, transform .35s var(--ease-bounce), box-shadow .3s;
+}
+.add-btn:hover{background:var(--pink-deep);transform:scale(1.06);box-shadow:0 10px 24px rgba(224,53,127,.35)}
+.add-btn:active{transform:scale(.95)}
+
+.fly-orb{
+  position:fixed;z-index:99998;width:16px;height:16px;border-radius:50%;
+  background:var(--pink);pointer-events:none;
+  box-shadow:0 0 0 4px rgba(255,95,162,.25);
+}
+
+/* ==========================================================================
+   14. BURGER SPOTLIGHT
+   ========================================================================== */
+.burger-spotlight{
+  background:var(--black);color:#fff;
+  padding:100px 0 60px;
+  position:relative;overflow:hidden;
+}
+.burger-spotlight::before{
+  content:'';position:absolute;top:-20%;right:-10%;
+  width:640px;height:640px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,95,162,.22),transparent 70%);
+  pointer-events:none;
+}
+.burger-stage{
+  position:relative;min-height:620px;
+  display:flex;align-items:center;justify-content:center;
+  perspective:1000px;
+}
+.burger-layers{
+  position:relative;width:min(340px,80vw);
+  display:flex;flex-direction:column;align-items:center;
+}
+.layer{
+  position:relative;width:100%;
+  display:flex;justify-content:center;
+  margin-top:-6px;
+  will-change:transform;
+}
+.layer .lbl{
+  position:absolute;left:calc(100% + 16px);top:50%;
+  transform:translateY(-50%);
+  font-size:.72rem;font-weight:500;letter-spacing:.06em;
+  color:var(--pink);white-space:nowrap;
+  opacity:0;
+}
+.layer .lbl::before{
+  content:'';position:absolute;right:calc(100% + 8px);top:50%;
+  width:22px;height:1px;background:var(--pink);opacity:.6;
+}
+.bun-top{
+  height:86px;border-radius:100px 100px 14px 14px;
+  background:linear-gradient(180deg,#F0B463 0%,#D79344 100%);
+  box-shadow:inset 0 -8px 14px rgba(0,0,0,.18), 0 6px 16px rgba(0,0,0,.4);
+}
+.bun-top::after{
+  content:'';position:absolute;inset:12px 20px auto 20px;height:26px;
+  background:
+    radial-gradient(circle at 20% 40%, #FFF3D6 3px, transparent 4px),
+    radial-gradient(circle at 45% 20%, #FFF3D6 3px, transparent 4px),
+    radial-gradient(circle at 70% 55%, #FFF3D6 3px, transparent 4px),
+    radial-gradient(circle at 35% 70%, #FFF3D6 3px, transparent 4px),
+    radial-gradient(circle at 60% 85%, #FFF3D6 3px, transparent 4px);
+}
+.lettuce{
+  height:26px;border-radius:14px 22px 16px 24px;
+  background:linear-gradient(180deg,#8FCB5E,#5FA43A);
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+.tomato{
+  height:22px;border-radius:12px;
+  background:linear-gradient(180deg,#F0685A,#C93F34);
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+.cheese{
+  height:20px;border-radius:8px;
+  background:linear-gradient(180deg,#FFD35C,#EFB62F);
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+  clip-path:polygon(0 0,100% 0,100% 60%,86% 100%,72% 58%,56% 100%,40% 58%,24% 100%,10% 58%,0 92%);
+}
+.patty{
+  height:38px;border-radius:16px;
+  background:linear-gradient(180deg,#5A3520,#38200F);
+  box-shadow:inset 0 6px 12px rgba(255,255,255,.08), 0 6px 16px rgba(0,0,0,.5);
+}
+.bun-bottom{
+  height:56px;border-radius:14px 14px 90px 90px;
+  background:linear-gradient(180deg,#D79344,#B4762F);
+  box-shadow:inset 0 -10px 16px rgba(0,0,0,.22), 0 10px 22px rgba(0,0,0,.45);
+}
+
+/* ==========================================================================
+   15. CHOCOLATE DONUT SPOTLIGHT
+   ========================================================================== */
+.choco-spotlight{background:var(--pink);color:#fff;position:relative;overflow:hidden}
+.drip{
+  position:absolute;top:0;left:0;width:100%;height:90px;
+  pointer-events:none;z-index:2;
+}
+.drip path{fill:var(--off)}
+.choco-grid{display:grid;gap:44px;align-items:center;position:relative;z-index:3}
+.choco-media{position:relative;display:grid;place-items:center}
+.choco-media .big-donut{
+  width:min(400px,82vw);aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #6b4429, #2c1a10 72%);
+  box-shadow:0 40px 80px rgba(0,0,0,.35), inset 0 -20px 40px rgba(0,0,0,.4);
+  position:relative;
+  animation:floatY 6s ease-in-out infinite;
+}
+.choco-media .big-donut::after{
+  content:'';position:absolute;inset:32%;
+  border-radius:50%;background:var(--pink);
+  box-shadow:inset 0 8px 20px rgba(0,0,0,.35);
+}
+.choco-media .big-donut::before{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:
+    linear-gradient(115deg, transparent 40%, rgba(255,255,255,.22) 47%, transparent 54%),
+    radial-gradient(circle at 30% 24%, rgba(255,255,255,.28), transparent 42%);
+  pointer-events:none;
+}
+.choco-title{font-size:clamp(2rem,5.4vw,3.6rem);margin-bottom:18px}
+.choco-title span{color:var(--black)}
+.choco-list{margin-top:28px;display:grid;gap:14px}
+.choco-list li{
+  display:flex;align-items:flex-start;gap:14px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--r-md);
+  padding:14px 18px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.choco-list i{
+  width:34px;height:34px;flex-shrink:0;border-radius:50%;
+  display:grid;place-items:center;
+  background:#fff;color:var(--pink);font-size:.85rem;
+}
+.choco-list b{display:block;font-family:var(--font-h);font-size:1rem;font-weight:600}
+.choco-list small{font-size:.82rem;opacity:.92}
+
+/* ==========================================================================
+   16. COOKIE CORNER
+   ========================================================================== */
+.cookie-corner{background:var(--off);overflow:hidden}
+.cc-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 60px;position:relative;overflow:hidden}
+.cc-crumbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cc-crumbs span{
+  position:absolute;width:8px;height:8px;border-radius:50%;
+  background:var(--pink-light);animation:crumbFloat 8s ease-in-out infinite;
+}
+@keyframes crumbFloat{
+  0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.5}
+  50%{transform:translate3d(20px,-30px,0) scale(1.5);opacity:.9}
+}
+.cc-track{
+  display:flex;gap:22px;
+  padding-inline:22px;
+  width:max-content;
+  will-change:transform;
+}
+.cookie-card{
+  flex:0 0 280px;
+  background:#fff;border-radius:var(--r-lg);
+  overflow:hidden;box-shadow:var(--sh-sm);
+  transition:transform .5s var(--ease), box-shadow .5s;
+}
+.cookie-card:hover{transform:translateY(-10px) rotate(-1.2deg);box-shadow:0 30px 60px rgba(224,53,127,.18)}
+.cookie-card .cm{aspect-ratio:1/1;overflow:hidden;background:linear-gradient(140deg,var(--pink-light),var(--off))}
+.cookie-card .cm img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.cookie-card:hover .cm img{transform:scale(1.12)}
+.cookie-card .cb{padding:18px 20px 22px}
+.cookie-card h3{font-size:1.05rem;margin-bottom:6px}
+.cookie-card p{font-size:.8rem;color:#8b8b8b;margin-bottom:12px}
+.cookie-card .price{font-size:1.05rem}
+
+/* ==========================================================================
+   17. HOW IT'S MADE
+   ========================================================================== */
+.steps{position:relative;display:grid;gap:26px;margin-top:20px}
+.steps::before{
+  content:'';position:absolute;left:27px;top:20px;bottom:20px;width:3px;
+  background:var(--pink-light);border-radius:99px;
+}
+.steps-line{
+  position:absolute;left:27px;top:20px;width:3px;height:0%;
+  background:linear-gradient(180deg,var(--pink),var(--pink-deep));
+  border-radius:99px;
+}
+.step{display:flex;gap:22px;align-items:flex-start;position:relative;z-index:2}
+.step-icon{
+  width:56px;height:56px;flex-shrink:0;border-radius:50%;
+  display:grid;place-items:center;
+  background:#fff;color:var(--pink);font-size:1.2rem;
+  border:3px solid var(--pink-light);
+  box-shadow:var(--sh-sm);
+  transition:transform .45s var(--ease-bounce), background .35s, color .35s, border-color .35s;
+}
+.step:hover .step-icon{background:var(--pink);color:#fff;border-color:var(--pink);transform:scale(1.12) rotate(-8deg)}
+.step-body h3{font-size:1.1rem;margin-bottom:6px}
+.step-body p{font-size:.88rem;color:#7a7a7a;max-width:420px}
+.step-num{
+  position:absolute;right:0;top:0;
+  font-family:var(--font-h);font-weight:700;font-size:2.6rem;
+  color:var(--pink-light);line-height:1;
+}
+
+/* ==========================================================================
+   18. OFFERS
+   ========================================================================== */
+.deals{display:grid;gap:20px}
+.deal{
+  position:relative;overflow:hidden;
+  background:#fff;border-radius:var(--r-lg);
+  padding:30px 26px;
+  box-shadow:var(--sh-sm);
+  border:1.5px solid rgba(17,17,17,.05);
+  transition:transform .5s var(--ease), box-shadow .5s;
+}
+.deal:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(224,53,127,.18)}
+.deal.featured{background:var(--black);color:#fff;border-color:var(--black)}
+.deal-badge{
+  display:inline-block;
+  background:var(--pink);color:#fff;
+  font-family:var(--font-h);font-weight:700;font-size:.9rem;
+  padding:8px 16px;border-radius:var(--r-pill);
+  margin-bottom:16px;
+  animation:wiggle 2.6s ease-in-out infinite;
+}
+@keyframes wiggle{
+  0%,88%,100%{transform:rotate(0)}
+  91%{transform:rotate(-7deg)}
+  94%{transform:rotate(7deg)}
+  97%{transform:rotate(-4deg)}
+}
+.deal h3{font-size:1.35rem;margin-bottom:8px}
+.deal p{font-size:.86rem;color:#8b8b8b;margin-bottom:18px}
+.deal.featured p{color:#b9b9b9}
+.deal-price{display:flex;align-items:baseline;gap:10px;margin-bottom:20px}
+.deal-price b{font-family:var(--font-h);font-size:2rem;font-weight:700;color:var(--pink)}
+.deal-price small{font-size:.9rem;text-decoration:line-through;color:#a0a0a0}
+.deal.featured .deal-price b{color:var(--pink-light)}
+
+.countdown{display:flex;gap:8px;margin-bottom:22px}
+.cd-box{flex:1;background:var(--off);border-radius:var(--r-sm);padding:10px 4px;text-align:center}
+.deal.featured .cd-box{background:rgba(255,255,255,.1)}
+.cd-box b{
+  display:block;font-family:var(--font-h);font-weight:700;
+  font-size:1.25rem;line-height:1.1;color:var(--black);
+  font-variant-numeric:tabular-nums;
+}
+.deal.featured .cd-box b{color:#fff}
+.cd-box small{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#9a9a9a}
+
+/* ==========================================================================
+   19. GALLERY
+   ========================================================================== */
+.masonry{columns:2;column-gap:14px}
+.gallery-item{
+  display:block;width:100%;margin-bottom:14px;
+  border-radius:var(--r-md);overflow:hidden;
+  position:relative;background:linear-gradient(140deg,var(--pink-light),var(--off));
+  box-shadow:var(--sh-sm);
+  break-inside:avoid;
+}
+.gallery-item img{width:100%;transition:transform .75s var(--ease), filter .5s}
+.gallery-item::after{
+  content:'\f00e';font-family:'Font Awesome 6 Free';font-weight:900;
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(255,95,162,.72);color:#fff;font-size:1.4rem;
+  opacity:0;transition:opacity .4s var(--ease);
+}
+.gallery-item:hover::after{opacity:1}
+.gallery-item:hover img{transform:scale(1.08)}
+
+.lightbox{
+  position:fixed;inset:0;z-index:99990;
+  background:rgba(17,17,17,.92);
+  display:grid;place-items:center;padding:24px;
+  opacity:0;visibility:hidden;transition:opacity .4s var(--ease), visibility .4s;
+}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{
+  max-width:min(920px,92vw);max-height:82vh;
+  border-radius:var(--r-md);box-shadow:0 40px 90px rgba(0,0,0,.6);
+  transform:scale(.94);transition:transform .45s var(--ease);
+}
+.lightbox.open img{transform:scale(1)}
+.lb-close{
+  position:absolute;top:22px;right:22px;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--pink);color:#fff;font-size:1.1rem;
+  display:grid;place-items:center;
+  transition:transform .35s var(--ease-bounce), background .3s;
+}
+.lb-close:hover{transform:rotate(90deg) scale(1.08);background:var(--pink-deep)}
+
+/* ==========================================================================
+   20. TESTIMONIALS
+   ========================================================================== */
+.testimonials{overflow:hidden}
+.tst-viewport{overflow:hidden;border-radius:var(--r-lg)}
+.tst-track{display:flex;transition:transform .8s var(--ease)}
+.tst-slide{flex:0 0 100%;padding:8px}
+.tst-card{
+  position:relative;
+  background:#fff;border-radius:var(--r-lg);
+  padding:34px 28px;box-shadow:var(--sh-md);
+  animation:floatCard 6s ease-in-out infinite;
+}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.tst-card::before{
+  content:'"';position:absolute;top:6px;left:22px;
+  font-family:var(--font-h);font-size:5rem;line-height:1;
+  color:var(--pink-light);
+}
+.tst-stars{color:var(--pink);letter-spacing:3px;font-size:.85rem;margin-bottom:14px;position:relative}
+.tst-text{font-size:1rem;color:#3d3d3d;margin-bottom:22px;position:relative}
+.tst-user{display:flex;align-items:center;gap:14px}
+.tst-av{
+  width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(140deg,var(--pink),var(--pink-deep));
+  color:#fff;font-weight:600;font-family:var(--font-h);
+}
+.tst-user b{display:block;font-size:.92rem}
+.tst-user small{font-size:.76rem;color:#9a9a9a}
+.tst-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:28px}
+.tst-btn{
+  width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#fff;box-shadow:var(--sh-sm);color:var(--black);
+  transition:background .3s, color .3s, transform .35s var(--ease-bounce);
+}
+.tst-btn:hover{background:var(--pink);color:#fff;transform:scale(1.09)}
+.tst-dots{display:flex;gap:8px}
+.tst-dots button{
+  width:9px;height:9px;border-radius:99px;background:var(--pink-light);
+  transition:width .4s var(--ease), background .3s;
+}
+.tst-dots button.active{width:28px;background:var(--pink)}
+
+/* ==========================================================================
+   21. NEWSLETTER
+   ========================================================================== */
+.newsletter{
+  position:relative;overflow:hidden;
+  background:var(--pink);color:#fff;
+  padding:88px 0;
+}
+.nl-inner{position:relative;z-index:3;text-align:center;max-width:720px;margin-inline:auto}
+.nl-title{font-size:clamp(2rem,5.6vw,3.6rem);margin-bottom:16px}
+.nl-title span{color:var(--black)}
+.nl-sub{font-size:1rem;opacity:.95;margin-bottom:34px}
+.nl-form{display:flex;flex-direction:column;gap:12px;max-width:520px;margin-inline:auto}
+.nl-field{position:relative;flex:1}
+.nl-field input{
+  width:100%;padding:18px 22px;border-radius:var(--r-pill);
+  border:2px solid transparent;background:#fff;color:var(--black);
+  font-family:var(--font-b);font-size:.95rem;
+  outline:none;transition:border-color .3s, box-shadow .3s;
+}
+.nl-field input::placeholder{color:#a8a8a8}
+.nl-field input:focus{border-color:var(--black);box-shadow:0 0 0 4px rgba(17,17,17,.14)}
+.nl-field.error input{border-color:var(--pink-deep);box-shadow:0 0 0 4px rgba(224,53,127,.25)}
+.nl-error{
+  position:absolute;left:22px;bottom:-22px;
+  font-size:.74rem;color:var(--black);opacity:0;transition:opacity .3s;
+}
+.nl-field.error .nl-error{opacity:1}
+.nl-msg{
+  margin-top:22px;font-family:var(--font-h);font-weight:600;font-size:1.05rem;
+  opacity:0;transform:translateY(10px);transition:all .5s var(--ease);
+}
+.nl-msg.show{opacity:1;transform:translateY(0)}
+.nl-floats{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.nl-floats span{
+  position:absolute;font-size:2.2rem;opacity:.22;
+  animation:nlDrift 12s ease-in-out infinite;
+}
+@keyframes nlDrift{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  50%{transform:translate3d(24px,-34px,0) rotate(28deg)}
+}
+.confetti{
+  position:fixed;width:9px;height:9px;border-radius:99px;
+  z-index:99999;pointer-events:none;
+}
+
+/* ==========================================================================
+   22. FOOTER
+   ========================================================================== */
+.site-footer{
+  background:var(--black);color:#fff;
+  padding:76px 0 0;position:relative;overflow:hidden;
+}
+.footer-grid{display:grid;gap:40px;margin-bottom:56px}
+.footer-brand .logo-text .crave{color:#fff}
+.footer-brand p{color:#9a9a9a;font-size:.88rem;margin-top:18px;max-width:300px}
+.footer-social{display:flex;gap:10px;margin-top:22px}
+.footer-social a{
+  width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.08);color:#fff;font-size:.9rem;
+  transition:background .3s, color .3s, transform .4s var(--ease-bounce);
+}
+.footer-social a:hover{background:var(--pink);color:#fff;transform:translateY(-6px) scale(1.1)}
+.footer-col h4{
+  font-family:var(--font-h);font-size:1rem;font-weight:600;
+  margin-bottom:18px;color:#fff;
+}
+.footer-col ul{display:grid;gap:10px}
+.footer-col a,.footer-col li{
+  font-size:.86rem;color:#9a9a9a;transition:color .3s, transform .3s;
+  display:inline-block;
+}
+.footer-col a:hover{color:var(--pink);transform:translateX(4px)}
+.footer-col .contact-li{display:flex;gap:10px;align-items:flex-start;color:#9a9a9a}
+.footer-col .contact-li i{color:var(--pink);margin-top:4px;font-size:.85rem}
+.footer-hours li{display:flex;justify-content:space-between;gap:16px;font-size:.86rem;color:#9a9a9a}
+.footer-hours li b{color:#fff;font-weight:500}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);
+  padding:22px 0 28px;
+  display:flex;flex-direction:column;gap:16px;align-items:center;
+  text-align:center;
+}
+.footer-bottom p{font-size:.78rem;color:#7d7d7d}
+.pay-icons{display:flex;gap:10px;color:#8f8f8f;font-size:1.3rem}
+.pay-icons i:hover{color:var(--pink)}
+
+.to-top{
+  position:fixed;right:20px;bottom:22px;z-index:800;
+  width:56px;height:56px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#fff;box-shadow:0 14px 34px rgba(17,17,17,.18);
+  opacity:0;visibility:hidden;transform:translateY(16px) scale(.85);
+  transition:all .45s var(--ease-bounce);
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.to-top:hover{transform:translateY(-5px) scale(1.08) rotate(12deg)}
+.to-top svg{width:30px;height:30px}
+
+/* ==========================================================================
+   23. RESPONSIVE
+   ========================================================================== */
+@media (min-width:480px){
+  .container{padding-inline:26px}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .masonry{columns:2}
+  .nl-form{flex-direction:row;align-items:flex-start}
+  .nl-form .btn{flex-shrink:0}
+}
+
+@media (min-width:768px){
+  .section{padding:104px 0}
+  .products{grid-template-columns:repeat(3,1fr)}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .masonry{columns:3}
+  .deals{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr 1fr;gap:56px}
+  .choco-grid{grid-template-columns:1fr 1fr;gap:56px}
+  .steps{gap:34px}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+  .footer-bottom{flex-direction:row;justify-content:space-between;text-align:left}
+  .tst-slide{padding:8px 10%}
+  .header-actions .btn--dark{display:inline-flex}
+}
+
+@media (min-width:1024px){
+  .container{padding-inline:32px}
+  .nav{display:block}
+  .hamburger{display:none}
+  .products{grid-template-columns:repeat(4,1fr)}
+  .cat-grid{grid-template-columns:repeat(5,1fr)}
+  .deals{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:44px}
+  .masonry{columns:3}
+  .tst-slide{padding:8px 14%}
+  .cart-btn{width:50px;height:50px}
+  
+  /* Hero Desktop Split */
+  .hero-inner{
+    flex-direction:row;justify-content:space-between;
+    padding-top:0;gap:20px;
+  }
+  .hero-text{text-align:left;max-width:500px}
+}
+
+@media (min-width:1440px){
+  .container{max-width:1360px}
+  .hero-text{max-width:580px}
+  .section{padding:120px 0}
+  .tst-slide{padding:8px 18%}
+}
+
+/* Mobile Tweaks */
+@media (max-width:767px){
+  .hero{align-items:flex-start;padding-top:104px}
+  .hero-inner{padding-bottom:80px}
+  .hero-title{font-size:clamp(2.4rem,10vw,3.4rem)}
+  .scroll-hint{display:none}
+  .about-img.tall{grid-row:auto}
+  .about-media{grid-template-columns:1fr 1fr}
+  .burger-stage{min-height:520px}
+  .layer .lbl{left:auto;right:calc(100% + 14px);text-align:right}
+  .layer .lbl::before{right:auto;left:calc(100% + 8px)}
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .marquee-track{animation:none}
+  .hero-deco span,.choco-media .big-donut,.tst-card,.cc-crumbs span,.nl-floats span{animation:none !important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================================================
+     SVG SPRITE
+     ========================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="donut-mark" viewBox="0 0 64 64">
+    <defs>
+      <mask id="cb-bite">
+        <rect width="64" height="64" fill="#fff"/>
+        <circle cx="60" cy="5" r="12" fill="#000"/>
+        <circle cx="49" cy="1" r="8" fill="#000"/>
+        <circle cx="65" cy="17" r="8" fill="#000"/>
+      </mask>
+    </defs>
+    <g mask="url(#cb-bite)">
+      <circle cx="32" cy="34" r="19" fill="none" stroke="#FF5FA2" stroke-width="18"/>
+      <path d="M18 22a20 20 0 0 1 12-7" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <g>
+        <g transform="rotate(0 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#FFFFFF"/></g>
+        <g transform="rotate(40 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#111111"/></g>
+        <g transform="rotate(78 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#FFFFFF"/></g>
+        <g transform="rotate(125 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#111111"/></g>
+        <g transform="rotate(168 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#FFFFFF"/></g>
+        <g transform="rotate(210 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#111111"/></g>
+        <g transform="rotate(255 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#FFFFFF"/></g>
+        <g transform="rotate(300 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#111111"/></g>
+      </g>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ==========================================================================
+     PRELOADER
+     ========================================================================== -->
+<div id="loader" role="status" aria-live="polite" aria-label="Loading CRAVEBITE">
+  <svg class="loader-donut" aria-hidden="true"><use href="#donut-mark"/></svg>
+  <div class="loader-logo"><span class="crave">CRAVE</span><span class="bite">BITE</span></div>
+  <div class="loader-bar"><span id="loaderBar"></span></div>
+  <div class="loader-hint">Baking happiness…</div>
+</div>
+
+<!-- ==========================================================================
+     SCROLL PROGRESS
+     ========================================================================== -->
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     HEADER (Redesigned)
+     ========================================================================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="CRAVEBITE — home">
+      <svg class="logo-mark" aria-hidden="true"><use href="#donut-mark"/></svg>
+      <span class="logo-text"><span class="crave">CRAVE</span><span class="bite">BITE</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="offers.html">Offers</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-btn" id="cartBtn" aria-label="Shopping cart, 0 items">
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+        <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+      </button>
+      <a href="menu.html" class="btn btn--dark btn--sm">Order Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==========================================================================
+     MOBILE MENU
+     ========================================================================== -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="mm-close" id="mmClose" aria-label="Close menu">
+    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+  </button>
+  <ul>
+    <li><a class="mm-link" href="index.html">Home</a></li>
+    <li><a class="mm-link" href="menu.html">Menu</a></li>
+    <li><a class="mm-link" href="about.html">About</a></li>
+    <li><a class="mm-link" href="offers.html">Offers</a></li>
+    <li><a class="mm-link" href="gallery.html">Gallery</a></li>
+    <li><a class="mm-link" href="contact.html">Contact</a></li>
+  </ul>
+  <a href="menu.html" class="btn btn--dark">Order Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  <p class="mm-foot">Open daily · 8:00 – 22:00</p>
+</div>
+
+<main>
+
+<!-- ==========================================================================
+     HERO SECTION (New 3D Scene)
+     ========================================================================== -->
+<section class="hero" id="home">
+  
+  <!-- 3D Canvas -->
+  <canvas id="heroCanvas"></canvas>
+
+  <!-- Floating 2D decorations -->
+  <div class="hero-deco" aria-hidden="true">
+    <span class="s1"></span><span class="s2"></span><span class="s3"></span>
+    <span class="s4"></span><span class="s5"></span><span class="s6"></span>
+    <i class="fa-solid fa-star star t1"></i>
+    <i class="fa-solid fa-star star t2"></i>
+    <i class="fa-solid fa-star star t3"></i>
+  </div>
+
+  <div class="container hero-inner">
+    
+    <!-- Minimal Text -->
+    <div class="hero-text">
+      <span class="badge">Freshly Baked Every Day</span>
+      <h1 class="hero-title">BITE INTO <br><span>HAPPINESS</span></h1>
+      <p class="hero-sub">
+        The ultimate double cheeseburger experience. Smashed patties, 
+        melted cheddar, and our secret crave sauce on a toasted brioche bun.
+      </p>
+      <a href="menu.html" class="btn btn--dark">Order Now <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 1 — MARQUEE STRIP
+     ========================================================================== -->
+<section class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-group">
+      <span>FRESH</span><i class="fa-solid fa-circle"></i>
+      <span>SWEET</span><i class="fa-solid fa-circle"></i>
+      <span>JUICY</span><i class="fa-solid fa-circle"></i>
+      <span>CRISPY</span><i class="fa-solid fa-circle"></i>
+      <span>WARM</span><i class="fa-solid fa-circle"></i>
+      <span>FRESH</span><i class="fa-solid fa-circle"></i>
+      <span>SWEET</span><i class="fa-solid fa-circle"></i>
+      <span>JUICY</span><i class="fa-solid fa-circle"></i>
+      <span>CRISPY</span><i class="fa-solid fa-circle"></i>
+      <span>WARM</span><i class="fa-solid fa-circle"></i>
+    </div>
+    <div class="marquee-group">
+      <span>FRESH</span><i class="fa-solid fa-circle"></i>
+      <span>SWEET</span><i class="fa-solid fa-circle"></i>
+      <span>JUICY</span><i class="fa-solid fa-circle"></i>
+      <span>CRISPY</span><i class="fa-solid fa-circle"></i>
+      <span>WARM</span><i class="fa-solid fa-circle"></i>
+      <span>FRESH</span><i class="fa-solid fa-circle"></i>
+      <span>SWEET</span><i class="fa-solid fa-circle"></i>
+      <span>JUICY</span><i class="fa-solid fa-circle"></i>
+      <span>CRISPY</span><i class="fa-solid fa-circle"></i>
+      <span>WARM</span><i class="fa-solid fa-circle"></i>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 2 — ABOUT / OUR STORY
+     ========================================================================== -->
+<section class="section section--off" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-media" id="aboutMedia">
+        <figure class="about-img tall">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80"
+               alt="Freshly glazed donuts on a tray" loading="lazy" />
+        </figure>
+        <figure class="about-img">
+          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80"
+               alt="Warm chocolate chip cookies" loading="lazy" />
+        </figure>
+        <figure class="about-img">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"
+               alt="A stacked cheeseburger" loading="lazy" />
+        </figure>
+        <div class="about-badge">
+          <i class="fa-solid fa-award" aria-hidden="true"></i> Since 2014
+        </div>
+      </div>
+
+      <div class="about-text">
+        <div class="section-head" style="margin-bottom:24px">
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title">Small Kitchen.<br /><span>Big Cravings.</span></h2>
+        </div>
+        <p class="lead">
+          CRAVEBITE started with one tiny donut fryer, a stubborn family recipe and a
+          very serious sweet tooth.
+        </p>
+        <p>
+          Every morning at 5 AM we mix, proof and fry in small batches — never
+          mass-produced, never frozen. Our burgers are smashed to order, our cookies
+          are still warm when they hit your box, and our glaze is churned with real
+          Belgian chocolate.
+        </p>
+        <p>
+          Ten years later the kitchen is bigger, but the rule is the same:
+          if it doesn't make you smile on the first bite, it doesn't leave the building.
+        </p>
+
+        <div class="counters">
+          <div class="counter">
+            <b><span data-count="48">0</span>+</b>
+            <small>Flavors</small>
+          </div>
+          <div class="counter">
+            <b><span data-count="1200">0</span>+</b>
+            <small>Daily Bakes</small>
+          </div>
+          <div class="counter">
+            <b><span data-count="5000">0</span>+</b>
+            <small>Happy Customers</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 3 — FOOD CATEGORIES
+     ========================================================================== -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">What We Make</span>
+      <h2 class="section-title">Pick Your <span>Craving</span></h2>
+      <p class="section-sub">Sweet, savoury or somewhere deliciously in between — we have a whole counter waiting for you.</p>
+    </div>
+
+    <div class="cat-grid">
+      <a href="menu.html" class="cat-card">
+        <div class="cat-icon"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i></div>
+        <h3>Donuts</h3>
+        <p>Glazed, filled &amp; fluffy</p>
+        <span class="arrow">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="menu.html" class="cat-card">
+        <div class="cat-icon"><i class="fa-solid fa-cookie" aria-hidden="true"></i></div>
+        <h3>Chocolate Donuts</h3>
+        <p>Dark, rich &amp; drippy</p>
+        <span class="arrow">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="menu.html" class="cat-card">
+        <div class="cat-icon"><i class="fa-solid fa-cookie-bite" aria-hidden="true"></i></div>
+        <h3>Cookies</h3>
+        <p>Gooey centres, crisp edges</p>
+        <span class="arrow">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="menu.html" class="cat-card">
+        <div class="cat-icon"><i class="fa-solid fa-burger" aria-hidden="true"></i></div>
+        <h3>Burgers</h3>
+        <p>Smashed to order</p>
+        <span class="arrow">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="menu.html" class="cat-card">
+        <div class="cat-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></div>
+        <h3>Hamburgers &amp; Sides</h3>
+        <p>Fries, dips &amp; combos</p>
+        <span class="arrow">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 4 — BEST SELLERS
+     ========================================================================== -->
+<section class="section section--off" id="bestsellers">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">Best Sellers</span>
+      <h2 class="section-title">The Ones Everybody <span>Orders</span></h2>
+      <p class="section-sub">Straight from the top of the till — these fly off the shelves every single day.</p>
+    </div>
+
+    <div class="products" id="productGrid">
+
+      <article class="product">
+        <div class="product-media">
+          <span class="product-tag hot">Top</span>
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80"
+               alt="Classic glazed donut" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-rating" aria-label="Rated 5 out of 5">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <span>(214)</span>
+          </div>
+          <h3>Classic Glazed Donut</h3>
+          <p>Pillowy dough · vanilla glaze</p>
+          <div class="product-foot">
+            <span class="price">$3.50</span>
+            <button class="add-btn" data-name="Classic Glazed Donut" data-price="3.50">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-media">
+          <span class="product-tag">New</span>
+          <img src="https://images.unsplash.com/photo-1533910534207-90f31029a78e?auto=format&fit=crop&w=700&q=80"
+               alt="Chocolate lava donut" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-rating" aria-label="Rated 5 out of 5">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <span>(187)</span>
+          </div>
+          <h3>Choco Lava Donut</h3>
+          <p>Molten Belgian chocolate centre</p>
+          <div class="product-foot">
+            <span class="price">$4.20</span>
+            <button class="add-btn" data-name="Choco Lava Donut" data-price="4.20">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-media">
+          <span class="product-tag hot">Hot</span>
+          <img src="https://images.unsplash.com/photo-1527904324834-3bda86da6771?auto=format&fit=crop&w=700&q=80"
+               alt="Rainbow sprinkle donut" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-rating" aria-label="Rated 4 out of 5">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+            <span>(142)</span>
+          </div>
+          <h3>Rainbow Sprinkle Donut</h3>
+          <p>Strawberry glaze · sprinkles</p>
+          <div class="product-foot">
+            <span class="price">$4.00</span>
+            <button class="add-btn" data-name="Rainbow Sprinkle Donut" data-price="4.00">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-media">
+          <span class="product-tag">Vegan</span>
+          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80"
+               alt="Double chocolate cookie" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-rating" aria-label="Rated 5 out of 5">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <span>(301)</span>
+          </div>
+          <h3>Double Choc Cookie</h3>
+          <p>Crisp edge · gooey middle</p>
+          <div class="product-foot">
+            <span class="price">$2.80</span>
+            <button class="add-btn" data-name="Double Choc Cookie" data-price="2.80">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-media">
+          <span class="product-tag hot">#1</span>
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"
+               alt="Classic cheeseburger" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-rating" aria-label="Rated 5 out of 5">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <span>(412)</span>
+          </div>
+          <h3>Classic Cheeseburger</h3>
+          <p>Smash patty · cheddar · pickles</p>
+          <div class="product-foot">
+            <span class="price">$8.90</span>
+            <button class="add-btn" data-name="Classic Cheeseburger" data-price="8.90">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-media">
+          <span class="product-tag">New</span>
+          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80"
+               alt="Bacon stack burger" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-rating" aria-label="Rated 5 out of 5">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <span>(176)</span>
+          </div>
+          <h3>Bacon Stack Burger</h3>
+          <p>Double patty · maple bacon</p>
+          <div class="product-foot">
+            <span class="price">$10.50</span>
+            <button class="add-btn" data-name="Bacon Stack Burger" data-price="10.50">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-media">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80"
+               alt="Strawberry frosted donut" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-rating" aria-label="Rated 4 out of 5">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+            <span>(98)</span>
+          </div>
+          <h3>Strawberry Frost Donut</h3>
+          <p>Real strawberry glaze</p>
+          <div class="product-foot">
+            <span class="price">$4.10</span>
+            <button class="add-btn" data-name="Strawberry Frost Donut" data-price="4.10">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-media">
+          <span class="product-tag">Combo</span>
+          <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"
+               alt="Loaded fries" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-rating" aria-label="Rated 5 out of 5">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <span>(233)</span>
+          </div>
+          <h3>Loaded Fries</h3>
+          <p>Cheese sauce · crispy onions</p>
+          <div class="product-foot">
+            <span class="price">$5.40</span>
+            <button class="add-btn" data-name="Loaded Fries" data-price="5.40">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 5 — BURGER SPOTLIGHT
+     ========================================================================== -->
+<section class="burger-spotlight" id="burger">
+  <div class="container">
+    <div class="section-head section-head--center" style="position:relative;z-index:3">
+      <span class="section-label">Signature Burger</span>
+      <h2 class="section-title">The <span>Big Bite</span> Stack</h2>
+      <p class="section-sub">Six layers, zero shortcuts. Scroll to pull it apart and meet every single one.</p>
+    </div>
+
+    <div class="burger-stage" id="burgerStage">
+      <div class="burger-layers">
+        <div class="layer bun-top" data-gap="-140">
+          <span class="lbl">Toasted Sesame Bun</span>
+        </div>
+        <div class="layer lettuce" data-gap="-70">
+          <span class="lbl">Crisp Iceberg Lettuce</span>
+        </div>
+        <div class="layer tomato" data-gap="-14">
+          <span class="lbl">Vine Tomato</span>
+        </div>
+        <div class="layer cheese" data-gap="46">
+          <span class="lbl">Melting Cheddar</span>
+        </div>
+        <div class="layer patty" data-gap="108">
+          <span class="lbl">Double Smash Patty</span>
+        </div>
+        <div class="layer bun-bottom" data-gap="172">
+          <span class="lbl">Buttered Bottom Bun</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;position:relative;z-index:3;padding-bottom:30px">
+      <a href="menu.html" class="btn btn--pink">Try The Big Bite <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 6 — CHOCOLATE DONUT SPOTLIGHT
+     ========================================================================== -->
+<section class="section choco-spotlight" id="chocolate">
+  <svg class="drip" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,0 H1440 V34 C1380,34 1370,72 1320,72 C1270,72 1262,30 1210,30
+             C1158,30 1152,66 1100,66 C1048,66 1040,26 988,26
+             C936,26 930,60 878,60 C826,60 818,22 766,22
+             C714,22 708,56 656,56 C604,56 596,18 544,18
+             C492,18 486,52 434,52 C382,52 374,14 322,14
+             C270,14 264,48 212,48 C160,48 152,10 100,10
+             C48,10 40,44 0,44 Z"/>
+  </svg>
+
+  <div class="container">
+    <div class="choco-grid">
+      <div class="choco-media">
+        <div class="big-donut" role="img" aria-label="Giant chocolate donut with white drizzle"></div>
+      </div>
+
+      <div>
+        <div class="section-head" style="margin-bottom:20px">
+          <span class="section-label" style="background:rgba(255,255,255,.25);color:#fff">Fan Favourite</span>
+          <h2 class="choco-title">Dark Chocolate,<br /><span>White Drizzle.</span></h2>
+          <p class="section-sub">
+            Our darkest, richest donut — 70% Belgian cocoa glaze, finished by hand
+            with a fine white chocolate drizzle. It sells out before noon.
+          </p>
+        </div>
+
+        <ul class="choco-list">
+          <li><i class="fa-solid fa-droplet" aria-hidden="true"></i>
+            <div><b>70% Belgian Cocoa</b><small>Slow-melted, never powdered.</small></div>
+          </li>
+          <li><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+            <div><b>Hand-Drizzled</b><small>White chocolate, thin lines, every single one.</small></div>
+          </li>
+          <li><i class="fa-solid fa-bread-slice" aria-hidden="true"></i>
+            <div><b>36-Hour Dough</b><small>Slow-proofed for the fluffiest bite.</small></div>
+          </li>
+          <li><i class="fa-solid fa-fire" aria-hidden="true"></i>
+            <div><b>Served Warm</b><small>Out of the fryer straight into your box.</small></div>
+          </li>
+        </ul>
+
+        <div style="margin-top:30px">
+          <a href="menu.html" class="btn btn--dark">Order A Box <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 7 — COOKIE CORNER
+     ========================================================================== -->
+<section class="cookie-corner" id="cookies">
+  <div class="cc-pin" id="ccPin">
+    <div class="cc-crumbs" aria-hidden="true">
+      <span style="top:18%;left:12%;animation-delay:0s"></span>
+      <span style="top:62%;left:22%;animation-delay:1.2s"></span>
+      <span style="top:34%;left:64%;animation-delay:.6s"></span>
+      <span style="top:78%;left:78%;animation-delay:1.8s"></span>
+      <span style="top:12%;left:88%;animation-delay:2.4s"></span>
+      <span style="top:52%;left:44%;animation-delay:.9s"></span>
+    </div>
+
+    <div class="container" style="position:relative;z-index:2">
+      <div class="section-head" style="margin-bottom:34px">
+        <span class="section-label">Cookie Corner</span>
+        <h2 class="section-title">Five Cookies, <span>Zero Regrets</span></h2>
+        <p class="section-sub">Scroll sideways — the whole cookie shelf is right here.</p>
+      </div>
+    </div>
+
+    <div class="cc-track" id="ccTrack">
+      <article class="cookie-card">
+        <div class="cm"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80" alt="Chocolate chunk cookie" loading="lazy" /></div>
+        <div class="cb"><h3>Chocolate Chunk</h3><p>Dark chunks · sea salt</p><span class="price">$2.80</span></div>
+      </article>
+      <article class="cookie-card">
+        <div class="cm"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80" alt="Double chocolate cookie" loading="lazy" /></div>
+        <div class="cb"><h3>Double Chocolate</h3><p>Cocoa dough · fudge core</p><span class="price">$3.10</span></div>
+      </article>
+      <article class="cookie-card">
+        <div class="cm"><img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=600&q=80" alt="Pink frosted cookie" loading="lazy" /></div>
+        <div class="cb"><h3>Strawberry Frost</h3><p>Pink glaze · sprinkles</p><span class="price">$3.40</span></div>
+      </article>
+      <article class="cookie-card">
+        <div class="cm"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Butter shortbread cookie" loading="lazy" /></div>
+        <div class="cb"><h3>Butter Shortbread</h3><p>Melt-in-mouth classic</p><span class="price">$2.50</span></div>
+      </article>
+      <article class="cookie-card">
+        <div class="cm"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Red velvet cookie" loading="lazy" /></div>
+        <div class="cb"><h3>Red Velvet</h3><p>Cream cheese centre</p><span class="price">$3.60</span></div>
+      </article>
+      <article class="cookie-card">
+        <div class="cm"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" alt="Cookies and cream shake" loading="lazy" /></div>
+        <div class="cb"><h3>Cookie Shake</h3><p>Blended cookie milkshake</p><span class="price">$5.20</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 8 — HOW IT'S MADE
+     ========================================================================== -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">How It's Made</span>
+      <h2 class="section-title">From Mix To <span>First Bite</span></h2>
+      <p class="section-sub">Four simple steps. Absolutely no shortcuts between them.</p>
+    </div>
+
+    <div class="steps" id="stepsWrap">
+      <div class="steps-line" id="stepsLine" aria-hidden="true"></div>
+
+      <div class="step">
+        <div class="step-icon"><i class="fa-solid fa-blender" aria-hidden="true"></i></div>
+        <div class="step-body">
+          <h3>Mix</h3>
+          <p>Real butter, fresh eggs and slow-fermented dough — mixed by hand every morning before sunrise.</p>
+        </div>
+        <span class="step-num" aria-hidden="true">01</span>
+      </div>
+
+      <div class="step">
+        <div class="step-icon"><i class="fa-solid fa-fire-burner" aria-hidden="true"></i></div>
+        <div class="step-body">
+          <h3>Bake</h3>
+          <p>Small batches, precise temperatures. Cookies come out chewy, buns come out golden.</p>
+        </div>
+        <span class="step-num" aria-hidden="true">02</span>
+      </div>
+
+      <div class="step">
+        <div class="step-icon"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i></div>
+        <div class="step-body">
+          <h3>Glaze</h3>
+          <p>Hand-dipped in churned chocolate and fruit glazes, then finished with sprinkles and drizzle.</p>
+        </div>
+        <span class="step-num" aria-hidden="true">03</span>
+      </div>
+
+      <div class="step">
+        <div class="step-icon"><i class="fa-solid fa-bell-concierge" aria-hidden="true"></i></div>
+        <div class="step-body">
+          <h3>Serve</h3>
+          <p>Boxed warm, sealed tight, and out the door in minutes — to your table or your doorstep.</p>
+        </div>
+        <span class="step-num" aria-hidden="true">04</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 9 — SPECIAL OFFERS
+     ========================================================================== -->
+<section class="section section--off" id="offers">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">Combo Deals</span>
+      <h2 class="section-title">Sweet Deals, <span>Ending Soon</span></h2>
+      <p class="section-sub">Grab them before the timer runs out — these boxes don't hang around.</p>
+    </div>
+
+    <div class="deals">
+
+      <article class="deal">
+        <span class="deal-badge">-25% OFF</span>
+        <h3>Dozen Donut Box</h3>
+        <p>Twelve hand-picked donuts — glazed, filled and sprinkled. Perfect for sharing (or not).</p>
+        <div class="countdown" data-countdown aria-label="Offer countdown"></div>
+        <div class="deal-price"><b>$24.00</b><small>$32.00</small></div>
+        <a href="offers.html" class="btn btn--pink btn--sm">Grab Deal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </article>
+
+      <article class="deal featured">
+        <span class="deal-badge">-30% OFF</span>
+        <h3>Burger + Cookie Combo</h3>
+        <p>A signature smash burger, crispy fries, a warm cookie and a drink. The full experience.</p>
+        <div class="countdown" data-countdown aria-label="Offer countdown"></div>
+        <div class="deal-price"><b>$13.90</b><small>$19.90</small></div>
+        <a href="offers.html" class="btn btn--pink btn--sm">Grab Deal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </article>
+
+      <article class="deal">
+        <span class="deal-badge">-20% OFF</span>
+        <h3>Family Feast</h3>
+        <p>Four burgers, four fries, eight donuts and a cookie box. Feed the whole hungry crew.</p>
+        <div class="countdown" data-countdown aria-label="Offer countdown"></div>
+        <div class="deal-price"><b>$48.00</b><small>$60.00</small></div>
+        <a href="offers.html" class="btn btn--pink btn--sm">Grab Deal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 10 — GALLERY
+     ========================================================================== -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">Gallery</span>
+      <h2 class="section-title">A Little <span>Food Beauty</span></h2>
+      <p class="section-sub">Straight from our counter. Click any photo to take a closer look.</p>
+    </div>
+
+    <div class="masonry" id="masonry">
+      <button class="gallery-item" data-full="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1400&q=85" aria-label="View glazed donuts photo">
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80" alt="Glazed donuts on a tray" loading="lazy" />
+      </button>
+      <button class="gallery-item" data-full="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=85" aria-label="View cheeseburger photo">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Cheeseburger close up" loading="lazy" />
+      </button>
+      <button class="gallery-item" data-full="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1400&q=85" aria-label="View cookies photo">
+        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80" alt="Chocolate chip cookies" loading="lazy" />
+      </button>
+      <button class="gallery-item" data-full="https://images.unsplash.com/photo-1527904324834-3bda86da6771?auto=format&fit=crop&w=1400&q=85" aria-label="View pink donuts photo">
+        <img src="https://images.unsplash.com/photo-1527904324834-3bda86da6771?auto=format&fit=crop&w=700&q=80" alt="Pink frosted donuts" loading="lazy" />
+      </button>
+      <button class="gallery-item" data-full="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1400&q=85" aria-label="View loaded fries photo">
+        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80" alt="Loaded fries" loading="lazy" />
+      </button>
+      <button class="gallery-item" data-full="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1400&q=85" aria-label="View cake photo">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Chocolate cake slice" loading="lazy" />
+      </button>
+      <button class="gallery-item" data-full="https://images.unsplash.com/photo-1533910534207-90f31029a78e?auto=format&fit=crop&w=1400&q=85" aria-label="View chocolate donut photo">
+        <img src="https://images.unsplash.com/photo-1533910534207-90f31029a78e?auto=format&fit=crop&w=700&q=80" alt="Chocolate donut" loading="lazy" />
+      </button>
+      <button class="gallery-item" data-full="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=1400&q=85" aria-label="View milkshake photo">
+        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80" alt="Cookies and cream milkshake" loading="lazy" />
+      </button>
+      <button class="gallery-item" data-full="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1400&q=85" aria-label="View pastries photo">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80" alt="Fresh pastries" loading="lazy" />
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 11 — TESTIMONIALS
+     ========================================================================== -->
+<section class="section section--off testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-title">What Our <span>Regulars</span> Say</h2>
+    </div>
+
+    <div class="tst-viewport">
+      <div class="tst-track" id="tstTrack">
+
+        <div class="tst-slide">
+          <article class="tst-card">
+            <div class="tst-stars" aria-label="5 out of 5 stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="tst-text">"The Choco Lava donut ruined every other donut for me. Warm, gooey, ridiculous. I drive 20 minutes for this."</p>
+            <div class="tst-user">
+              <span class="tst-av" aria-hidden="true">AK</span>
+              <div><b>Amara K.</b><small>Regular since 2019</small></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="tst-slide">
+          <article class="tst-card">
+            <div class="tst-stars" aria-label="5 out of 5 stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="tst-text">"Best smash burger in town, hands down. The cheese actually melts. And the cookie combo is criminally good value."</p>
+            <div class="tst-user">
+              <span class="tst-av" aria-hidden="true">MJ</span>
+              <div><b>Marcus J.</b><small>Burger enthusiast</small></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="tst-slide">
+          <article class="tst-card">
+            <div class="tst-stars" aria-label="5 out of 5 stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="tst-text">"Ordered the Family Feast for a birthday and it disappeared in ten minutes. The donuts were still warm on arrival."</p>
+            <div class="tst-user">
+              <span class="tst-av" aria-hidden="true">SR</span>
+              <div><b>Sofia R.</b><small>Party planner</small></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="tst-slide">
+          <article class="tst-card">
+            <div class="tst-stars" aria-label="5 out of 5 stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="tst-text">"The strawberry cookies are unreal. Soft in the middle, crisp at the edge. I order a box every Friday. No regrets."</p>
+            <div class="tst-user">
+              <span class="tst-av" aria-hidden="true">LP</span>
+              <div><b>Lena P.</b><small>Cookie collector</small></div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tst-controls">
+      <button class="tst-btn" id="tstPrev" aria-label="Previous testimonial"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+      <div class="tst-dots" id="tstDots" role="tablist" aria-label="Testimonial navigation"></div>
+      <button class="tst-btn" id="tstNext" aria-label="Next testimonial"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 12 — NEWSLETTER
+     ========================================================================== -->
+<section class="newsletter" id="newsletter">
+  <div class="nl-floats" aria-hidden="true">
+    <span style="top:14%;left:8%;animation-delay:0s"><svg width="54" height="54"><use href="#donut-mark"/></svg></span>
+    <span style="top:66%;left:16%;animation-delay:1.5s"><svg width="40" height="40"><use href="#donut-mark"/></svg></span>
+    <span style="top:20%;left:84%;animation-delay:.8s"><svg width="46" height="46"><use href="#donut-mark"/></svg></span>
+    <span style="top:72%;left:78%;animation-delay:2.2s"><svg width="58" height="58"><use href="#donut-mark"/></svg></span>
+    <span style="top:44%;left:92%;animation-delay:1.1s"><svg width="34" height="34"><use href="#donut-mark"/></svg></span>
+    <span style="top:82%;left:46%;animation-delay:1.9s"><svg width="42" height="42"><use href="#donut-mark"/></svg></span>
+  </div>
+
+  <div class="container">
+    <div class="nl-inner">
+      <h2 class="nl-title">Get a Free Donut<br /><span>On Your First Order!</span></h2>
+      <p class="nl-sub">Join the CRAVEBITE club for early drops, secret menu items and a warm donut on us.</p>
+
+      <form class="nl-form" id="nlForm" novalidate>
+        <div class="nl-field" id="nlField">
+          <label for="nlEmail" class="sr-only" style="position:absolute;left:-9999px">Email address</label>
+          <input type="email" id="nlEmail" name="email" placeholder="Enter your email address" autocomplete="email" required />
+          <span class="nl-error" id="nlError">Please enter a valid email address.</span>
+        </div>
+        <button type="submit" class="btn btn--dark">Claim Donut <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      </form>
+
+      <p class="nl-msg" id="nlMsg" role="status">🎉 You're in! Check your inbox for your free donut code.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==========================================================================
+     FOOTER
+     ========================================================================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="CRAVEBITE home">
+          <svg class="logo-mark" aria-hidden="true"><use href="#donut-mark"/></svg>
+          <span class="logo-text"><span class="crave">CRAVE</span><span class="bite">BITE</span></span>
+        </a>
+        <p>Handcrafted donuts, cookies and burgers — baked fresh every morning since 2014. Bite into happiness.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li class="contact-li"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>128 Sugar Lane,<br />Sweet District, NY 10012</span></li>
+          <li class="contact-li"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>+1 (555) 018-2024</span></li>
+          <li class="contact-li"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>hello@cravebite.com</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <ul class="footer-hours">
+          <li><span>Mon – Thu</span><b>08:00 – 21:00</b></li>
+          <li><span>Fri – Sat</span><b>08:00 – 23:00</b></li>
+          <li><span>Sunday</span><b>09:00 – 20:00</b></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year">2025</span> CRAVEBITE. All rights reserved. Made with 🍩 and love.</p>
+      <div class="pay-icons" aria-label="Accepted payment methods">
+        <i class="fa-brands fa-cc-visa" aria-hidden="true"></i>
+        <i class="fa-brands fa-cc-mastercard" aria-hidden="true"></i>
+        <i class="fa-brands fa-cc-amex" aria-hidden="true"></i>
+        <i class="fa-brands fa-cc-paypal" aria-hidden="true"></i>
+        <i class="fa-brands fa-cc-apple-pay" aria-hidden="true"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==========================================================================
+     BACK TO TOP
+     ========================================================================== -->
+<button class="to-top" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#donut-mark"/></svg>
+</button>
+
+<!-- ==========================================================================
+     LIGHTBOX
+     ========================================================================== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" id="lbClose" aria-label="Close image preview"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <img id="lbImg" src="" alt="Enlarged food photo" />
+</div>
+
+<!-- ==========================================================================
+     LIBRARIES
+     ========================================================================== -->
+<script src="https://unpkg.com/three@0.150.1/build/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+<script>
+/* ==========================================================================
+   CRAVEBITE — MAIN JAVASCRIPT
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const $  = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(hover: none)').matches;
+  const hasGSAP = typeof window.gsap !== 'undefined';
+  const hasST   = hasGSAP && typeof window.ScrollTrigger !== 'undefined';
+  const hasTHREE = typeof window.THREE !== 'undefined';
+
+  if (hasST) gsap.registerPlugin(ScrollTrigger);
+
+  /* ------------------------------------------------------------------------
+     PRELOADER
+     ------------------------------------------------------------------------ */
+  const loader    = $('#loader');
+  const loaderBar = $('#loaderBar');
+  let progress    = 0;
+  let loaderDone  = false;
+
+  const loadTick = setInterval(() => {
+    progress = Math.min(progress + Math.random() * 16, 92);
+    loaderBar.style.width = progress + '%';
+  }, 130);
+
+  function finishLoader() {
+    if (loaderDone) return;
+    loaderDone = true;
+    clearInterval(loadTick);
+    loaderBar.style.width = '100%';
+
+    setTimeout(() => {
+      loader.classList.add('done');
+      setTimeout(() => {
+        document.body.classList.add('loaded');
+        heroIntro();
+        hero3DIntro();
+      }, 180);
+    }, 380);
+  }
+
+  window.addEventListener('load', () => setTimeout(finishLoader, 550));
+  setTimeout(finishLoader, 4500);
+
+  /* ------------------------------------------------------------------------
+     SCROLL PROGRESS / HEADER / BACK TO TOP
+     ------------------------------------------------------------------------ */
+  const header   = $('#siteHeader');
+  const progressEl = $('#scrollProgress');
+  const toTop    = $('#toTop');
+
+  function onScrollUI() {
+    const scrolled = window.scrollY || document.documentElement.scrollTop;
+    const height   = document.documentElement.scrollHeight - window.innerHeight;
+    const pct      = height > 0 ? (scrolled / height) * 100 : 0;
+
+    progressEl.style.width = pct + '%';
+    header.classList.toggle('scrolled', scrolled > 60);
+    toTop.classList.toggle('show', scrolled > 600);
+  }
+  window.addEventListener('scroll', onScrollUI, { passive: true });
+  onScrollUI();
+
+  toTop.addEventListener('click', () => {
+    if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.4 });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ------------------------------------------------------------------------
+     MOBILE MENU
+     ------------------------------------------------------------------------ */
+  const hamburger = $('#hamburger');
+  const mobileMenu = $('#mobileMenu');
+  const mmClose = $('#mmClose');
+
+  function openMenu() {
+    mobileMenu.classList.add('open');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    hamburger.classList.add('active');
+    hamburger.setAttribute('aria-expanded', 'true');
+    hamburger.setAttribute('aria-label', 'Close menu');
+    document.body.style.overflow = 'hidden';
+
+    if (hasGSAP && !prefersReduced) {
+      gsap.fromTo('.mobile-menu .mm-link',
+        { yPercent: 110, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: .6, stagger: .07, ease: 'power3.out', delay: .12, overwrite: true });
+    }
+  }
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Open menu');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+  });
+  mmClose.addEventListener('click', closeMenu);
+  $$('.mm-link', mobileMenu).forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMenu();
+  });
+
+  /* ------------------------------------------------------------------------
+     SMOOTH SCROLLING
+     ------------------------------------------------------------------------ */
+  let lenis = null;
+  if (typeof window.Lenis !== 'undefined' && !prefersReduced) {
+    lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.6
+    });
+    window.__lenis = lenis;
+
+    if (hasST) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    }
+  }
+
+  $$('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const id = link.getAttribute('href');
+      if (id.length < 2) return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(target, { offset: -80, duration: 1.2 });
+      else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     RIPPLE ON BUTTONS
+     ------------------------------------------------------------------------ */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn');
+    if (!btn || prefersReduced) return;
+
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top  = (e.clientY - rect.top  - size / 2) + 'px';
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 720);
+  });
+
+  /* ------------------------------------------------------------------------
+     HERO TEXT INTRO
+     ------------------------------------------------------------------------ */
+  let heroIntroPlayed = false;
+  function heroIntro() {
+    if (heroIntroPlayed) return;
+    heroIntroPlayed = true;
+
+    if (!hasGSAP || prefersReduced) return;
+
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.from('.hero .badge', { y: 18, opacity: 0, duration: 0.55 })
+      .from('.hero-title', { y: 30, opacity: 0, duration: 0.8 }, '-=0.3')
+      .from('.hero-sub', { y: 22, opacity: 0, duration: 0.65 }, '-=0.42')
+      .from('.hero-cta .btn', { y: 22, opacity: 0, duration: 0.55 }, '-=0.42')
+      .from('.hero-deco span, .hero-deco .star', {
+        scale: 0, opacity: 0, duration: 0.55, stagger: 0.05, ease: 'back.out(2)'
+      }, '-=0.7');
+  }
+
+  /* ------------------------------------------------------------------------
+     3D HERO SCENE (Realistic Donuts & Burger)
+     ------------------------------------------------------------------------ */
+  let scene, camera, renderer, clock;
+  let heroGroup, burgerGroup, donut1Group, donut2Group;
+  let burgerLayers = {};
+  let raycaster, pointerNDC;
+  let mouseNX = 0, mouseNY = 0;
+  let isHovering = false;
+  let renderActive = true;
+  let threeReady = false;
+  let introFinished = false;
+
+  function webglAvailable() {
+    try {
+      const c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext &&
+        (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch (err) { return false; }
+  }
+
+  function initHero3D() {
+    const canvas = $('#heroCanvas');
+    if (!canvas) return;
+
+    if (!hasTHREE || !webglAvailable()) {
+      canvas.style.display = 'none';
+      return;
+    }
+
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas, antialias: true, alpha: true, powerPreference: 'high-performance'
+      });
+    } catch (err) {
+      canvas.style.display = 'none';
+      return;
+    }
+
+    const heroEl = canvas.parentElement;
+    let W = heroEl.clientWidth || window.innerWidth;
+    let H = heroEl.clientHeight || window.innerHeight;
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(W, H, false);
+    if ('outputEncoding' in renderer) renderer.outputEncoding = THREE.sRGBEncoding;
+    if ('toneMapping' in renderer) {
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+    }
+
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
+    camera.position.set(0, 2.5, 9);
+    camera.lookAt(0, 0, 0);
+    clock = new THREE.Clock();
+
+    // Environment map for realistic reflections
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 0, 128);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.3, '#fff0f5');
+    g.addColorStop(0.7, '#ffd6e7');
+    g.addColorStop(1, '#ff5fa2');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(c);
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    scene.environment = pmrem.fromEquirectangular(tex).texture;
+    pmrem.dispose();
+    tex.dispose();
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xffd6e7, 0.8));
+
+    const keyLight = new THREE.DirectionalLight(0xfff5e6, 2.2);
+    keyLight.position.set(5, 8, 7);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(0xFF5FA2, 3.5, 30);
+    rimLight.position.set(-7, -3, -6);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    fillLight.position.set(-5, 3, 6);
+    scene.add(fillLight);
+
+    // --- Main Group ---
+    heroGroup = new THREE.Group();
+    scene.add(heroGroup);
+
+    // --- 1. Realistic Burger ---
+    burgerGroup = new THREE.Group();
+    burgerGroup.position.set(2.2, -0.2, 0);
+    burgerGroup.rotation.y = -0.3;
+    heroGroup.add(burgerGroup);
+
+    // Bottom bun
+    const bottomBunGeo = new THREE.CylinderGeometry(1.6, 1.45, 0.5, 48);
+    const bottomBunMat = new THREE.MeshPhysicalMaterial({
+      color: 0xD7903B, roughness: 0.65, metalness: 0,
+      clearcoat: 0.2, clearcoatRoughness: 0.6, sheen: 0.3, sheenColor: 0xE8A04C
+    });
+    const bottomBun = new THREE.Mesh(bottomBunGeo, bottomBunMat);
+    bottomBun.position.y = -1.2;
+    burgerGroup.add(bottomBun);
+    burgerLayers.bottomBun = bottomBun;
+
+    // Patty 1
+    const pattyGeo = new THREE.CylinderGeometry(1.65, 1.65, 0.45, 48);
+    const pattyMat = new THREE.MeshPhysicalMaterial({
+      color: 0x4A2A18, roughness: 0.95, metalness: 0.05,
+      clearcoat: 0.1, clearcoatRoughness: 0.8
+    });
+    const patty1 = new THREE.Mesh(pattyGeo, pattyMat);
+    patty1.position.y = -0.7;
+    patty1.scale.set(1.02, 1, 1.05);
+    burgerGroup.add(patty1);
+    burgerLayers.patty1 = patty1;
+
+    // Cheese
+    const cheeseGeo = new THREE.BoxGeometry(3.4, 0.12, 3.4);
+    const cheeseMat = new THREE.MeshPhysicalMaterial({
+      color: 0xFFC928, roughness: 0.3, metalness: 0.05,
+      clearcoat: 0.9, clearcoatRoughness: 0.1, transmission: 0.1
+    });
+    const cheese = new THREE.Mesh(cheeseGeo, cheeseMat);
+    cheese.position.y = -0.4;
+    cheese.rotation.y = Math.PI / 4;
+    const pos = cheeseGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      let x = pos.getX(i), z = pos.getZ(i);
+      if (Math.abs(x) > 1.5 && Math.abs(z) > 1.5) {
+        pos.setY(i, pos.getY(i) - 0.35);
+      }
+    }
+    cheeseGeo.computeVertexNormals();
+    burgerGroup.add(cheese);
+    burgerLayers.cheese = cheese;
+
+    // Patty 2
+    const patty2 = new THREE.Mesh(pattyGeo, pattyMat);
+    patty2.position.y = -0.15;
+    patty2.scale.set(1.05, 1, 1.02);
+    burgerGroup.add(patty2);
+    burgerLayers.patty2 = patty2;
+
+    // Tomato
+    const tomatoGeo = new THREE.CylinderGeometry(1.6, 1.6, 0.18, 48);
+    const tomatoMat = new THREE.MeshPhysicalMaterial({
+      color: 0xE53935, roughness: 0.45, metalness: 0.05,
+      clearcoat: 0.5, clearcoatRoughness: 0.3, sheen: 0.2
+    });
+    const tomato = new THREE.Mesh(tomatoGeo, tomatoMat);
+    tomato.position.y = 0.15;
+    burgerGroup.add(tomato);
+    burgerLayers.tomato = tomato;
+
+    // Lettuce
+    const lettuceGeo = new THREE.CylinderGeometry(1.75, 1.75, 0.16, 48);
+    const lettuceMat = new THREE.MeshPhysicalMaterial({
+      color: 0x8BC34A, roughness: 0.75, metalness: 0,
+      clearcoat: 0.1, clearcoatRoughness: 0.9, sheen: 0.4
+    });
+    const lettuce = new THREE.Mesh(lettuceGeo, lettuceMat);
+    lettuce.position.y = 0.4;
+    const lPos = lettuceGeo.attributes.position;
+    for (let i = 0; i < lPos.count; i++) {
+      let x = lPos.getX(i), z = lPos.getZ(i);
+      let dist = Math.sqrt(x * x + z * z);
+      if (dist > 1.6) {
+        let angle = Math.atan2(z, x);
+        let wobble = Math.sin(angle * 8) * 0.18;
+        lPos.setX(i, x + Math.cos(angle) * wobble);
+        lPos.setZ(i, z + Math.sin(angle) * wobble);
+      }
+    }
+    lettuceGeo.computeVertexNormals();
+    burgerGroup.add(lettuce);
+    burgerLayers.lettuce = lettuce;
+
+    // Top Bun
+    const topBunGeo = new THREE.SphereGeometry(1.75, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2);
+    const topBunMat = new THREE.MeshPhysicalMaterial({
+      color: 0xE8A04C, roughness: 0.6, metalness: 0.02,
+      clearcoat: 0.3, clearcoatRoughness: 0.5, sheen: 0.4
+    });
+    const topBun = new THREE.Mesh(topBunGeo, topBunMat);
+    topBun.scale.set(1, 0.85, 1);
+    topBun.position.y = 0.55;
+    burgerGroup.add(topBun);
+    burgerLayers.topBun = topBun;
+
+    // Sesame seeds
+    const seedGeo = new THREE.SphereGeometry(0.06, 8, 8);
+    const seedMat = new THREE.MeshStandardMaterial({ color: 0xFFF3D6, roughness: 0.5 });
+    for (let i = 0; i < 30; i++) {
+      const seed = new THREE.Mesh(seedGeo, seedMat);
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.random() * Math.PI / 2.2;
+      const r = 1.75;
+      seed.position.set(
+        Math.cos(theta) * Math.sin(phi) * r,
+        Math.cos(phi) * r * 0.85 + 0.55,
+        Math.sin(theta) * Math.sin(phi) * r
+      );
+      seed.scale.set(1.5, 0.5, 1);
+      seed.lookAt(seed.position.clone().multiplyScalar(2));
+      topBun.add(seed);
+    }
+
+    // --- 2. Realistic Donut 1 (Classic Glazed) ---
+    donut1Group = new THREE.Group();
+    donut1Group.position.set(-2.4, 0.8, 1.5);
+    heroGroup.add(donut1Group);
+
+    const doughGeo = new THREE.TorusGeometry(1.0, 0.45, 32, 64);
+    const doughMat = new THREE.MeshPhysicalMaterial({
+      color: 0xD9A15C, roughness: 0.85, metalness: 0,
+      clearcoat: 0.1, clearcoatRoughness: 0.8, sheen: 0.3
+    });
+    const dough = new THREE.Mesh(doughGeo, doughMat);
+    donut1Group.add(dough);
+
+    const glazeGeo = new THREE.TorusGeometry(1.0, 0.48, 32, 64);
+    const glazeMat = new THREE.MeshPhysicalMaterial({
+      color: 0xFF8CB6, roughness: 0.08, metalness: 0.0,
+      clearcoat: 1.0, clearcoatRoughness: 0.05, transmission: 0.1, ior: 1.4
+    });
+    const glaze = new THREE.Mesh(glazeGeo, glazeMat);
+    glaze.position.z = 0.03;
+    donut1Group.add(glaze);
+
+    // Sprinkles on donut 1
+    const sprinkleGeo = new THREE.CapsuleGeometry(0.04, 0.12, 4, 8);
+    const sprinkleColors = [0xFFFFFF, 0xFF5FA2, 0x111111, 0xFFD6E7];
+    for (let i = 0; i < 40; i++) {
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.random() * Math.PI * 2;
+      const rr = 0.48;
+      const x = (1.0 + rr * Math.cos(phi)) * Math.cos(theta);
+      const y = (1.0 + rr * Math.cos(phi)) * Math.sin(theta);
+      const z = rr * Math.sin(phi) + 0.03;
+      const mat = new THREE.MeshStandardMaterial({
+        color: sprinkleColors[i % sprinkleColors.length], roughness: 0.4
+      });
+      const m = new THREE.Mesh(sprinkleGeo, mat);
+      m.position.set(x, y, z);
+      const n = new THREE.Vector3(Math.cos(phi) * Math.cos(theta), Math.cos(phi) * Math.sin(theta), Math.sin(phi)).normalize();
+      const rnd = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+      const tangent = new THREE.Vector3().crossVectors(n, rnd).normalize();
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
+      donut1Group.add(m);
+    }
+
+    // --- 3. Realistic Donut 2 (Chocolate) ---
+    donut2Group = new THREE.Group();
+    donut2Group.position.set(-1.8, -1.0, 2.2);
+    donut2Group.scale.setScalar(0.8);
+    heroGroup.add(donut2Group);
+
+    const chocoDoughMat = new THREE.MeshPhysicalMaterial({
+      color: 0x3A2318, roughness: 0.6, metalness: 0.05,
+      clearcoat: 0.5, clearcoatRoughness: 0.3
+    });
+    const chocoDough = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.42, 32, 64), chocoDoughMat);
+    donut2Group.add(chocoDough);
+
+    const chocoGlazeMat = new THREE.MeshPhysicalMaterial({
+      color: 0x4A2A18, roughness: 0.15, metalness: 0.05,
+      clearcoat: 1.0, clearcoatRoughness: 0.1
+    });
+    const chocoGlaze = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.46, 32, 64), chocoGlazeMat);
+    chocoGlaze.position.z = 0.02;
+    donut2Group.add(chocoGlaze);
+
+    // White drizzle
+    const drizzleMat = new THREE.MeshPhysicalMaterial({
+      color: 0xFFFFFF, roughness: 0.2, metalness: 0.0,
+      clearcoat: 1.0, clearcoatRoughness: 0.05
+    });
+    for (let i = 0; i < 12; i++) {
+      const angle = (i / 12) * Math.PI * 2;
+      const drizzleGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.6, 6);
+      const drizzle = new THREE.Mesh(drizzleGeo, drizzleMat);
+      drizzle.position.set(Math.cos(angle) * 1.0, Math.sin(angle) * 1.0, 0.48);
+      drizzle.rotation.z = angle + Math.PI / 2;
+      drizzle.rotation.x = Math.PI / 2;
+      donut2Group.add(drizzle);
+    }
+
+    // Resize
+    function resize() {
+      W = heroEl.clientWidth || window.innerWidth;
+      H = heroEl.clientHeight || window.innerHeight;
+      camera.aspect = W / H;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(W, H, false);
+      applyLayout();
+    }
+
+    function applyLayout() {
+      const w = W;
+      if (w >= 1024) {
+        heroGroup.position.set(2.8, 0, 0);
+        heroGroup.scale.setScalar(1.0);
+      } else if (w >= 768) {
+        heroGroup.position.set(1.5, 0.5, 0);
+        heroGroup.scale.setScalar(0.85);
+      } else {
+        heroGroup.position.set(0, 1.8, 0);
+        heroGroup.scale.setScalar(0.75);
+      }
+    }
+    applyLayout();
+    window.addEventListener('resize', resize, { passive: true });
+
+    // Mouse Parallax
+    if (!isTouch) {
+      heroEl.addEventListener('pointermove', (e) => {
+        const r = heroEl.getBoundingClientRect();
+        mouseNX = ((e.clientX - r.left) / r.width) * 2 - 1;
+        mouseNY = ((e.clientY - r.top) / r.height) * 2 - 1;
+      }, { passive: true });
+
+      heroEl.addEventListener('pointerleave', () => {
+        mouseNX = 0; mouseNY = 0;
+      });
+
+      // Raycaster for hover/click on burger
+      raycaster = new THREE.Raycaster();
+      pointerNDC = new THREE.Vector2(-10, -10);
+
+      heroEl.addEventListener('pointermove', (e) => {
+        const r = heroEl.getBoundingClientRect();
+        pointerNDC.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        pointerNDC.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      });
+
+      heroEl.addEventListener('click', () => {
+        if (!threeReady) return;
+        raycaster.setFromCamera(pointerNDC, camera);
+        const burgerMeshes = Object.values(burgerLayers);
+        const hits = raycaster.intersectObjects(burgerMeshes, false);
+        if (hits.length > 0) {
+          triggerExplosion();
+        }
+      });
+    }
+
+    // Animation Loop
+    let elapsed = 0;
+    function render() {
+      requestAnimationFrame(render);
+      if (!renderActive || !threeReady) return;
+
+      const dt = Math.min(clock.getDelta(), 0.05);
+      elapsed += dt;
+
+      // Parallax tilt
+      const targetRotY = mouseNX * 0.4;
+      const targetRotX = -mouseNY * 0.3;
+      heroGroup.rotation.y += (targetRotY - heroGroup.rotation.y) * 0.05;
+      heroGroup.rotation.x += (targetRotX - heroGroup.rotation.x) * 0.05;
+
+      // Auto sway on touch
+      if (isTouch) {
+        heroGroup.rotation.y += Math.sin(elapsed * 0.5) * 0.002;
+        heroGroup.rotation.x += Math.cos(elapsed * 0.4) * 0.001;
+      }
+
+      // Float
+      if (introFinished) {
+        heroGroup.position.y = Math.sin(elapsed * 1.5) * 0.12;
+        donut1Group.rotation.z = Math.sin(elapsed * 0.8) * 0.2;
+        donut2Group.rotation.z = Math.cos(elapsed * 0.6) * 0.2;
+      }
+
+      // Hover check on burger
+      if (!isTouch && raycaster) {
+        raycaster.setFromCamera(pointerNDC, camera);
+        const burgerMeshes = Object.values(burgerLayers);
+        const hits = raycaster.intersectObjects(burgerMeshes, false);
+        const nowHover = hits.length > 0;
+        if (nowHover !== isHovering) {
+          isHovering = nowHover;
+          gsap.to(burgerGroup.scale, {
+            x: isHovering ? 1.05 : 1,
+            y: isHovering ? 1.05 : 1,
+            z: isHovering ? 1.05 : 1,
+            duration: 0.4,
+            ease: 'back.out(2)'
+          });
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    threeReady = true;
+    render();
+
+    document.addEventListener('visibilitychange', () => {
+      renderActive = !document.hidden;
+      if (renderActive && clock) clock.getDelta();
+    });
+  }
+
+  // Exploded View Animation
+  function triggerExplosion() {
+    if (!hasGSAP || prefersReduced) return;
+
+    const tl = gsap.timeline();
+
+    // Split apart
+    tl.to(burgerLayers.topBun.position, { y: 2.5, duration: 0.6, ease: 'power3.out' }, 0)
+      .to(burgerLayers.lettuce.position, { y: 1.8, rotation: Math.PI / 4, duration: 0.6, ease: 'power3.out' }, 0)
+      .to(burgerLayers.tomato.position, { y: 1.2, rotation: -Math.PI / 4, duration: 0.6, ease: 'power3.out' }, 0)
+      .to(burgerLayers.cheese.position, { y: 0.5, rotation: Math.PI / 2, duration: 0.6, ease: 'power3.out' }, 0)
+      .to(burgerLayers.patty2.position, { y: -0.2, duration: 0.6, ease: 'power3.out' }, 0)
+      .to(burgerLayers.patty1.position, { y: -1.0, duration: 0.6, ease: 'power3.out' }, 0)
+      .to(burgerLayers.bottomBun.position, { y: -2.2, duration: 0.6, ease: 'power3.out' }, 0)
+      .to(burgerGroup.scale, { x: 1.15, y: 1.15, z: 1.15, duration: 0.6, ease: 'power3.out' }, 0)
+
+      // Reassemble
+      .to(burgerLayers.topBun.position, { y: 0.55, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
+      .to(burgerLayers.lettuce.position, { y: 0.4, rotation: 0, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
+      .to(burgerLayers.tomato.position, { y: 0.15, rotation: 0, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
+      .to(burgerLayers.cheese.position, { y: -0.4, rotation: Math.PI / 4, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
+      .to(burgerLayers.patty2.position, { y: -0.15, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
+      .to(burgerLayers.patty1.position, { y: -0.7, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
+      .to(burgerLayers.bottomBun.position, { y: -1.2, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
+      .to(burgerGroup.scale, { x: 1, y: 1, z: 1, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2);
+  }
+
+  function hero3DIntro() {
+    if (!threeReady || !hasGSAP || prefersReduced) {
+      introFinished = true;
+      return;
+    }
+
+    // Drop in
+    const tl = gsap.timeline({
+      onComplete: () => {
+        introFinished = true;
+        // Auto trigger explosion after a brief delay
+        setTimeout(triggerExplosion, 1200);
+      }
+    });
+
+    tl.from(heroGroup.position, { y: 10, duration: 1.5, ease: 'bounce.out' })
+      .from(heroGroup.rotation, { x: Math.PI * 2, duration: 1.5, ease: 'power2.out' }, 0);
+  }
+
+  initHero3D();
+
+  /* ------------------------------------------------------------------------
+     SECTION SCROLL ANIMATIONS
+     ------------------------------------------------------------------------ */
+  function initScrollAnimations() {
+    if (!hasST || prefersReduced) return;
+
+    const isDesktop = () => window.innerWidth >= 1024;
+
+    $$('.section-head').forEach(head => {
+      const parts = head.querySelectorAll('.section-label, .section-title, .section-sub');
+      gsap.from(parts, {
+        y: 38, opacity: 0, duration: 0.85, stagger: 0.1, ease: 'power3.out',
+        scrollTrigger: { trigger: head, start: 'top 86%', once: true }
+      });
+    });
+
+    $$('#aboutMedia .about-img').forEach((img, i) => {
+      gsap.from(img, {
+        clipPath: 'inset(0 0 100% 0)',
+        duration: 1.15, ease: 'power3.inOut', delay: i * 0.12,
+        scrollTrigger: { trigger: '#aboutMedia', start: 'top 82%', once: true }
+      });
+    });
+    gsap.from('#aboutMedia .about-img img', {
+      scale: 1.25, duration: 1.5, ease: 'power3.out', stagger: 0.1,
+      scrollTrigger: { trigger: '#aboutMedia', start: 'top 82%', once: true }
+    });
+    gsap.from('.about-text p', {
+      y: 26, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: '.about-text', start: 'top 84%', once: true }
+    });
+
+    gsap.from('.cat-card', {
+      y: 60, opacity: 0, scale: 0.9, duration: 0.9, stagger: 0.09, ease: 'back.out(1.7)',
+      scrollTrigger: { trigger: '.cat-grid', start: 'top 84%', once: true }
+    });
+
+    if (!window.matchMedia('(hover: none)').matches) {
+      $$('.cat-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(800px) rotateY(${px * 12}deg) rotateX(${-py * 12}deg) translateY(-8px)`;
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+    }
+
+    gsap.from('.product', {
+      y: 70, opacity: 0, duration: 0.85, stagger: 0.08, ease: 'power3.out',
+      scrollTrigger: { trigger: '#productGrid', start: 'top 84%', once: true }
+    });
+
+    const burgerStage = $('#burgerStage');
+    if (burgerStage && isDesktop()) {
+      const layers = $$('.burger-layers .layer');
+      gsap.to(layers, {
+        y: (i) => parseFloat(layers[i].dataset.gap || 0), ease: 'none',
+        scrollTrigger: {
+          trigger: burgerStage, start: 'top top+=90', end: '+=900',
+          scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true
+        }
+      });
+      gsap.from('.burger-layers .lbl', {
+        opacity: 0, x: -14, duration: 0.5, stagger: 0.06,
+        scrollTrigger: { trigger: burgerStage, start: 'top top+=280', end: '+=700', scrub: 1 }
+      });
+    } else if (burgerStage) {
+      gsap.from('.burger-layers .layer', {
+        y: 30, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out',
+        scrollTrigger: { trigger: burgerStage, start: 'top 80%', once: true }
+      });
+      gsap.from('.burger-layers .lbl', {
+        opacity: 0, duration: 0.5, stagger: 0.08, delay: 0.3,
+        scrollTrigger: { trigger: burgerStage, start: 'top 80%', once: true }
+      });
+    }
+
+    gsap.from('.drip path', {
+      yPercent: -100, duration: 1.4, ease: 'power3.out',
+      scrollTrigger: { trigger: '.choco-spotlight', start: 'top 88%', once: true }
+    });
+    gsap.from('.big-donut', {
+      scale: 0.6, opacity: 0, duration: 1.2, ease: 'back.out(1.6)',
+      scrollTrigger: { trigger: '.choco-media', start: 'top 82%', once: true }
+    });
+    gsap.from('.choco-list li', {
+      x: 40, opacity: 0, duration: 0.75, stagger: 0.13, ease: 'power3.out',
+      scrollTrigger: { trigger: '.choco-list', start: 'top 86%', once: true }
+    });
+
+    const ccTrack = $('#ccTrack');
+    const ccSection = $('.cookie-corner');
+    if (ccTrack && ccSection && isDesktop()) {
+      const amount = () => Math.max(0, ccTrack.scrollWidth - window.innerWidth + 44);
+      gsap.to(ccTrack, {
+        x: () => -amount(), ease: 'none',
+        scrollTrigger: {
+          trigger: ccSection, start: 'top top', end: () => '+=' + (amount() + window.innerHeight * 0.4),
+          scrub: 0.8, pin: true, anticipatePin: 1, invalidateOnRefresh: true
+        }
+      });
+    } else if (ccTrack) {
+      ccTrack.style.overflowX = 'auto';
+      ccTrack.style.scrollSnapType = 'x mandatory';
+      $$('.cookie-card').forEach(c => c.style.scrollSnapAlign = 'center');
+    }
+
+    const stepsWrap = $('#stepsWrap');
+    const stepsLine = $('#stepsLine');
+    if (stepsWrap && stepsLine) {
+      gsap.to(stepsLine, {
+        height: '100%', ease: 'none',
+        scrollTrigger: { trigger: stepsWrap, start: 'top 72%', end: 'bottom 72%', scrub: 0.6 }
+      });
+      $$('.step-icon').forEach((icon, i) => {
+        gsap.from(icon, {
+          scale: 0, rotate: -40, opacity: 0, duration: 0.65, ease: 'back.out(2.4)',
+          scrollTrigger: { trigger: icon, start: 'top 84%', once: true, delay: i * 0.05 }
+        });
+      });
+    }
+
+    gsap.from('.deal', {
+      y: 60, opacity: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: '.deals', start: 'top 84%', once: true }
+    });
+
+    gsap.from('.gallery-item', {
+      y: 50, opacity: 0, scale: 0.94, duration: 0.8, stagger: 0.07, ease: 'power3.out',
+      scrollTrigger: { trigger: '#masonry', start: 'top 84%', once: true }
+    });
+
+    gsap.from('.tst-viewport', {
+      y: 50, opacity: 0, duration: 0.9, ease: 'power3.out',
+      scrollTrigger: { trigger: '.testimonials', start: 'top 82%', once: true }
+    });
+
+    gsap.from('.nl-inner > *', {
+      y: 34, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: '.newsletter', start: 'top 80%', once: true }
+    });
+
+    gsap.from('.footer-grid > *', {
+      y: 30, opacity: 0, duration: 0.75, stagger: 0.09, ease: 'power3.out',
+      scrollTrigger: { trigger: '.site-footer', start: 'top 88%', once: true }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     COUNTERS
+     ------------------------------------------------------------------------ */
+  function initCounters() {
+    $$('[data-count]').forEach(el => {
+      const target = parseInt(el.dataset.count, 10) || 0;
+      const run = () => {
+        if (!hasGSAP || prefersReduced) {
+          el.textContent = target.toLocaleString();
+          return;
+        }
+        const obj = { v: 0 };
+        gsap.to(obj, {
+          v: target, duration: 2, ease: 'power2.out',
+          onUpdate: () => { el.textContent = Math.round(obj.v).toLocaleString(); }
+        });
+      };
+      if (hasST && !prefersReduced) {
+        ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: run });
+      } else {
+        run();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     MARQUEE SPEED
+     ------------------------------------------------------------------------ */
+  function initMarquee() {
+    const track = $('#marqueeTrack');
+    if (!track || prefersReduced) return;
+
+    let lastScroll = window.scrollY;
+    let currentDur = 26;
+
+    window.addEventListener('scroll', () => {
+      const now = window.scrollY;
+      const delta = Math.abs(now - lastScroll);
+      lastScroll = now;
+      const target = Math.max(9, 26 - Math.min(delta * 0.35, 17));
+      currentDur += (target - currentDur) * 0.12;
+      track.style.animationDuration = currentDur + 's';
+    }, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     ADD TO CART
+     ------------------------------------------------------------------------ */
+  let cartItems = 0;
+  const cartCountEl = $('#cartCount');
+  const cartBtnEl = $('#cartBtn');
+
+  function bumpBadge() {
+    cartCountEl.textContent = cartItems;
+    cartBtnEl.setAttribute('aria-label', `Shopping cart, ${cartItems} item${cartItems === 1 ? '' : 's'}`);
+    cartCountEl.classList.remove('bump');
+    void cartCountEl.offsetWidth;
+    cartCountEl.classList.add('bump');
+  }
+
+  function flyToCart(startEl) {
+    if (!hasGSAP || prefersReduced) { bumpBadge(); return; }
+    const startRect = startEl.getBoundingClientRect();
+    const endRect = cartBtnEl.getBoundingClientRect();
+
+    const orb = document.createElement('span');
+    orb.className = 'fly-orb';
+    orb.style.left = (startRect.left + startRect.width / 2) + 'px';
+    orb.style.top  = (startRect.top + startRect.height / 2) + 'px';
+    document.body.appendChild(orb);
+
+    const dx = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
+    const dy = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
+
+    gsap.timeline({
+      onComplete: () => {
+        orb.remove();
+        bumpBadge();
+        gsap.fromTo(cartBtnEl, { scale: 1 }, { scale: 1.22, duration: 0.22, yoyo: true, repeat: 1, ease: 'power2.out' });
+      }
+    })
+    .to(orb, { x: dx * 0.35, y: dy * 0.35 - 90, scale: 1.25, duration: 0.34, ease: 'power2.out' })
+    .to(orb, { x: dx, y: dy, scale: 0.35, duration: 0.42, ease: 'power2.in' });
+  }
+
+  $$('.add-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      cartItems += 1;
+      flyToCart(btn);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     GALLERY LIGHTBOX
+     ------------------------------------------------------------------------ */
+  const lightbox = $('#lightbox');
+  const lbImg = $('#lbImg');
+  const lbClose = $('#lbClose');
+  let lastFocused = null;
+
+  function openLightbox(src, alt) {
+    lastFocused = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = alt || 'Enlarged food photo';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocused) lastFocused.focus();
+  }
+
+  $$('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const img = item.querySelector('img');
+      openLightbox(item.dataset.full || img.src, img.alt);
+    });
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+
+  /* ------------------------------------------------------------------------
+     TESTIMONIALS CAROUSEL
+     ------------------------------------------------------------------------ */
+  function initTestimonials() {
+    const track = $('#tstTrack');
+    if (!track) return;
+
+    const slides = $$('.tst-slide', track);
+    const dotsWrap = $('#tstDots');
+    const prevBtn = $('#tstPrev');
+    const nextBtn = $('#tstNext');
+    let index = 0;
+    let autoTimer = null;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Go to testimonial ${i + 1}`);
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => { go(i); restartAuto(); });
+      dotsWrap.appendChild(dot);
+    });
+
+    const dots = $$('button', dotsWrap);
+
+    function go(i) {
+      index = (i + slides.length) % slides.length;
+      track.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach((d, di) => d.classList.toggle('active', di === index));
+    }
+    function next() { go(index + 1); }
+    function prev() { go(index - 1); }
+    function restartAuto() {
+      clearInterval(autoTimer);
+      if (!prefersReduced) autoTimer = setInterval(next, 5200);
+    }
+
+    nextBtn.addEventListener('click', () => { next(); restartAuto(); });
+    prevBtn.addEventListener('click', () => { prev(); restartAuto(); });
+
+    let startX = 0, isDown = false;
+    track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; isDown = true; }, { passive: true });
+    track.addEventListener('touchend', (e) => {
+      if (!isDown) return;
+      isDown = false;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 45) { dx < 0 ? next() : prev(); restartAuto(); }
+    }, { passive: true });
+
+    restartAuto();
+  }
+
+  /* ------------------------------------------------------------------------
+     COUNTDOWN TIMERS
+     ------------------------------------------------------------------------ */
+  function initCountdowns() {
+    const boxes = $$('[data-countdown]');
+    if (!boxes.length) return;
+
+    const endTime = Date.now() + (3 * 24 * 60 * 60 * 1000) + (7 * 60 * 60 * 1000);
+
+    boxes.forEach(box => {
+      box.innerHTML = `
+        <div class="cd-box"><b data-d>00</b><small>Days</small></div>
+        <div class="cd-box"><b data-h>00</b><small>Hrs</small></div>
+        <div class="cd-box"><b data-m>00</b><small>Min</small></div>
+        <div class="cd-box"><b data-s>00</b><small>Sec</small></div>`;
+    });
+
+    function tick() {
+      let diff = Math.max(0, endTime - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const pad = (n) => String(n).padStart(2, '0');
+
+      boxes.forEach(box => {
+        box.querySelector('[data-d]').textContent = pad(d);
+        box.querySelector('[data-h]').textContent = pad(h);
+        box.querySelector('[data-m]').textContent = pad(m);
+        box.querySelector('[data-s]').textContent = pad(s);
+      });
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  /* ------------------------------------------------------------------------
+     NEWSLETTER
+     ------------------------------------------------------------------------ */
+  function initNewsletter() {
+    const form = $('#nlForm');
+    if (!form) return;
+
+    const field = $('#nlField');
+    const input = $('#nlEmail');
+    const msg = $('#nlMsg');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const value = input.value.trim();
+
+      if (!emailRe.test(value)) {
+        field.classList.add('error');
+        input.focus();
+        return;
+      }
+
+      field.classList.remove('error');
+      msg.classList.add('show');
+      form.reset();
+
+      spawnConfetti(input.getBoundingClientRect());
+
+      if (hasGSAP && !prefersReduced) {
+        gsap.fromTo(msg, { scale: 0.85 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.5)' });
+      }
+    });
+
+    input.addEventListener('input', () => field.classList.remove('error'));
+  }
+
+  function spawnConfetti(rect) {
+    const colors = ['#FF5FA2', '#FFD6E7', '#E0357F', '#FFFFFF', '#111111'];
+    const originX = rect.left + rect.width / 2;
+    const originY = rect.top + rect.height / 2;
+
+    for (let i = 0; i < 44; i++) {
+      const el = document.createElement('span');
+      el.className = 'confetti';
+      el.style.background = colors[i % colors.length];
+      el.style.left = originX + 'px';
+      el.style.top = originY + 'px';
+      el.style.width = (6 + Math.random() * 8) + 'px';
+      el.style.height = (4 + Math.random() * 5) + 'px';
+      if (i % 3 === 0) el.style.borderRadius = '2px';
+      document.body.appendChild(el); 
+
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 90 + Math.random() * 240;
+
+      if (hasGSAP && !prefersReduced) {
+        gsap.to(el, {
+          x: Math.cos(angle) * dist,
+          y: Math.sin(angle) * dist - 70 + Math.random() * 130,
+          rotation: Math.random() * 720 - 360,
+          duration: 1.1 + Math.random() * 0.6, ease: 'power2.out',
+          onComplete: () => {
+            gsap.to(el, {
+              y: '+=220', opacity: 0, duration: 0.9, ease: 'power1.in',
+              onComplete: () => el.remove()
+            });
+          }
+        });
+      } else {
+        setTimeout(() => el.remove(), 900);
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     BOOT
+     ------------------------------------------------------------------------ */
+  function boot() {
+    initCounters();
+    initMarquee();
+    initTestimonials();
+    initCountdowns();
+    initNewsletter();
+    initScrollAnimations();
+
+    const yearEl = $('#year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    if (hasST) {
+      window.addEventListener('load', () => setTimeout(() => ScrollTrigger.refresh(), 400));
+      setTimeout(() => ScrollTrigger.refresh(), 1400);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+})();
+</script>
+</body>
+</html>
