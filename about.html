@@ -157,16 +157,52 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 .story-text p{color:#5f5f5f;margin-bottom:16px;font-size:1rem}
 .story-text .lead{font-size:1.08rem;color:var(--black);font-weight:500}
 
-/* ===== PEOPLE GRID (faces) ===== */
+/* ===== PEOPLE SECTION (NEW STAGGERED DESIGN) ===== */
 .people-section{background:var(--off)}
 .people-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.people-card{position:relative;overflow:hidden;border-radius:var(--r-md);box-shadow:var(--sh-sm);aspect-ratio:1/1;background:linear-gradient(140deg,var(--pink-light),var(--off))}
-.people-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.people-card{
+  position:relative;overflow:hidden;border-radius:var(--r-lg);
+  box-shadow:var(--sh-md);background:linear-gradient(140deg,var(--pink-light),var(--off));
+  aspect-ratio:1/1;
+  /* Soft inner border matching your pink theme */
+  border:4px solid #fff;
+  outline: 1px solid rgba(17,17,17,.05);
+  transition: transform .6s var(--ease-bounce), box-shadow .6s;
+}
+.people-card:hover{
+  transform: translateY(-6px) scale(1.02);
+  box-shadow:0 28px 60px rgba(224,53,127,.18);
+  outline: 1px solid var(--pink-light);
+}
+.people-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .people-card:hover img{transform:scale(1.1)}
-.people-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,.6) 0%,transparent 50%);opacity:0;transition:opacity .4s}
+.people-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,.7) 0%,transparent 50%);opacity:0;transition:opacity .4s var(--ease)}
 .people-card:hover::after{opacity:1}
-.people-card .pc-label{position:absolute;bottom:14px;left:14px;right:14px;z-index:2;color:#fff;font-family:var(--font-h);font-weight:600;font-size:.82rem;opacity:0;transform:translateY(8px);transition:all .4s var(--ease)}
+.people-card .pc-label{position:absolute;bottom:20px;left:20px;right:20px;z-index:2;color:#fff;font-family:var(--font-h);font-weight:600;font-size:.9rem;opacity:0;transform:translateY(10px);transition:all .4s var(--ease)}
 .people-card:hover .pc-label{opacity:1;transform:translateY(0)}
+
+/* Desktop Staggered/Masonry Adjustments */
+@media (min-width:768px){
+  .people-grid{
+    grid-template-columns:repeat(3,1fr);
+    gap: 24px;
+  }
+  .people-card:nth-child(1){ aspect-ratio: 4/5; }
+  .people-card:nth-child(2){ aspect-ratio: 1/1; margin-top: 40px; }
+  .people-card:nth-child(3){ aspect-ratio: 4/5; margin-top: -20px; }
+  .people-card:nth-child(4){ aspect-ratio: 1/1; margin-top: 20px; }
+  .people-card:nth-child(5){ aspect-ratio: 4/5; }
+  .people-card:nth-child(6){ aspect-ratio: 1/1; margin-top: 40px; }
+}
+@media (min-width:1024px){
+  .people-grid{grid-template-columns:repeat(4,1fr)}
+  .people-card:nth-child(1){ aspect-ratio: 3/4; margin-top: 40px;}
+  .people-card:nth-child(2){ aspect-ratio: 1/1; margin-top: 0;}
+  .people-card:nth-child(3){ aspect-ratio: 4/5; margin-top: 60px;}
+  .people-card:nth-child(4){ aspect-ratio: 3/4; margin-top: 20px;}
+  .people-card:nth-child(5){ aspect-ratio: 1/1; margin-top: 0;}
+  .people-card:nth-child(6){ aspect-ratio: 4/5; margin-top: 60px;}
+}
 
 /* ===== VIDEO / CINEMATIC SECTION ===== */
 .cinematic{background:var(--black);color:#fff;position:relative;overflow:hidden}
@@ -265,7 +301,6 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 @media (min-width:768px){
   .section{padding:104px 0}
   .story-grid{grid-template-columns:1fr 1fr;gap:56px}
-  .people-grid{grid-template-columns:repeat(3,1fr)}
   .values-grid{grid-template-columns:repeat(3,1fr)}
   .team-grid{grid-template-columns:repeat(4,1fr)}
   .footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:36px}
@@ -280,7 +315,6 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
   .hamburger{display:none}
   .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:44px}
   .cart-btn{width:50px;height:50px}
-  .people-grid{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width:767px){
   .about-hero{padding-top:130px}
@@ -416,7 +450,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
   </div>
 </section>
 
-<!-- ===== SECTION 3: PEOPLE GRID (faces, not just food) ===== -->
+<!-- ===== SECTION 3: PEOPLE GRID (CUSTOM STAGGERED DESIGN) ===== -->
 <section class="section section--off people-section">
   <div class="container">
     <div class="section-head section-head--center">
