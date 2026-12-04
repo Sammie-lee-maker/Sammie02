@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRAVEBITE — Our Story · Bite Into Happiness</title>
+<meta name="description" content="The CRAVEBITE story — a tiny kitchen, a stubborn family recipe, and a very serious sweet tooth. Since 2014." />
+<meta name="theme-color" content="#FF5FA2" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='19' fill='none' stroke='%23FF5FA2' stroke-width='18'/%3E%3Ccircle cx='32' cy='34' r='9' fill='%23FFF7FA'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+/* ===== TOKENS (identical to home/menu) ===== */
+:root{
+  --white:#FFFFFF; --off:#FFF7FA; --pink:#FF5FA2; --pink-light:#FFD6E7;
+  --pink-deep:#E0357F; --black:#111111;
+  --font-h:'Fredoka', system-ui, sans-serif;
+  --font-b:'Poppins', system-ui, sans-serif;
+  --r-sm:14px; --r-md:22px; --r-lg:32px; --r-pill:999px;
+  --sh-sm:0 6px 18px rgba(17,17,17,.06);
+  --sh-md:0 18px 40px rgba(17,17,17,.08);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-bounce:cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-b);font-size:16px;line-height:1.65;color:var(--black);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul,ol{list-style:none}
+h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+::selection{background:var(--pink);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--off)}
+::-webkit-scrollbar-thumb{background:var(--pink-light);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--pink)}
+
+/* ===== LAYOUT ===== */
+.container{width:100%;max-width:1280px;margin-inline:auto;padding-inline:22px}
+.section{padding:88px 0;position:relative}
+.section--off{background:var(--off)}
+.section--pink{background:var(--pink)}
+.section-head{margin-bottom:52px;max-width:720px}
+.section-head--center{margin-inline:auto;text-align:center}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);background:var(--pink-light);padding:7px 16px;border-radius:var(--r-pill);margin-bottom:16px}
+.section-label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.section-title{font-size:clamp(2rem,5vw,3.4rem);font-weight:700}
+.section-title span{color:var(--pink)}
+.section-sub{margin-top:16px;color:#6b6b6b;font-size:1.02rem;max-width:560px}
+.section-head--center .section-sub{margin-inline:auto}
+
+/* ===== BUTTONS ===== */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;border-radius:var(--r-pill);font-family:var(--font-b);font-weight:600;font-size:.95rem;line-height:1;white-space:nowrap;transition:transform .35s var(--ease-bounce), box-shadow .35s var(--ease), background .3s, color .3s, border-color .3s;will-change:transform}
+.btn:hover{transform:translateY(-3px) scale(1.035)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn i{font-size:.9em}
+.btn--dark{background:var(--black);color:#fff;box-shadow:0 12px 28px rgba(17,17,17,.22)}
+.btn--dark:hover{background:#000}
+.btn--pink{background:var(--pink);color:#fff;box-shadow:0 12px 28px rgba(255,95,162,.35)}
+.btn--pink:hover{background:var(--pink-deep)}
+.btn--white{background:#fff;color:var(--black);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.btn--white:hover{background:var(--off)}
+.btn--outline{background:transparent;color:var(--pink);border:2px solid var(--pink)}
+.btn--outline:hover{background:var(--pink);color:#fff}
+.btn--sm{padding:12px 24px;font-size:.85rem}
+
+/* ===== PRELOADER ===== */
+#loader{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:var(--off);transition:opacity .7s var(--ease), visibility .7s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-donut{width:96px;height:96px;animation:loaderSpin 1.4s var(--ease) infinite}
+@keyframes loaderSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
+.loader-logo{font-family:var(--font-h);font-size:1.6rem;font-weight:700;letter-spacing:.04em}
+.loader-logo .crave{color:var(--black)}
+.loader-logo .bite{color:var(--pink)}
+.loader-bar{width:min(260px,60vw);height:8px;border-radius:99px;background:var(--pink-light);overflow:hidden}
+.loader-bar span{display:block;height:100%;width:0%;border-radius:99px;background:var(--pink);transition:width .25s linear}
+.loader-hint{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:#b39aa6}
+
+/* ===== SCROLL PROGRESS ===== */
+#scrollProgress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--pink),var(--pink-deep));z-index:10000;border-radius:0 4px 4px 0;transition:width .08s linear}
+
+/* ===== HEADER ===== */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:900;padding:18px 0;background:transparent;transition:background .45s var(--ease), box-shadow .45s var(--ease), padding .45s var(--ease), backdrop-filter .45s}
+.site-header.scrolled{padding:8px 0;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 10px 34px rgba(17,17,17,.09)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-mark{width:42px;height:42px;flex-shrink:0;transition:transform .5s var(--ease-bounce)}
+.logo:hover .logo-mark{transform:rotate(-18deg) scale(1.08)}
+.logo-text{font-family:var(--font-h);font-weight:700;font-size:1.32rem;letter-spacing:.01em;line-height:1}
+.logo-text .crave{color:var(--black)}
+.logo-text .bite{color:var(--pink)}
+.nav{display:none}
+.nav ul{display:flex;align-items:center;gap:30px}
+.nav a{position:relative;font-size:.9rem;font-weight:500;color:var(--black);padding:4px 0;transition:color .3s}
+.nav a::after{content:'';position:absolute;left:0;bottom:-2px;height:2.5px;width:0;background:var(--pink);border-radius:99px;transition:width .38s var(--ease)}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.nav a:hover{color:var(--pink)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.cart-btn{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.7);border:1.5px solid rgba(17,17,17,.07);transition:background .3s, transform .35s var(--ease-bounce)}
+.cart-btn:hover{background:var(--pink-light);transform:translateY(-2px) scale(1.06)}
+.cart-count{position:absolute;top:-4px;right:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:var(--pink);color:#fff;font-size:.68rem;font-weight:600;line-height:21px;text-align:center}
+.cart-count.bump{animation:badgeBump .6s var(--ease-bounce)}
+@keyframes badgeBump{0%{transform:scale(1)}35%{transform:scale(1.55) rotate(-10deg)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+.header-actions .btn--dark{display:none}
+.hamburger{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;gap:5px;background:var(--black);flex-shrink:0}
+.hamburger span{display:block;width:19px;height:2.2px;border-radius:99px;background:#fff;transition:transform .4s var(--ease), opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7.2px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7.2px) rotate(-45deg)}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu{position:fixed;inset:0;z-index:950;background:var(--pink);transform:translateX(100%);transition:transform .65s var(--ease);display:flex;flex-direction:column;justify-content:center;padding:100px 32px 48px;overflow-y:auto}
+.mobile-menu.open{transform:translateX(0)}
+.mm-close{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:1.2rem;display:grid;place-items:center;transition:background .3s, transform .4s var(--ease-bounce)}
+.mm-close:hover{background:rgba(255,255,255,.4);transform:rotate(90deg)}
+.mobile-menu ul{display:flex;flex-direction:column;gap:4px;margin-bottom:34px}
+.mobile-menu a.mm-link{display:block;font-family:var(--font-h);font-weight:600;font-size:clamp(2rem,9vw,2.9rem);color:#fff;line-height:1.35;transition:color .3s}
+.mobile-menu a.mm-link:hover{color:var(--black)}
+.mm-foot{margin-top:26px;color:#fff;opacity:.85;font-size:.85rem;letter-spacing:.05em}
+
+/* ===== ABOUT HERO ===== */
+.about-hero{position:relative;padding:160px 0 80px;background:radial-gradient(circle at 70% 30%, var(--off) 0%, var(--white) 45%, var(--pink-light) 100%);overflow:hidden}
+.about-hero-inner{position:relative;z-index:3;max-width:760px}
+.about-hero .badge{display:inline-flex;align-items:center;gap:8px;background:var(--pink-light);color:var(--pink-deep);font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:9px 18px;border-radius:var(--r-pill);margin-bottom:22px}
+.about-hero .badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--pink);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.5}}
+.about-hero h1{font-size:clamp(2.8rem,7vw,4.8rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;margin-bottom:20px}
+.about-hero h1 span{color:var(--pink)}
+.about-hero p{font-size:clamp(.95rem,2vw,1.1rem);color:#5c5c5c;max-width:560px;margin-bottom:30px}
+.about-hero-deco{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.about-hero-deco span{position:absolute;display:block;border-radius:99px;background:var(--pink);opacity:.5;animation:drift 9s ease-in-out infinite}
+.about-hero-deco .s1{width:16px;height:5px;top:24%;left:8%}
+.about-hero-deco .s2{width:12px;height:4px;background:var(--black);top:34%;left:82%;animation-delay:1.1s}
+.about-hero-deco .s3{width:20px;height:6px;background:var(--pink-deep);top:72%;left:14%;animation-delay:.6s}
+.about-hero-deco .s4{width:10px;height:4px;top:78%;left:80%;animation-delay:1.8s}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(14px,-22px,0) rotate(24deg)}}
+
+/* ===== STORY / PEOPLE SECTION ===== */
+.story-people{background:var(--white)}
+.story-grid{display:grid;gap:48px;align-items:center}
+.story-media{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.story-img{overflow:hidden;border-radius:var(--r-lg);background:linear-gradient(140deg,var(--pink-light),var(--off));box-shadow:var(--sh-md)}
+.story-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform .7s var(--ease)}
+.story-img:hover img{transform:scale(1.06)}
+.story-img.tall{grid-row:span 2;aspect-ratio:3/4.4}
+.story-img:last-child{aspect-ratio:3/4}
+.story-badge{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:#fff;border-radius:var(--r-pill);padding:12px 24px;box-shadow:var(--sh-md);display:flex;align-items:center;gap:10px;font-family:var(--font-h);font-weight:600;font-size:.9rem;white-space:nowrap}
+.story-badge i{color:var(--pink)}
+.story-text p{color:#5f5f5f;margin-bottom:16px;font-size:1rem}
+.story-text .lead{font-size:1.08rem;color:var(--black);font-weight:500}
+
+/* ===== PEOPLE GRID (faces) ===== */
+.people-section{background:var(--off)}
+.people-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.people-card{position:relative;overflow:hidden;border-radius:var(--r-md);box-shadow:var(--sh-sm);aspect-ratio:1/1;background:linear-gradient(140deg,var(--pink-light),var(--off))}
+.people-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.people-card:hover img{transform:scale(1.1)}
+.people-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,.6) 0%,transparent 50%);opacity:0;transition:opacity .4s}
+.people-card:hover::after{opacity:1}
+.people-card .pc-label{position:absolute;bottom:14px;left:14px;right:14px;z-index:2;color:#fff;font-family:var(--font-h);font-weight:600;font-size:.82rem;opacity:0;transform:translateY(8px);transition:all .4s var(--ease)}
+.people-card:hover .pc-label{opacity:1;transform:translateY(0)}
+
+/* ===== VIDEO / CINEMATIC SECTION ===== */
+.cinematic{background:var(--black);color:#fff;position:relative;overflow:hidden}
+.cinematic::before{content:'';position:absolute;top:-20%;right:-10%;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(255,95,162,.22),transparent 70%);pointer-events:none}
+.cinematic-inner{position:relative;z-index:2}
+.video-wrap{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5);aspect-ratio:16/9;background:#000}
+.video-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.video-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.6) 100%);pointer-events:none}
+.video-caption{position:absolute;bottom:24px;left:24px;right:24px;z-index:2;display:flex;align-items:center;gap:14px;color:#fff}
+.video-caption .vc-icon{width:48px;height:48px;border-radius:50%;background:var(--pink);display:grid;place-items:center;flex-shrink:0;font-size:1.1rem}
+.video-caption b{display:block;font-family:var(--font-h);font-size:1.1rem}
+.video-caption small{font-size:.8rem;opacity:.8}
+
+/* ===== TIMELINE ===== */
+.timeline-section{background:var(--white)}
+.timeline{position:relative;max-width:720px;margin-inline:auto}
+.timeline::before{content:'';position:absolute;left:19px;top:8px;bottom:8px;width:3px;background:var(--pink-light);border-radius:99px}
+.tl-item{position:relative;padding-left:64px;padding-bottom:36px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:8px;top:2px;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--pink);display:grid;place-items:center;box-shadow:0 4px 12px rgba(255,95,162,.3);z-index:2}
+.tl-dot i{font-size:.6rem;color:var(--pink)}
+.tl-year{font-family:var(--font-h);font-weight:700;font-size:.82rem;color:var(--pink);letter-spacing:.08em;margin-bottom:4px}
+.tl-item h3{font-size:1.15rem;font-weight:600;margin-bottom:6px}
+.tl-item p{font-size:.88rem;color:#7a7a7a;max-width:480px}
+
+/* ===== VALUES ===== */
+.values-section{background:var(--off)}
+.values-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.value-card{background:#fff;border-radius:var(--r-lg);padding:32px 26px;text-align:center;box-shadow:var(--sh-sm);border:1.5px solid rgba(17,17,17,.05);transition:transform .5s var(--ease), box-shadow .5s, border-color .4s}
+.value-card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(224,53,127,.16);border-color:var(--pink-light)}
+.value-icon{width:66px;height:66px;border-radius:22px;margin:0 auto 18px;display:grid;place-items:center;font-size:1.5rem;background:var(--pink-light);color:var(--pink-deep);transition:transform .5s var(--ease-bounce), background .4s, color .4s}
+.value-card:hover .value-icon{transform:rotate(-12deg) scale(1.1);background:var(--pink);color:#fff}
+.value-card h3{font-size:1.1rem;font-weight:600;margin-bottom:8px}
+.value-card p{font-size:.85rem;color:#7a7a7a}
+
+/* ===== NUMBERS ===== */
+.numbers-strip{background:var(--black);color:#fff;padding:56px 0;position:relative;overflow:hidden;border-top:3px solid var(--pink);border-bottom:3px solid var(--pink)}
+.numbers-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px;position:relative;z-index:2}
+.num-item{text-align:center;position:relative}
+.num-item b{display:block;font-family:var(--font-h);font-weight:700;font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1;color:var(--pink);margin-bottom:8px}
+.num-item small{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#9a9a9a}
+
+/* ===== TEAM ===== */
+.team-section{background:var(--white)}
+.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.team-card{position:relative;overflow:hidden;border-radius:var(--r-lg);box-shadow:var(--sh-sm);background:linear-gradient(140deg,var(--pink-light),var(--off));transition:transform .5s var(--ease), box-shadow .5s}
+.team-card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(224,53,127,.18)}
+.team-media{aspect-ratio:1/1.15;overflow:hidden}
+.team-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.team-card:hover .team-media img{transform:scale(1.08)}
+.team-body{padding:18px 18px 20px;text-align:center}
+.team-body h3{font-size:1rem;font-weight:600;margin-bottom:4px}
+.team-body p{font-size:.78rem;color:#8b8b8b}
+
+/* ===== CTA ===== */
+.about-cta{position:relative;overflow:hidden;background:var(--pink);color:#fff;padding:92px 0}
+.about-cta-inner{position:relative;z-index:3;text-align:center;max-width:680px;margin-inline:auto}
+.about-cta-title{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;margin:6px 0 16px}
+.about-cta-title span{color:var(--black)}
+.about-cta-sub{font-size:1.02rem;opacity:.95;margin-bottom:32px;max-width:500px;margin-inline:auto}
+.about-cta-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.about-cta-floats{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.about-cta-floats span{position:absolute;font-size:2.2rem;opacity:.22;animation:nlDrift 12s ease-in-out infinite}
+@keyframes nlDrift{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(24px,-34px,0) rotate(28deg)}}
+
+/* ===== FOOTER ===== */
+.site-footer{background:var(--black);color:#fff;padding:76px 0 0;position:relative;overflow:hidden}
+.footer-grid{display:grid;gap:40px;margin-bottom:56px}
+.footer-brand .logo-text .crave{color:#fff}
+.footer-brand p{color:#9a9a9a;font-size:.88rem;margin-top:18px;max-width:300px}
+.footer-social{display:flex;gap:10px;margin-top:22px}
+.footer-social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;font-size:.9rem;transition:background .3s, color .3s, transform .4s var(--ease-bounce)}
+.footer-social a:hover{background:var(--pink);color:#fff;transform:translateY(-6px) scale(1.1)}
+.footer-col h4{font-family:var(--font-h);font-size:1rem;font-weight:600;margin-bottom:18px;color:#fff}
+.footer-col ul{display:grid;gap:10px}
+.footer-col a,.footer-col li{font-size:.86rem;color:#9a9a9a;transition:color .3s;display:inline-block}
+.footer-col a:hover{color:var(--pink)}
+.footer-col .contact-li{display:flex;gap:10px;align-items:flex-start;color:#9a9a9a}
+.footer-col .contact-li i{color:var(--pink);margin-top:4px;font-size:.85rem}
+.footer-hours li{display:flex;justify-content:space-between;gap:16px;font-size:.86rem;color:#9a9a9a}
+.footer-hours li b{color:#fff;font-weight:500}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 0 28px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+.footer-bottom p{font-size:.78rem;color:#7d7d7d}
+.pay-icons{display:flex;gap:10px;color:#8f8f8f;font-size:1.3rem}
+.pay-icons i:hover{color:var(--pink)}
+.to-top{position:fixed;right:20px;bottom:22px;z-index:800;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 14px 34px rgba(17,17,17,.18);opacity:0;visibility:hidden;transform:translateY(16px) scale(.85);transition:all .45s var(--ease-bounce)}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.to-top:hover{transform:translateY(-5px) scale(1.08) rotate(12deg)}
+.to-top svg{width:30px;height:30px}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width:480px){
+  .container{padding-inline:26px}
+  .values-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:768px){
+  .section{padding:104px 0}
+  .story-grid{grid-template-columns:1fr 1fr;gap:56px}
+  .people-grid{grid-template-columns:repeat(3,1fr)}
+  .values-grid{grid-template-columns:repeat(3,1fr)}
+  .team-grid{grid-template-columns:repeat(4,1fr)}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+  .footer-bottom{flex-direction:row;justify-content:space-between;text-align:left}
+  .header-actions .btn--dark{display:inline-flex}
+  .numbers-grid{grid-template-columns:repeat(4,1fr)}
+  .num-item:not(:last-child)::after{content:'';position:absolute;right:-10px;top:20%;bottom:20%;width:1px;background:rgba(255,255,255,.12)}
+}
+@media (min-width:1024px){
+  .container{padding-inline:32px}
+  .nav{display:block}
+  .hamburger{display:none}
+  .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:44px}
+  .cart-btn{width:50px;height:50px}
+  .people-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:767px){
+  .about-hero{padding-top:130px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  .about-hero-deco span,.about-cta-floats span{animation:none !important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="donut-mark" viewBox="0 0 64 64">
+    <defs>
+      <mask id="cb-bite">
+        <rect width="64" height="64" fill="#fff"/>
+        <circle cx="60" cy="5" r="12" fill="#000"/>
+        <circle cx="49" cy="1" r="8" fill="#000"/>
+        <circle cx="65" cy="17" r="8" fill="#000"/>
+      </mask>
+    </defs>
+    <g mask="url(#cb-bite)">
+      <circle cx="32" cy="34" r="19" fill="none" stroke="#FF5FA2" stroke-width="18"/>
+      <path d="M18 22a20 20 0 0 1 12-7" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- Loader -->
+<div id="loader" role="status" aria-live="polite">
+  <svg class="loader-donut" aria-hidden="true"><use href="#donut-mark"/></svg>
+  <div class="loader-logo"><span class="crave">CRAVE</span><span class="bite">BITE</span></div>
+  <div class="loader-bar"><span id="loaderBar"></span></div>
+  <div class="loader-hint">Loading our story…</div>
+</div>
+
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<!-- Header -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="CRAVEBITE — home">
+      <svg class="logo-mark" aria-hidden="true"><use href="#donut-mark"/></svg>
+      <span class="logo-text"><span class="crave">CRAVE</span><span class="bite">BITE</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="offers.html">Offers</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" id="cartBtn" aria-label="Shopping cart, 0 items">
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+        <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+      </button>
+      <a href="menu.html" class="btn btn--dark btn--sm">Order Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="mm-close" id="mmClose" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <ul>
+    <li><a class="mm-link" href="index.html">Home</a></li>
+    <li><a class="mm-link" href="menu.html">Menu</a></li>
+    <li><a class="mm-link" href="about.html">About</a></li>
+    <li><a class="mm-link" href="offers.html">Offers</a></li>
+    <li><a class="mm-link" href="gallery.html">Gallery</a></li>
+    <li><a class="mm-link" href="contact.html">Contact</a></li>
+  </ul>
+  <a href="menu.html" class="btn btn--dark">Order Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  <p class="mm-foot">Open daily · 8:00 – 22:00</p>
+</div>
+
+<main>
+
+<!-- ===== SECTION 1: HERO ===== -->
+<section class="about-hero">
+  <div class="about-hero-deco" aria-hidden="true">
+    <span class="s1"></span><span class="s2"></span>
+    <span class="s3"></span><span class="s4"></span>
+  </div>
+  <div class="container">
+    <div class="about-hero-inner">
+      <span class="badge">Our Story · Since 2014</span>
+      <h1>Small Kitchen.<br><span>Big Cravings.</span></h1>
+      <p>CRAVEBITE started with one tiny donut fryer, a stubborn family recipe, and a very serious sweet tooth. Ten years later, the rule hasn't changed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2: STORY + PEOPLE IMAGES ===== -->
+<section class="section story-people">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-media">
+        <figure class="story-img tall">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80" alt="Freshly glazed donuts on a tray" loading="lazy" />
+        </figure>
+        <figure class="story-img">
+          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80" alt="Warm chocolate chip cookies" loading="lazy" />
+        </figure>
+        <figure class="story-img">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="A stacked cheeseburger" loading="lazy" />
+        </figure>
+        <div class="story-badge">
+          <i class="fa-solid fa-award" aria-hidden="true"></i> Since 2014
+        </div>
+      </div>
+
+      <div class="story-text">
+        <div class="section-head" style="margin-bottom:24px">
+          <span class="section-label">How It Started</span>
+          <h2 class="section-title">One Fryer.<br><span>One Recipe.</span></h2>
+        </div>
+        <p class="lead">CRAVEBITE started with one tiny donut fryer, a stubborn family recipe and a very serious sweet tooth.</p>
+        <p>Every morning at 5 AM we mix, proof and fry in small batches — never mass-produced, never frozen. Our burgers are smashed to order, our cookies are still warm when they hit your box, and our glaze is churned with real Belgian chocolate.</p>
+        <p>Ten years later the kitchen is bigger, but the rule is the same: if it doesn't make you smile on the first bite, it doesn't leave the building.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 3: PEOPLE GRID (faces, not just food) ===== -->
+<section class="section section--off people-section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">The People</span>
+      <h2 class="section-title">Faces Behind <span>Every Bite</span></h2>
+      <p class="section-sub">The regulars, the first-timers, the birthday crowds — these are the people who make the kitchen worth opening every morning.</p>
+    </div>
+
+    <div class="people-grid">
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Friends laughing together" loading="lazy" />
+        <span class="pc-label">The Friday Crew</span>
+      </div>
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=80" alt="Friends sharing food" loading="lazy" />
+        <span class="pc-label">Sharing Is Caring</span>
+      </div>
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80" alt="Group of friends eating" loading="lazy" />
+        <span class="pc-label">The Birthday Table</span>
+      </div>
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" alt="Smiling woman" loading="lazy" />
+        <span class="pc-label">First Bite, Big Smile</span>
+      </div>
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=600&q=80" alt="Man smiling" loading="lazy" />
+        <span class="pc-label">Regular Since Day One</span>
+      </div>
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="People at a table" loading="lazy" />
+        <span class="pc-label">Lunch Break Heroes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4: CINEMATIC VIDEO (people eating) ===== -->
+<section class="section cinematic">
+  <div class="container cinematic-inner">
+    <div class="section-head section-head--center" style="position:relative;z-index:3">
+      <span class="section-label" style="background:rgba(255,255,255,.18);color:#fff">In Motion</span>
+      <h2 class="section-title" style="color:#fff">Real People. <span>Real Bites.</span></h2>
+      <p class="section-sub" style="color:#b9b9b9">No stock models, no fake smiles — just the sound of a good donut and a better burger.</p>
+    </div>
+
+    <div class="video-wrap">
+      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1400&q=85">
+        <source src="https://cdn.coverr.co/videos/coverr-a-woman-eating-a-donut-1584/1080p.mp4" type="video/mp4" />
+        <source src="https://cdn.coverr.co/videos/coverr-friends-eating-burgers-2568/1080p.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="video-overlay" aria-hidden="true"></div>
+      <div class="video-caption">
+        <div class="vc-icon"><i class="fa-solid fa-play" aria-hidden="true"></i></div>
+        <div>
+          <b>Fresh out of the fryer</b>
+          <small>Shot on a Saturday morning at the counter</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 5: TIMELINE ===== -->
+<section class="section timeline-section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">The Journey</span>
+      <h2 class="section-title">From First Fry <span>To Now</span></h2>
+      <p class="section-sub">A decade of small batches, early mornings, and very happy customers.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+        <div class="tl-year">2014</div>
+        <h3>The Tiny Fryer</h3>
+        <p>CRAVEBITE opens with one donut fryer, a family recipe, and a queue around the block by week two.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"><i class="fa-solid fa-burger" aria-hidden="true"></i></div>
+        <div class="tl-year">2017</div>
+        <h3>The Burger Era</h3>
+        <p>We add smash burgers to the menu. They sell out in four hours. We start doubling every batch.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"><i class="fa-solid fa-cookie-bite" aria-hidden="true"></i></div>
+        <div class="tl-year">2020</div>
+        <h3>Cookie Corner</h3>
+        <p>Lockdown baking turns into a full cookie shelf. The Double Choc Cookie becomes a permanent resident.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"><i class="fa-solid fa-store" aria-hidden="true"></i></div>
+        <div class="tl-year">2024</div>
+        <h3>Ten Years, Same Rule</h3>
+        <p>Bigger kitchen, same 5 AM start. If it doesn't make you smile on the first bite, it doesn't leave the building.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 6: VALUES ===== -->
+<section class="section section--off values-section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">What We Stand For</span>
+      <h2 class="section-title">Three Things <span>We Never Skip</span></h2>
+      <p class="section-sub">No shortcuts, no freezer, no "good enough."</p>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon"><i class="fa-solid fa-fire-burner" aria-hidden="true"></i></div>
+        <h3>Small Batches Only</h3>
+        <p>We fry and bake every morning. If it's been sitting more than 4 hours, we pull it.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></div>
+        <h3>Real Ingredients</h3>
+        <p>Real butter, real Belgian cocoa, real strawberries. No powders, no shortcuts.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><i class="fa-solid fa-face-smile" aria-hidden="true"></i></div>
+        <h3>First Bite Smile</h3>
+        <p>That's the whole test. If it doesn't make you smile, it doesn't leave the building.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 7: NUMBERS ===== -->
+<section class="numbers-strip" aria-label="CRAVEBITE by the numbers">
+  <div class="container">
+    <div class="numbers-grid">
+      <div class="num-item"><b>10+</b><small>Years Baking</small></div>
+      <div class="num-item"><b>48+</b><small>Flavors</small></div>
+      <div class="num-item"><b>1200+</b><small>Daily Bakes</small></div>
+      <div class="num-item"><b>5000+</b><small>Happy Customers</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 8: TEAM (people photos) ===== -->
+<section class="section team-section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">The Kitchen</span>
+      <h2 class="section-title">Meet The <span>Hands</span></h2>
+      <p class="section-sub">The people who mix, fry, smash, glaze, and box every single order.</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-media">
+          <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=500&q=80" alt="Head baker" loading="lazy" />
+        </div>
+        <div class="team-body"><h3>Amara K.</h3><p>Head Baker · Donut Whisperer</p></div>
+      </div>
+      <div class="team-card">
+        <div class="team-media">
+          <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=500&q=80" alt="Grill chef" loading="lazy" />
+        </div>
+        <div class="team-body"><h3>Marcus J.</h3><p>Grill Chef · Smash Specialist</p></div>
+      </div>
+      <div class="team-card">
+        <div class="team-media">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80" alt="Pastry chef" loading="lazy" />
+        </div>
+        <div class="team-body"><h3>Sofia R.</h3><p>Pastry Chef · Cookie Queen</p></div>
+      </div>
+      <div class="team-card">
+        <div class="team-media">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Counter lead" loading="lazy" />
+        </div>
+        <div class="team-body"><h3>Lena P.</h3><p>Counter Lead · First Smile</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 9: CTA ===== -->
+<section class="about-cta">
+  <div class="about-cta-floats" aria-hidden="true">
+    <span style="top:14%;left:8%;animation-delay:0s"><svg width="54" height="54"><use href="#donut-mark"/></svg></span>
+    <span style="top:66%;left:16%;animation-delay:1.5s"><svg width="40" height="40"><use href="#donut-mark"/></svg></span>
+    <span style="top:20%;left:84%;animation-delay:.8s"><svg width="46" height="46"><use href="#donut-mark"/></svg></span>
+    <span style="top:72%;left:78%;animation-delay:2.2s"><svg width="58" height="58"><use href="#donut-mark"/></svg></span>
+    <span style="top:44%;left:92%;animation-delay:1.1s"><svg width="34" height="34"><use href="#donut-mark"/></svg></span>
+    <span style="top:82%;left:46%;animation-delay:1.9s"><svg width="42" height="42"><use href="#donut-mark"/></svg></span>
+  </div>
+
+  <div class="container">
+    <div class="about-cta-inner">
+      <span class="section-label" style="background:rgba(255,255,255,.25);color:#fff">Come Say Hi</span>
+      <h2 class="about-cta-title">Taste The <span>Story</span></h2>
+      <p class="about-cta-sub">The kitchen is open, the fryer is on, and the cookies are still warm. Come find your favorite bite.</p>
+      <div class="about-cta-btns">
+        <a href="menu.html" class="btn btn--dark">See The Menu <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="contact.html" class="btn btn--white">Visit Us <i class="fa-solid fa-location-dot"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="CRAVEBITE home">
+          <svg class="logo-mark" aria-hidden="true"><use href="#donut-mark"/></svg>
+          <span class="logo-text"><span class="crave">CRAVE</span><span class="bite">BITE</span></span>
+        </a>
+        <p>Handcrafted donuts, cookies and burgers — baked fresh every morning since 2014. Bite into happiness.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li class="contact-li"><i class="fa-solid fa-location-dot"></i><span>128 Sugar Lane,<br />Sweet District, NY 10012</span></li>
+          <li class="contact-li"><i class="fa-solid fa-phone"></i><span>+1 (555) 018-2024</span></li>
+          <li class="contact-li"><i class="fa-solid fa-envelope"></i><span>hello@cravebite.com</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <ul class="footer-hours">
+          <li><span>Mon – Thu</span><b>08:00 – 21:00</b></li>
+          <li><span>Fri – Sat</span><b>08:00 – 23:00</b></li>
+          <li><span>Sunday</span><b>09:00 – 20:00</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2025</span> CRAVEBITE. All rights reserved. Made with 🍩 and love.</p>
+      <div class="pay-icons" aria-label="Accepted payment methods">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-amex"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+        <i class="fa-brands fa-cc-apple-pay"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#donut-mark"/></svg></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script>
+/* ============================================================
+   CRAVEBITE ABOUT — defensive JS
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var $  = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  var prefersReduced = false;
+  try { prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+  var hasGSAP = typeof window.gsap !== 'undefined';
+
+  var storage = {
+    get: function(k, fb){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch(e){ return fb; } },
+    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  };
+
+  /* PRELOADER */
+  var loader = $('#loader');
+  var loaderBar = $('#loaderBar');
+  var loaderKilled = false;
+  if (loader) {
+    var prog = 0;
+    var tick = setInterval(function(){
+      prog = Math.min(prog + 12, 90);
+      if (loaderBar) loaderBar.style.width = prog + '%';
+    }, 120);
+    var finishLoader = function(){
+      if (loaderKilled) return;
+      loaderKilled = true;
+      clearInterval(tick);
+      if (loaderBar) loaderBar.style.width = '100%';
+      setTimeout(function(){ loader.classList.add('done'); }, 250);
+    };
+    window.addEventListener('load', function(){ setTimeout(finishLoader, 400); });
+    setTimeout(finishLoader, 2500);
+  }
+
+  /* CART (shared with menu) */
+  var cart = storage.get('cb_cart', []);
+  var cartBtn = $('#cartBtn');
+  var cartCountEl = $('#cartCount');
+
+  function totals(){
+    var q = 0;
+    for (var i=0;i<cart.length;i++) q += cart[i].qty;
+    return q;
+  }
+  function updateCartUI(){
+    var q = totals();
+    if (cartCountEl) {
+      cartCountEl.textContent = q;
+      cartCountEl.classList.remove('bump');
+      void cartCountEl.offsetWidth;
+      cartCountEl.classList.add('bump');
+    }
+    if (cartBtn) cartBtn.setAttribute('aria-label', 'Shopping cart, ' + q + ' items');
+  }
+  updateCartUI();
+
+  /* HEADER / SCROLL */
+  var header = $('#siteHeader');
+  var progressEl = $('#scrollProgress');
+  var toTop = $('#toTop');
+
+  function onScrollUI(){
+    var s = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressEl) progressEl.style.width = (h > 0 ? (s/h)*100 : 0) + '%';
+    if (header) header.classList.toggle('scrolled', s > 60);
+    if (toTop) toTop.classList.toggle('show', s > 600);
+  }
+  window.addEventListener('scroll', onScrollUI, { passive: true });
+  onScrollUI();
+  if (toTop) toTop.addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
+
+  /* MOBILE MENU */
+  var hamburger = $('#hamburger');
+  var mobileMenu = $('#mobileMenu');
+  var mmClose = $('#mmClose');
+
+  function openMenu(){
+    if (!mobileMenu) return;
+    mobileMenu.classList.add('open');
+    mobileMenu.setAttribute('aria-hidden','false');
+    if (hamburger) { hamburger.classList.add('active'); hamburger.setAttribute('aria-expanded','true'); }
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu(){
+    if (!mobileMenu) return;
+    mobileMenu.classList.remove('open');
+    mobileMenu.setAttribute('aria-hidden','true');
+    if (hamburger) { hamburger.classList.remove('active'); hamburger.setAttribute('aria-expanded','false'); }
+    document.body.style.overflow = '';
+  }
+  if (hamburger) hamburger.addEventListener('click', function(){
+    if (mobileMenu && mobileMenu.classList.contains('open')) closeMenu();
+    else openMenu();
+  });
+  if (mmClose) mmClose.addEventListener('click', closeMenu);
+  $$('.mm-link').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* VIDEO — pause if reduced motion */
+  var video = document.querySelector('.video-wrap video');
+  if (video && prefersReduced) {
+    video.removeAttribute('autoplay');
+    video.pause();
+  }
+
+  /* INIT */
+  var yr = $('#year');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+})();
+</script>
+</body>
+</html>
