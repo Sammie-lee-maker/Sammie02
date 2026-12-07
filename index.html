@@ -379,7 +379,35 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 @keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ==========================================================================
-   11. ABOUT / STORY
+   11. CATEGORIES
+   ========================================================================== */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cat-card{
+  position:relative;overflow:hidden;
+  background:#fff;border-radius:var(--r-lg);
+  padding:28px 20px;text-align:center;
+  box-shadow:var(--sh-sm);border:1.5px solid rgba(17,17,17,.05);
+  transition:transform .5s var(--ease), box-shadow .5s, border-color .4s, background .4s;
+  transform-style:preserve-3d;will-change:transform;
+}
+.cat-card:hover{box-shadow:0 26px 60px rgba(224,53,127,.2);border-color:var(--pink-light);background:var(--off)}
+.cat-icon{
+  width:66px;height:66px;border-radius:24px;margin:0 auto 16px;
+  display:grid;place-items:center;font-size:1.6rem;
+  background:var(--pink-light);color:var(--pink-deep);
+  transition:transform .5s var(--ease-bounce), background .4s, color .4s;
+}
+.cat-card:hover .cat-icon{transform:rotate(-12deg) scale(1.1);background:var(--pink);color:#fff}
+.cat-card h3{font-size:1.05rem;margin-bottom:6px;font-weight:600}
+.cat-card p{font-size:.78rem;color:#8b8b8b}
+.cat-card .arrow{
+  display:inline-block;margin-top:12px;font-size:.78rem;font-weight:600;color:var(--pink);
+  opacity:0;transform:translateY(6px);transition:all .4s var(--ease);
+}
+.cat-card:hover .arrow{opacity:1;transform:translateY(0)}
+
+/* ==========================================================================
+   12. ABOUT / STORY (NOW 4TH SECTION)
    ========================================================================== */
 .about-grid{display:grid;gap:48px;align-items:center}
 .about-media{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -388,7 +416,8 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
   background:linear-gradient(140deg,var(--pink-light),var(--off));
   box-shadow:var(--sh-md);
 }
-.about-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.about-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform .7s var(--ease)}
+.about-img:hover img{transform:scale(1.05)}
 .about-img.tall{grid-row:span 2;aspect-ratio:3/4.4}
 .about-img:last-child{aspect-ratio:3/4}
 .about-badge{
@@ -415,34 +444,6 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
   font-size:clamp(1.5rem,4vw,2.1rem);color:var(--pink);line-height:1.1;
 }
 .counter small{font-size:.72rem;letter-spacing:.06em;color:#7a7a7a;text-transform:uppercase}
-
-/* ==========================================================================
-   12. CATEGORIES
-   ========================================================================== */
-.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.cat-card{
-  position:relative;overflow:hidden;
-  background:#fff;border-radius:var(--r-lg);
-  padding:28px 20px;text-align:center;
-  box-shadow:var(--sh-sm);border:1.5px solid rgba(17,17,17,.05);
-  transition:transform .5s var(--ease), box-shadow .5s, border-color .4s, background .4s;
-  transform-style:preserve-3d;will-change:transform;
-}
-.cat-card:hover{box-shadow:0 26px 60px rgba(224,53,127,.2);border-color:var(--pink-light);background:var(--off)}
-.cat-icon{
-  width:66px;height:66px;border-radius:24px;margin:0 auto 16px;
-  display:grid;place-items:center;font-size:1.6rem;
-  background:var(--pink-light);color:var(--pink-deep);
-  transition:transform .5s var(--ease-bounce), background .4s, color .4s;
-}
-.cat-card:hover .cat-icon{transform:rotate(-12deg) scale(1.1);background:var(--pink);color:#fff}
-.cat-card h3{font-size:1.05rem;margin-bottom:6px;font-weight:600}
-.cat-card p{font-size:.78rem;color:#8b8b8b}
-.cat-card .arrow{
-  display:inline-block;margin-top:12px;font-size:.78rem;font-weight:600;color:var(--pink);
-  opacity:0;transform:translateY(6px);transition:all .4s var(--ease);
-}
-.cat-card:hover .arrow{opacity:1;transform:translateY(0)}
 
 /* ==========================================================================
    13. BEST SELLERS
@@ -574,7 +575,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 }
 
 /* ==========================================================================
-   15. CHOCOLATE DONUT SPOTLIGHT
+   15. CHOCOLATE DONUT SPOTLIGHT (NOW 8TH SECTION)
    ========================================================================== */
 .choco-spotlight{background:var(--pink);color:#fff;position:relative;overflow:hidden}
 .drip{
@@ -690,7 +691,42 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 }
 
 /* ==========================================================================
-   18. OFFERS
+   18. PEOPLE SECTION (NOW 7TH SECTION)
+   ========================================================================== */
+.people-section{background:var(--white);overflow:hidden}
+.people-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.people-card{
+  position:relative;overflow:hidden;border-radius:var(--r-lg);
+  box-shadow:var(--sh-md);background:linear-gradient(140deg,var(--pink-light),var(--off));
+  aspect-ratio:1/1;border:4px solid #fff;outline:1px solid rgba(17,17,17,.05);
+  transition:transform .6s var(--ease-bounce), box-shadow .6s;
+}
+.people-card:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:0 28px 60px rgba(224,53,127,.18);
+  outline:1px solid var(--pink-light);
+}
+.people-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.people-card:hover img{transform:scale(1.1)}
+.people-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,.7) 0%,transparent 50%);opacity:0;transition:opacity .4s var(--ease)}
+.people-card:hover::after{opacity:1}
+.people-card .pc-label{position:absolute;bottom:20px;left:20px;right:20px;z-index:2;color:#fff;font-family:var(--font-h);font-weight:600;font-size:.9rem;opacity:0;transform:translateY(10px);transition:all .4s var(--ease)}
+.people-card:hover .pc-label{opacity:1;transform:translateY(0)}
+
+@media (min-width:768px){
+  .people-grid{grid-template-columns:repeat(4,1fr);gap:24px}
+  .people-card:nth-child(1){aspect-ratio:3/4;margin-top:0}
+  .people-card:nth-child(2){aspect-ratio:1/1;margin-top:40px}
+  .people-card:nth-child(3){aspect-ratio:4/5;margin-top:10px}
+  .people-card:nth-child(4){aspect-ratio:3/4;margin-top:50px}
+  .people-card:nth-child(5){aspect-ratio:4/5;margin-top:-10px}
+  .people-card:nth-child(6){aspect-ratio:3/4;margin-top:30px}
+  .people-card:nth-child(7){aspect-ratio:1/1;margin-top:0}
+  .people-card:nth-child(8){aspect-ratio:4/5;margin-top:40px}
+}
+
+/* ==========================================================================
+   19. OFFERS
    ========================================================================== */
 .deals{display:grid;gap:20px}
 .deal{
@@ -737,7 +773,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 .cd-box small{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#9a9a9a}
 
 /* ==========================================================================
-   19. GALLERY
+   20. GALLERY
    ========================================================================== */
 .masonry{columns:2;column-gap:14px}
 .gallery-item{
@@ -780,7 +816,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 .lb-close:hover{transform:rotate(90deg) scale(1.08);background:var(--pink-deep)}
 
 /* ==========================================================================
-   20. TESTIMONIALS
+   21. TESTIMONIALS
    ========================================================================== */
 .testimonials{overflow:hidden}
 .tst-viewport{overflow:hidden;border-radius:var(--r-lg)}
@@ -807,6 +843,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
   background:linear-gradient(140deg,var(--pink),var(--pink-deep));
   color:#fff;font-weight:600;font-family:var(--font-h);
 }
+.tst-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .tst-user b{display:block;font-size:.92rem}
 .tst-user small{font-size:.76rem;color:#9a9a9a}
 .tst-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:28px}
@@ -825,7 +862,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 .tst-dots button.active{width:28px;background:var(--pink)}
 
 /* ==========================================================================
-   21. NEWSLETTER
+   22. NEWSLETTER
    ========================================================================== */
 .newsletter{
   position:relative;overflow:hidden;
@@ -872,7 +909,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 }
 
 /* ==========================================================================
-   22. FOOTER
+   23. FOOTER
    ========================================================================== */
 .site-footer{
   background:var(--black);color:#fff;
@@ -927,7 +964,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 .to-top svg{width:30px;height:30px}
 
 /* ==========================================================================
-   23. RESPONSIVE
+   24. RESPONSIVE
    ========================================================================== */
 @media (min-width:480px){
   .container{padding-inline:26px}
@@ -1110,7 +1147,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 <main>
 
 <!-- ==========================================================================
-     HERO SECTION (New 3D Scene)
+     SECTION 1 — HERO SECTION (Original 3D)
      ========================================================================== -->
 <section class="hero" id="home">
   
@@ -1143,7 +1180,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 </section>
 
 <!-- ==========================================================================
-     SECTION 1 — MARQUEE STRIP
+     SECTION 2 — MARQUEE STRIP
      ========================================================================== -->
 <section class="marquee" aria-hidden="true">
   <div class="marquee-track" id="marqueeTrack">
@@ -1170,71 +1207,6 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
       <span>JUICY</span><i class="fa-solid fa-circle"></i>
       <span>CRISPY</span><i class="fa-solid fa-circle"></i>
       <span>WARM</span><i class="fa-solid fa-circle"></i>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================================
-     SECTION 2 — ABOUT / OUR STORY
-     ========================================================================== -->
-<section class="section section--off" id="about">
-  <div class="container">
-    <div class="about-grid">
-
-      <div class="about-media" id="aboutMedia">
-        <figure class="about-img tall">
-          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80"
-               alt="Freshly glazed donuts on a tray" loading="lazy" />
-        </figure>
-        <figure class="about-img">
-          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80"
-               alt="Warm chocolate chip cookies" loading="lazy" />
-        </figure>
-        <figure class="about-img">
-          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"
-               alt="A stacked cheeseburger" loading="lazy" />
-        </figure>
-        <div class="about-badge">
-          <i class="fa-solid fa-award" aria-hidden="true"></i> Since 2014
-        </div>
-      </div>
-
-      <div class="about-text">
-        <div class="section-head" style="margin-bottom:24px">
-          <span class="section-label">Our Story</span>
-          <h2 class="section-title">Small Kitchen.<br /><span>Big Cravings.</span></h2>
-        </div>
-        <p class="lead">
-          CRAVEBITE started with one tiny donut fryer, a stubborn family recipe and a
-          very serious sweet tooth.
-        </p>
-        <p>
-          Every morning at 5 AM we mix, proof and fry in small batches — never
-          mass-produced, never frozen. Our burgers are smashed to order, our cookies
-          are still warm when they hit your box, and our glaze is churned with real
-          Belgian chocolate.
-        </p>
-        <p>
-          Ten years later the kitchen is bigger, but the rule is the same:
-          if it doesn't make you smile on the first bite, it doesn't leave the building.
-        </p>
-
-        <div class="counters">
-          <div class="counter">
-            <b><span data-count="48">0</span>+</b>
-            <small>Flavors</small>
-          </div>
-          <div class="counter">
-            <b><span data-count="1200">0</span>+</b>
-            <small>Daily Bakes</small>
-          </div>
-          <div class="counter">
-            <b><span data-count="5000">0</span>+</b>
-            <small>Happy Customers</small>
-          </div>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
@@ -1286,9 +1258,74 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 </section>
 
 <!-- ==========================================================================
-     SECTION 4 — BEST SELLERS
+     SECTION 4 — ABOUT / OUR STORY (With People Images)
      ========================================================================== -->
-<section class="section section--off" id="bestsellers">
+<section class="section section--off" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-media" id="aboutMedia">
+        <figure class="about-img tall">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80"
+               alt="Friends enjoying food together" loading="lazy" />
+        </figure>
+        <figure class="about-img">
+          <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=700&q=80"
+               alt="People sharing a meal" loading="lazy" />
+        </figure>
+        <figure class="about-img">
+          <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80"
+               alt="Group of friends laughing" loading="lazy" />
+        </figure>
+        <div class="about-badge">
+          <i class="fa-solid fa-award" aria-hidden="true"></i> Since 2014
+        </div>
+      </div>
+
+      <div class="about-text">
+        <div class="section-head" style="margin-bottom:24px">
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title">Small Kitchen.<br /><span>Big Cravings.</span></h2>
+        </div>
+        <p class="lead">
+          CRAVEBITE started with one tiny donut fryer, a stubborn family recipe and a
+          very serious sweet tooth.
+        </p>
+        <p>
+          Every morning at 5 AM we mix, proof and fry in small batches — never
+          mass-produced, never frozen. Our burgers are smashed to order, our cookies
+          are still warm when they hit your box, and our glaze is churned with real
+          Belgian chocolate.
+        </p>
+        <p>
+          Ten years later the kitchen is bigger, but the rule is the same:
+          if it doesn't make you smile on the first bite, it doesn't leave the building.
+        </p>
+
+        <div class="counters">
+          <div class="counter">
+            <b><span data-count="48">0</span>+</b>
+            <small>Flavors</small>
+          </div>
+          <div class="counter">
+            <b><span data-count="1200">0</span>+</b>
+            <small>Daily Bakes</small>
+          </div>
+          <div class="counter">
+            <b><span data-count="5000">0</span>+</b>
+            <small>Happy Customers</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 5 — BEST SELLERS
+     ========================================================================== -->
+<section class="section" id="bestsellers">
   <div class="container">
     <div class="section-head section-head--center">
       <span class="section-label">Best Sellers</span>
@@ -1478,7 +1515,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 </section>
 
 <!-- ==========================================================================
-     SECTION 5 — BURGER SPOTLIGHT
+     SECTION 6 — BURGER SPOTLIGHT
      ========================================================================== -->
 <section class="burger-spotlight" id="burger">
   <div class="container">
@@ -1518,7 +1555,55 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 </section>
 
 <!-- ==========================================================================
-     SECTION 6 — CHOCOLATE DONUT SPOTLIGHT
+     SECTION 7 — THE PEOPLE (8 Image Grid)
+     ========================================================================== -->
+<section class="section people-section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">The People</span>
+      <h2 class="section-title">Faces Behind <span>Every Bite</span></h2>
+      <p class="section-sub">The regulars, the first-timers, the birthday crowds — these are the people who make the kitchen worth opening every morning.</p>
+    </div>
+
+    <div class="people-grid">
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Friends laughing together" loading="lazy" />
+        <span class="pc-label">The Friday Crew</span>
+      </div>
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=80" alt="Friends sharing food" loading="lazy" />
+        <span class="pc-label">Sharing Is Caring</span>
+      </div>
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80" alt="Group of friends eating" loading="lazy" />
+        <span class="pc-label">The Birthday Table</span>
+      </div>
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" alt="Smiling woman" loading="lazy" />
+        <span class="pc-label">First Bite, Big Smile</span>
+      </div>
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=600&q=80" alt="Man smiling" loading="lazy" />
+        <span class="pc-label">Regular Since Day One</span>
+      </div>
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="People at a table" loading="lazy" />
+        <span class="pc-label">Lunch Break Heroes</span>
+      </div>
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80" alt="Family dining" loading="lazy" />
+        <span class="pc-label">Sunday Family Treats</span>
+      </div>
+      <div class="people-card">
+        <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=600&q=80" alt="Person enjoying a meal" loading="lazy" />
+        <span class="pc-label">The Solo Treat</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 8 — CHOCOLATE DONUT SPOTLIGHT
      ========================================================================== -->
 <section class="section choco-spotlight" id="chocolate">
   <svg class="drip" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
@@ -1571,7 +1656,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 </section>
 
 <!-- ==========================================================================
-     SECTION 7 — COOKIE CORNER
+     SECTION 9 — COOKIE CORNER
      ========================================================================== -->
 <section class="cookie-corner" id="cookies">
   <div class="cc-pin" id="ccPin">
@@ -1622,7 +1707,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 </section>
 
 <!-- ==========================================================================
-     SECTION 8 — HOW IT'S MADE
+     SECTION 10 — HOW IT'S MADE
      ========================================================================== -->
 <section class="section" id="how">
   <div class="container">
@@ -1675,7 +1760,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 </section>
 
 <!-- ==========================================================================
-     SECTION 9 — SPECIAL OFFERS
+     SECTION 11 — SPECIAL OFFERS
      ========================================================================== -->
 <section class="section section--off" id="offers">
   <div class="container">
@@ -1719,7 +1804,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 </section>
 
 <!-- ==========================================================================
-     SECTION 10 — GALLERY
+     SECTION 12 — GALLERY
      ========================================================================== -->
 <section class="section" id="gallery">
   <div class="container">
@@ -1762,7 +1847,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 </section>
 
 <!-- ==========================================================================
-     SECTION 11 — TESTIMONIALS
+     SECTION 13 — TESTIMONIALS
      ========================================================================== -->
 <section class="section section--off testimonials" id="testimonials">
   <div class="container">
@@ -1781,7 +1866,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
             </div>
             <p class="tst-text">"The Choco Lava donut ruined every other donut for me. Warm, gooey, ridiculous. I drive 20 minutes for this."</p>
             <div class="tst-user">
-              <span class="tst-av" aria-hidden="true">AK</span>
+              <div class="tst-av"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Amara K."></div>
               <div><b>Amara K.</b><small>Regular since 2019</small></div>
             </div>
           </article>
@@ -1794,7 +1879,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
             </div>
             <p class="tst-text">"Best smash burger in town, hands down. The cheese actually melts. And the cookie combo is criminally good value."</p>
             <div class="tst-user">
-              <span class="tst-av" aria-hidden="true">MJ</span>
+              <div class="tst-av"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80" alt="Marcus J."></div>
               <div><b>Marcus J.</b><small>Burger enthusiast</small></div>
             </div>
           </article>
@@ -1807,7 +1892,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
             </div>
             <p class="tst-text">"Ordered the Family Feast for a birthday and it disappeared in ten minutes. The donuts were still warm on arrival."</p>
             <div class="tst-user">
-              <span class="tst-av" aria-hidden="true">SR</span>
+              <div class="tst-av"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" alt="Sofia R."></div>
               <div><b>Sofia R.</b><small>Party planner</small></div>
             </div>
           </article>
@@ -1820,7 +1905,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
             </div>
             <p class="tst-text">"The strawberry cookies are unreal. Soft in the middle, crisp at the edge. I order a box every Friday. No regrets."</p>
             <div class="tst-user">
-              <span class="tst-av" aria-hidden="true">LP</span>
+              <div class="tst-av"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=150&q=80" alt="Lena P."></div>
               <div><b>Lena P.</b><small>Cookie collector</small></div>
             </div>
           </article>
@@ -1838,7 +1923,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
 </section>
 
 <!-- ==========================================================================
-     SECTION 12 — NEWSLETTER
+     SECTION 14 — NEWSLETTER
      ========================================================================== -->
 <section class="newsletter" id="newsletter">
   <div class="nl-floats" aria-hidden="true">
@@ -2127,728 +2212,295 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
   });
 
   /* ------------------------------------------------------------------------
-     HERO TEXT INTRO
+     HERO INTRO & 3D CANVAS
      ------------------------------------------------------------------------ */
-  let heroIntroPlayed = false;
+  const heroCanvas = $('#heroCanvas');
+  let threeScene = null;
+
   function heroIntro() {
-    if (heroIntroPlayed) return;
-    heroIntroPlayed = true;
-
     if (!hasGSAP || prefersReduced) return;
-
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('.hero .badge', { y: 18, opacity: 0, duration: 0.55 })
-      .from('.hero-title', { y: 30, opacity: 0, duration: 0.8 }, '-=0.3')
-      .from('.hero-sub', { y: 22, opacity: 0, duration: 0.65 }, '-=0.42')
-      .from('.hero-cta .btn', { y: 22, opacity: 0, duration: 0.55 }, '-=0.42')
-      .from('.hero-deco span, .hero-deco .star', {
-        scale: 0, opacity: 0, duration: 0.55, stagger: 0.05, ease: 'back.out(2)'
-      }, '-=0.7');
-  }
-
-  /* ------------------------------------------------------------------------
-     3D HERO SCENE (Realistic Donuts & Burger)
-     ------------------------------------------------------------------------ */
-  let scene, camera, renderer, clock;
-  let heroGroup, burgerGroup, donut1Group, donut2Group;
-  let burgerLayers = {};
-  let raycaster, pointerNDC;
-  let mouseNX = 0, mouseNY = 0;
-  let isHovering = false;
-  let renderActive = true;
-  let threeReady = false;
-  let introFinished = false;
-
-  function webglAvailable() {
-    try {
-      const c = document.createElement('canvas');
-      return !!(window.WebGLRenderingContext &&
-        (c.getContext('webgl') || c.getContext('experimental-webgl')));
-    } catch (err) { return false; }
-  }
-
-  function initHero3D() {
-    const canvas = $('#heroCanvas');
-    if (!canvas) return;
-
-    if (!hasTHREE || !webglAvailable()) {
-      canvas.style.display = 'none';
-      return;
-    }
-
-    try {
-      renderer = new THREE.WebGLRenderer({
-        canvas, antialias: true, alpha: true, powerPreference: 'high-performance'
-      });
-    } catch (err) {
-      canvas.style.display = 'none';
-      return;
-    }
-
-    const heroEl = canvas.parentElement;
-    let W = heroEl.clientWidth || window.innerWidth;
-    let H = heroEl.clientHeight || window.innerHeight;
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(W, H, false);
-    if ('outputEncoding' in renderer) renderer.outputEncoding = THREE.sRGBEncoding;
-    if ('toneMapping' in renderer) {
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
-    }
-
-    scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
-    camera.position.set(0, 2.5, 9);
-    camera.lookAt(0, 0, 0);
-    clock = new THREE.Clock();
-
-    // Environment map for realistic reflections
-    const c = document.createElement('canvas');
-    c.width = 128; c.height = 128;
-    const ctx = c.getContext('2d');
-    const g = ctx.createLinearGradient(0, 0, 0, 128);
-    g.addColorStop(0, '#ffffff');
-    g.addColorStop(0.3, '#fff0f5');
-    g.addColorStop(0.7, '#ffd6e7');
-    g.addColorStop(1, '#ff5fa2');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 128, 128);
-    const tex = new THREE.CanvasTexture(c);
-    tex.mapping = THREE.EquirectangularReflectionMapping;
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    pmrem.compileEquirectangularShader();
-    scene.environment = pmrem.fromEquirectangular(tex).texture;
-    pmrem.dispose();
-    tex.dispose();
-
-    // Lighting
-    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xffd6e7, 0.8));
-
-    const keyLight = new THREE.DirectionalLight(0xfff5e6, 2.2);
-    keyLight.position.set(5, 8, 7);
-    scene.add(keyLight);
-
-    const rimLight = new THREE.PointLight(0xFF5FA2, 3.5, 30);
-    rimLight.position.set(-7, -3, -6);
-    scene.add(rimLight);
-
-    const fillLight = new THREE.DirectionalLight(0xffffff, 0.9);
-    fillLight.position.set(-5, 3, 6);
-    scene.add(fillLight);
-
-    // --- Main Group ---
-    heroGroup = new THREE.Group();
-    scene.add(heroGroup);
-
-    // --- 1. Realistic Burger ---
-    burgerGroup = new THREE.Group();
-    burgerGroup.position.set(2.2, -0.2, 0);
-    burgerGroup.rotation.y = -0.3;
-    heroGroup.add(burgerGroup);
-
-    // Bottom bun
-    const bottomBunGeo = new THREE.CylinderGeometry(1.6, 1.45, 0.5, 48);
-    const bottomBunMat = new THREE.MeshPhysicalMaterial({
-      color: 0xD7903B, roughness: 0.65, metalness: 0,
-      clearcoat: 0.2, clearcoatRoughness: 0.6, sheen: 0.3, sheenColor: 0xE8A04C
-    });
-    const bottomBun = new THREE.Mesh(bottomBunGeo, bottomBunMat);
-    bottomBun.position.y = -1.2;
-    burgerGroup.add(bottomBun);
-    burgerLayers.bottomBun = bottomBun;
-
-    // Patty 1
-    const pattyGeo = new THREE.CylinderGeometry(1.65, 1.65, 0.45, 48);
-    const pattyMat = new THREE.MeshPhysicalMaterial({
-      color: 0x4A2A18, roughness: 0.95, metalness: 0.05,
-      clearcoat: 0.1, clearcoatRoughness: 0.8
-    });
-    const patty1 = new THREE.Mesh(pattyGeo, pattyMat);
-    patty1.position.y = -0.7;
-    patty1.scale.set(1.02, 1, 1.05);
-    burgerGroup.add(patty1);
-    burgerLayers.patty1 = patty1;
-
-    // Cheese
-    const cheeseGeo = new THREE.BoxGeometry(3.4, 0.12, 3.4);
-    const cheeseMat = new THREE.MeshPhysicalMaterial({
-      color: 0xFFC928, roughness: 0.3, metalness: 0.05,
-      clearcoat: 0.9, clearcoatRoughness: 0.1, transmission: 0.1
-    });
-    const cheese = new THREE.Mesh(cheeseGeo, cheeseMat);
-    cheese.position.y = -0.4;
-    cheese.rotation.y = Math.PI / 4;
-    const pos = cheeseGeo.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      let x = pos.getX(i), z = pos.getZ(i);
-      if (Math.abs(x) > 1.5 && Math.abs(z) > 1.5) {
-        pos.setY(i, pos.getY(i) - 0.35);
-      }
-    }
-    cheeseGeo.computeVertexNormals();
-    burgerGroup.add(cheese);
-    burgerLayers.cheese = cheese;
-
-    // Patty 2
-    const patty2 = new THREE.Mesh(pattyGeo, pattyMat);
-    patty2.position.y = -0.15;
-    patty2.scale.set(1.05, 1, 1.02);
-    burgerGroup.add(patty2);
-    burgerLayers.patty2 = patty2;
-
-    // Tomato
-    const tomatoGeo = new THREE.CylinderGeometry(1.6, 1.6, 0.18, 48);
-    const tomatoMat = new THREE.MeshPhysicalMaterial({
-      color: 0xE53935, roughness: 0.45, metalness: 0.05,
-      clearcoat: 0.5, clearcoatRoughness: 0.3, sheen: 0.2
-    });
-    const tomato = new THREE.Mesh(tomatoGeo, tomatoMat);
-    tomato.position.y = 0.15;
-    burgerGroup.add(tomato);
-    burgerLayers.tomato = tomato;
-
-    // Lettuce
-    const lettuceGeo = new THREE.CylinderGeometry(1.75, 1.75, 0.16, 48);
-    const lettuceMat = new THREE.MeshPhysicalMaterial({
-      color: 0x8BC34A, roughness: 0.75, metalness: 0,
-      clearcoat: 0.1, clearcoatRoughness: 0.9, sheen: 0.4
-    });
-    const lettuce = new THREE.Mesh(lettuceGeo, lettuceMat);
-    lettuce.position.y = 0.4;
-    const lPos = lettuceGeo.attributes.position;
-    for (let i = 0; i < lPos.count; i++) {
-      let x = lPos.getX(i), z = lPos.getZ(i);
-      let dist = Math.sqrt(x * x + z * z);
-      if (dist > 1.6) {
-        let angle = Math.atan2(z, x);
-        let wobble = Math.sin(angle * 8) * 0.18;
-        lPos.setX(i, x + Math.cos(angle) * wobble);
-        lPos.setZ(i, z + Math.sin(angle) * wobble);
-      }
-    }
-    lettuceGeo.computeVertexNormals();
-    burgerGroup.add(lettuce);
-    burgerLayers.lettuce = lettuce;
-
-    // Top Bun
-    const topBunGeo = new THREE.SphereGeometry(1.75, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2);
-    const topBunMat = new THREE.MeshPhysicalMaterial({
-      color: 0xE8A04C, roughness: 0.6, metalness: 0.02,
-      clearcoat: 0.3, clearcoatRoughness: 0.5, sheen: 0.4
-    });
-    const topBun = new THREE.Mesh(topBunGeo, topBunMat);
-    topBun.scale.set(1, 0.85, 1);
-    topBun.position.y = 0.55;
-    burgerGroup.add(topBun);
-    burgerLayers.topBun = topBun;
-
-    // Sesame seeds
-    const seedGeo = new THREE.SphereGeometry(0.06, 8, 8);
-    const seedMat = new THREE.MeshStandardMaterial({ color: 0xFFF3D6, roughness: 0.5 });
-    for (let i = 0; i < 30; i++) {
-      const seed = new THREE.Mesh(seedGeo, seedMat);
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.random() * Math.PI / 2.2;
-      const r = 1.75;
-      seed.position.set(
-        Math.cos(theta) * Math.sin(phi) * r,
-        Math.cos(phi) * r * 0.85 + 0.55,
-        Math.sin(theta) * Math.sin(phi) * r
-      );
-      seed.scale.set(1.5, 0.5, 1);
-      seed.lookAt(seed.position.clone().multiplyScalar(2));
-      topBun.add(seed);
-    }
-
-    // --- 2. Realistic Donut 1 (Classic Glazed) ---
-    donut1Group = new THREE.Group();
-    donut1Group.position.set(-2.4, 0.8, 1.5);
-    heroGroup.add(donut1Group);
-
-    const doughGeo = new THREE.TorusGeometry(1.0, 0.45, 32, 64);
-    const doughMat = new THREE.MeshPhysicalMaterial({
-      color: 0xD9A15C, roughness: 0.85, metalness: 0,
-      clearcoat: 0.1, clearcoatRoughness: 0.8, sheen: 0.3
-    });
-    const dough = new THREE.Mesh(doughGeo, doughMat);
-    donut1Group.add(dough);
-
-    const glazeGeo = new THREE.TorusGeometry(1.0, 0.48, 32, 64);
-    const glazeMat = new THREE.MeshPhysicalMaterial({
-      color: 0xFF8CB6, roughness: 0.08, metalness: 0.0,
-      clearcoat: 1.0, clearcoatRoughness: 0.05, transmission: 0.1, ior: 1.4
-    });
-    const glaze = new THREE.Mesh(glazeGeo, glazeMat);
-    glaze.position.z = 0.03;
-    donut1Group.add(glaze);
-
-    // Sprinkles on donut 1
-    const sprinkleGeo = new THREE.CapsuleGeometry(0.04, 0.12, 4, 8);
-    const sprinkleColors = [0xFFFFFF, 0xFF5FA2, 0x111111, 0xFFD6E7];
-    for (let i = 0; i < 40; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.random() * Math.PI * 2;
-      const rr = 0.48;
-      const x = (1.0 + rr * Math.cos(phi)) * Math.cos(theta);
-      const y = (1.0 + rr * Math.cos(phi)) * Math.sin(theta);
-      const z = rr * Math.sin(phi) + 0.03;
-      const mat = new THREE.MeshStandardMaterial({
-        color: sprinkleColors[i % sprinkleColors.length], roughness: 0.4
-      });
-      const m = new THREE.Mesh(sprinkleGeo, mat);
-      m.position.set(x, y, z);
-      const n = new THREE.Vector3(Math.cos(phi) * Math.cos(theta), Math.cos(phi) * Math.sin(theta), Math.sin(phi)).normalize();
-      const rnd = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
-      const tangent = new THREE.Vector3().crossVectors(n, rnd).normalize();
-      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
-      donut1Group.add(m);
-    }
-
-    // --- 3. Realistic Donut 2 (Chocolate) ---
-    donut2Group = new THREE.Group();
-    donut2Group.position.set(-1.8, -1.0, 2.2);
-    donut2Group.scale.setScalar(0.8);
-    heroGroup.add(donut2Group);
-
-    const chocoDoughMat = new THREE.MeshPhysicalMaterial({
-      color: 0x3A2318, roughness: 0.6, metalness: 0.05,
-      clearcoat: 0.5, clearcoatRoughness: 0.3
-    });
-    const chocoDough = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.42, 32, 64), chocoDoughMat);
-    donut2Group.add(chocoDough);
-
-    const chocoGlazeMat = new THREE.MeshPhysicalMaterial({
-      color: 0x4A2A18, roughness: 0.15, metalness: 0.05,
-      clearcoat: 1.0, clearcoatRoughness: 0.1
-    });
-    const chocoGlaze = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.46, 32, 64), chocoGlazeMat);
-    chocoGlaze.position.z = 0.02;
-    donut2Group.add(chocoGlaze);
-
-    // White drizzle
-    const drizzleMat = new THREE.MeshPhysicalMaterial({
-      color: 0xFFFFFF, roughness: 0.2, metalness: 0.0,
-      clearcoat: 1.0, clearcoatRoughness: 0.05
-    });
-    for (let i = 0; i < 12; i++) {
-      const angle = (i / 12) * Math.PI * 2;
-      const drizzleGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.6, 6);
-      const drizzle = new THREE.Mesh(drizzleGeo, drizzleMat);
-      drizzle.position.set(Math.cos(angle) * 1.0, Math.sin(angle) * 1.0, 0.48);
-      drizzle.rotation.z = angle + Math.PI / 2;
-      drizzle.rotation.x = Math.PI / 2;
-      donut2Group.add(drizzle);
-    }
-
-    // Resize
-    function resize() {
-      W = heroEl.clientWidth || window.innerWidth;
-      H = heroEl.clientHeight || window.innerHeight;
-      camera.aspect = W / H;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(W, H, false);
-      applyLayout();
-    }
-
-    function applyLayout() {
-      const w = W;
-      if (w >= 1024) {
-        heroGroup.position.set(2.8, 0, 0);
-        heroGroup.scale.setScalar(1.0);
-      } else if (w >= 768) {
-        heroGroup.position.set(1.5, 0.5, 0);
-        heroGroup.scale.setScalar(0.85);
-      } else {
-        heroGroup.position.set(0, 1.8, 0);
-        heroGroup.scale.setScalar(0.75);
-      }
-    }
-    applyLayout();
-    window.addEventListener('resize', resize, { passive: true });
-
-    // Mouse Parallax
-    if (!isTouch) {
-      heroEl.addEventListener('pointermove', (e) => {
-        const r = heroEl.getBoundingClientRect();
-        mouseNX = ((e.clientX - r.left) / r.width) * 2 - 1;
-        mouseNY = ((e.clientY - r.top) / r.height) * 2 - 1;
-      }, { passive: true });
-
-      heroEl.addEventListener('pointerleave', () => {
-        mouseNX = 0; mouseNY = 0;
-      });
-
-      // Raycaster for hover/click on burger
-      raycaster = new THREE.Raycaster();
-      pointerNDC = new THREE.Vector2(-10, -10);
-
-      heroEl.addEventListener('pointermove', (e) => {
-        const r = heroEl.getBoundingClientRect();
-        pointerNDC.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-        pointerNDC.y = -((e.clientY - r.top) / r.height) * 2 + 1;
-      });
-
-      heroEl.addEventListener('click', () => {
-        if (!threeReady) return;
-        raycaster.setFromCamera(pointerNDC, camera);
-        const burgerMeshes = Object.values(burgerLayers);
-        const hits = raycaster.intersectObjects(burgerMeshes, false);
-        if (hits.length > 0) {
-          triggerExplosion();
-        }
-      });
-    }
-
-    // Animation Loop
-    let elapsed = 0;
-    function render() {
-      requestAnimationFrame(render);
-      if (!renderActive || !threeReady) return;
-
-      const dt = Math.min(clock.getDelta(), 0.05);
-      elapsed += dt;
-
-      // Parallax tilt
-      const targetRotY = mouseNX * 0.4;
-      const targetRotX = -mouseNY * 0.3;
-      heroGroup.rotation.y += (targetRotY - heroGroup.rotation.y) * 0.05;
-      heroGroup.rotation.x += (targetRotX - heroGroup.rotation.x) * 0.05;
-
-      // Auto sway on touch
-      if (isTouch) {
-        heroGroup.rotation.y += Math.sin(elapsed * 0.5) * 0.002;
-        heroGroup.rotation.x += Math.cos(elapsed * 0.4) * 0.001;
-      }
-
-      // Float
-      if (introFinished) {
-        heroGroup.position.y = Math.sin(elapsed * 1.5) * 0.12;
-        donut1Group.rotation.z = Math.sin(elapsed * 0.8) * 0.2;
-        donut2Group.rotation.z = Math.cos(elapsed * 0.6) * 0.2;
-      }
-
-      // Hover check on burger
-      if (!isTouch && raycaster) {
-        raycaster.setFromCamera(pointerNDC, camera);
-        const burgerMeshes = Object.values(burgerLayers);
-        const hits = raycaster.intersectObjects(burgerMeshes, false);
-        const nowHover = hits.length > 0;
-        if (nowHover !== isHovering) {
-          isHovering = nowHover;
-          gsap.to(burgerGroup.scale, {
-            x: isHovering ? 1.05 : 1,
-            y: isHovering ? 1.05 : 1,
-            z: isHovering ? 1.05 : 1,
-            duration: 0.4,
-            ease: 'back.out(2)'
-          });
-        }
-      }
-
-      renderer.render(scene, camera);
-    }
-
-    threeReady = true;
-    render();
-
-    document.addEventListener('visibilitychange', () => {
-      renderActive = !document.hidden;
-      if (renderActive && clock) clock.getDelta();
-    });
-  }
-
-  // Exploded View Animation
-  function triggerExplosion() {
-    if (!hasGSAP || prefersReduced) return;
-
-    const tl = gsap.timeline();
-
-    // Split apart
-    tl.to(burgerLayers.topBun.position, { y: 2.5, duration: 0.6, ease: 'power3.out' }, 0)
-      .to(burgerLayers.lettuce.position, { y: 1.8, rotation: Math.PI / 4, duration: 0.6, ease: 'power3.out' }, 0)
-      .to(burgerLayers.tomato.position, { y: 1.2, rotation: -Math.PI / 4, duration: 0.6, ease: 'power3.out' }, 0)
-      .to(burgerLayers.cheese.position, { y: 0.5, rotation: Math.PI / 2, duration: 0.6, ease: 'power3.out' }, 0)
-      .to(burgerLayers.patty2.position, { y: -0.2, duration: 0.6, ease: 'power3.out' }, 0)
-      .to(burgerLayers.patty1.position, { y: -1.0, duration: 0.6, ease: 'power3.out' }, 0)
-      .to(burgerLayers.bottomBun.position, { y: -2.2, duration: 0.6, ease: 'power3.out' }, 0)
-      .to(burgerGroup.scale, { x: 1.15, y: 1.15, z: 1.15, duration: 0.6, ease: 'power3.out' }, 0)
-
-      // Reassemble
-      .to(burgerLayers.topBun.position, { y: 0.55, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
-      .to(burgerLayers.lettuce.position, { y: 0.4, rotation: 0, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
-      .to(burgerLayers.tomato.position, { y: 0.15, rotation: 0, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
-      .to(burgerLayers.cheese.position, { y: -0.4, rotation: Math.PI / 4, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
-      .to(burgerLayers.patty2.position, { y: -0.15, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
-      .to(burgerLayers.patty1.position, { y: -0.7, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
-      .to(burgerLayers.bottomBun.position, { y: -1.2, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2)
-      .to(burgerGroup.scale, { x: 1, y: 1, z: 1, duration: 0.8, ease: 'elastic.out(1, 0.6)' }, 1.2);
+    gsap.from('.hero-text .badge', { y: 20, opacity: 0, duration: .8, ease: 'power3.out', delay: .2 });
+    gsap.from('.hero-title', { y: 40, opacity: 0, duration: .9, ease: 'power3.out', delay: .3 });
+    gsap.from('.hero-sub', { y: 30, opacity: 0, duration: .8, ease: 'power3.out', delay: .4 });
+    gsap.from('.hero-text .btn', { y: 20, opacity: 0, duration: .8, ease: 'power3.out', delay: .5 });
   }
 
   function hero3DIntro() {
-    if (!threeReady || !hasGSAP || prefersReduced) {
-      introFinished = true;
-      return;
-    }
+    if (!hasTHREE || !heroCanvas || prefersReduced || isTouch) return;
 
-    // Drop in
-    const tl = gsap.timeline({
-      onComplete: () => {
-        introFinished = true;
-        // Auto trigger explosion after a brief delay
-        setTimeout(triggerExplosion, 1200);
+    try {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 8;
+      camera.position.y = 1;
+
+      const renderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+      scene.add(ambientLight);
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+      dirLight.position.set(5, 5, 5);
+      scene.add(dirLight);
+
+      const donutGroup = new THREE.Group();
+      scene.add(donutGroup);
+
+      // Create a stylized 3D Donut using TorusGeometry
+      const torusGeo = new THREE.TorusGeometry(2.2, 0.9, 32, 64);
+      const torusMat = new THREE.MeshStandardMaterial({
+        color: 0xFF5FA2,
+        roughness: 0.3,
+        metalness: 0.1,
+      });
+      const donut = new THREE.Mesh(torusGeo, torusMat);
+      donut.rotation.x = Math.PI / 3;
+      donutGroup.add(donut);
+
+      // Add a sprinkle simulation using small spheres
+      const sprinkleGeo = new THREE.SphereGeometry(0.08, 8, 8);
+      const sprinkleMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF });
+      const sprinkleMat2 = new THREE.MeshStandardMaterial({ color: 0x111111 });
+      
+      for (let i = 0; i < 60; i++) {
+        const sprinkle = new THREE.Mesh(sprinkleGeo, i % 2 === 0 ? sprinkleMat : sprinkleMat2);
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 2.2 + (Math.random() - 0.5) * 0.8;
+        const height = (Math.random() - 0.5) * 0.6;
+        
+        sprinkle.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, height);
+        sprinkle.lookAt(0, 0, 0);
+        donut.add(sprinkle);
       }
-    });
 
-    tl.from(heroGroup.position, { y: 10, duration: 1.5, ease: 'bounce.out' })
-      .from(heroGroup.rotation, { x: Math.PI * 2, duration: 1.5, ease: 'power2.out' }, 0);
+      donutGroup.position.set(window.innerWidth > 1024 ? 2.5 : 0, 0, 0);
+
+      let mouseX = 0, mouseY = 0;
+      let targetX = 0, targetY = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      });
+
+      function animate3D() {
+        requestAnimationFrame(animate3D);
+
+        targetX = mouseX * 0.5;
+        targetY = mouseY * 0.5;
+
+        donutGroup.rotation.y += 0.005;
+        donutGroup.rotation.x += (targetY - donutGroup.rotation.x) * 0.05;
+        donutGroup.rotation.z += (targetX - donutGroup.rotation.z) * 0.05;
+
+        renderer.render(scene, camera);
+      }
+      animate3D();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        donutGroup.position.set(window.innerWidth > 1024 ? 2.5 : 0, 0, 0);
+      });
+
+      threeScene = { scene, camera, renderer, donutGroup };
+
+    } catch(err) {
+      console.warn("3D Hero disabled:", err);
+    }
   }
 
-  initHero3D();
-
   /* ------------------------------------------------------------------------
-     SECTION SCROLL ANIMATIONS
+     MARQUEE DUPLICATION
      ------------------------------------------------------------------------ */
-  function initScrollAnimations() {
-    if (!hasST || prefersReduced) return;
-
-    const isDesktop = () => window.innerWidth >= 1024;
-
-    $$('.section-head').forEach(head => {
-      const parts = head.querySelectorAll('.section-label, .section-title, .section-sub');
-      gsap.from(parts, {
-        y: 38, opacity: 0, duration: 0.85, stagger: 0.1, ease: 'power3.out',
-        scrollTrigger: { trigger: head, start: 'top 86%', once: true }
-      });
-    });
-
-    $$('#aboutMedia .about-img').forEach((img, i) => {
-      gsap.from(img, {
-        clipPath: 'inset(0 0 100% 0)',
-        duration: 1.15, ease: 'power3.inOut', delay: i * 0.12,
-        scrollTrigger: { trigger: '#aboutMedia', start: 'top 82%', once: true }
-      });
-    });
-    gsap.from('#aboutMedia .about-img img', {
-      scale: 1.25, duration: 1.5, ease: 'power3.out', stagger: 0.1,
-      scrollTrigger: { trigger: '#aboutMedia', start: 'top 82%', once: true }
-    });
-    gsap.from('.about-text p', {
-      y: 26, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out',
-      scrollTrigger: { trigger: '.about-text', start: 'top 84%', once: true }
-    });
-
-    gsap.from('.cat-card', {
-      y: 60, opacity: 0, scale: 0.9, duration: 0.9, stagger: 0.09, ease: 'back.out(1.7)',
-      scrollTrigger: { trigger: '.cat-grid', start: 'top 84%', once: true }
-    });
-
-    if (!window.matchMedia('(hover: none)').matches) {
-      $$('.cat-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const r = card.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width - 0.5;
-          const py = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transform = `perspective(800px) rotateY(${px * 12}deg) rotateX(${-py * 12}deg) translateY(-8px)`;
-        });
-        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-      });
+  const marqueeTrack = $('#marqueeTrack');
+  if (marqueeTrack) {
+    const group = marqueeTrack.querySelector('.marquee-group');
+    if (group) {
+      marqueeTrack.appendChild(group.cloneNode(true));
     }
-
-    gsap.from('.product', {
-      y: 70, opacity: 0, duration: 0.85, stagger: 0.08, ease: 'power3.out',
-      scrollTrigger: { trigger: '#productGrid', start: 'top 84%', once: true }
-    });
-
-    const burgerStage = $('#burgerStage');
-    if (burgerStage && isDesktop()) {
-      const layers = $$('.burger-layers .layer');
-      gsap.to(layers, {
-        y: (i) => parseFloat(layers[i].dataset.gap || 0), ease: 'none',
-        scrollTrigger: {
-          trigger: burgerStage, start: 'top top+=90', end: '+=900',
-          scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true
-        }
-      });
-      gsap.from('.burger-layers .lbl', {
-        opacity: 0, x: -14, duration: 0.5, stagger: 0.06,
-        scrollTrigger: { trigger: burgerStage, start: 'top top+=280', end: '+=700', scrub: 1 }
-      });
-    } else if (burgerStage) {
-      gsap.from('.burger-layers .layer', {
-        y: 30, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out',
-        scrollTrigger: { trigger: burgerStage, start: 'top 80%', once: true }
-      });
-      gsap.from('.burger-layers .lbl', {
-        opacity: 0, duration: 0.5, stagger: 0.08, delay: 0.3,
-        scrollTrigger: { trigger: burgerStage, start: 'top 80%', once: true }
-      });
-    }
-
-    gsap.from('.drip path', {
-      yPercent: -100, duration: 1.4, ease: 'power3.out',
-      scrollTrigger: { trigger: '.choco-spotlight', start: 'top 88%', once: true }
-    });
-    gsap.from('.big-donut', {
-      scale: 0.6, opacity: 0, duration: 1.2, ease: 'back.out(1.6)',
-      scrollTrigger: { trigger: '.choco-media', start: 'top 82%', once: true }
-    });
-    gsap.from('.choco-list li', {
-      x: 40, opacity: 0, duration: 0.75, stagger: 0.13, ease: 'power3.out',
-      scrollTrigger: { trigger: '.choco-list', start: 'top 86%', once: true }
-    });
-
-    const ccTrack = $('#ccTrack');
-    const ccSection = $('.cookie-corner');
-    if (ccTrack && ccSection && isDesktop()) {
-      const amount = () => Math.max(0, ccTrack.scrollWidth - window.innerWidth + 44);
-      gsap.to(ccTrack, {
-        x: () => -amount(), ease: 'none',
-        scrollTrigger: {
-          trigger: ccSection, start: 'top top', end: () => '+=' + (amount() + window.innerHeight * 0.4),
-          scrub: 0.8, pin: true, anticipatePin: 1, invalidateOnRefresh: true
-        }
-      });
-    } else if (ccTrack) {
-      ccTrack.style.overflowX = 'auto';
-      ccTrack.style.scrollSnapType = 'x mandatory';
-      $$('.cookie-card').forEach(c => c.style.scrollSnapAlign = 'center');
-    }
-
-    const stepsWrap = $('#stepsWrap');
-    const stepsLine = $('#stepsLine');
-    if (stepsWrap && stepsLine) {
-      gsap.to(stepsLine, {
-        height: '100%', ease: 'none',
-        scrollTrigger: { trigger: stepsWrap, start: 'top 72%', end: 'bottom 72%', scrub: 0.6 }
-      });
-      $$('.step-icon').forEach((icon, i) => {
-        gsap.from(icon, {
-          scale: 0, rotate: -40, opacity: 0, duration: 0.65, ease: 'back.out(2.4)',
-          scrollTrigger: { trigger: icon, start: 'top 84%', once: true, delay: i * 0.05 }
-        });
-      });
-    }
-
-    gsap.from('.deal', {
-      y: 60, opacity: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out',
-      scrollTrigger: { trigger: '.deals', start: 'top 84%', once: true }
-    });
-
-    gsap.from('.gallery-item', {
-      y: 50, opacity: 0, scale: 0.94, duration: 0.8, stagger: 0.07, ease: 'power3.out',
-      scrollTrigger: { trigger: '#masonry', start: 'top 84%', once: true }
-    });
-
-    gsap.from('.tst-viewport', {
-      y: 50, opacity: 0, duration: 0.9, ease: 'power3.out',
-      scrollTrigger: { trigger: '.testimonials', start: 'top 82%', once: true }
-    });
-
-    gsap.from('.nl-inner > *', {
-      y: 34, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out',
-      scrollTrigger: { trigger: '.newsletter', start: 'top 80%', once: true }
-    });
-
-    gsap.from('.footer-grid > *', {
-      y: 30, opacity: 0, duration: 0.75, stagger: 0.09, ease: 'power3.out',
-      scrollTrigger: { trigger: '.site-footer', start: 'top 88%', once: true }
-    });
   }
 
   /* ------------------------------------------------------------------------
      COUNTERS
      ------------------------------------------------------------------------ */
-  function initCounters() {
-    $$('[data-count]').forEach(el => {
-      const target = parseInt(el.dataset.count, 10) || 0;
-      const run = () => {
-        if (!hasGSAP || prefersReduced) {
-          el.textContent = target.toLocaleString();
-          return;
+  const counters = $$('[data-count]');
+  if (counters.length && hasST && !prefersReduced) {
+    counters.forEach(el => {
+      const target = parseInt(el.getAttribute('data-count'), 10);
+      gsap.to(el, {
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        innerHTML: target,
+        duration: 2,
+        ease: 'power2.out',
+        snap: { innerHTML: 1 },
+        onUpdate: function () {
+          el.innerHTML = Math.floor(this.targets()[0].innerHTML).toLocaleString();
         }
-        const obj = { v: 0 };
-        gsap.to(obj, {
-          v: target, duration: 2, ease: 'power2.out',
-          onUpdate: () => { el.textContent = Math.round(obj.v).toLocaleString(); }
-        });
-      };
-      if (hasST && !prefersReduced) {
-        ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: run });
-      } else {
-        run();
+      });
+    });
+  } else {
+    counters.forEach(el => el.innerHTML = el.getAttribute('data-count'));
+  }
+
+  /* ------------------------------------------------------------------------
+     BURGER SCROLL ANIMATION
+     ------------------------------------------------------------------------ */
+  const burgerStage = $('#burgerStage');
+  if (burgerStage && hasST && !prefersReduced) {
+    const layers = $$('.layer', burgerStage);
+    layers.forEach((layer, i) => {
+      const gap = parseFloat(layer.getAttribute('data-gap'));
+      const isLeft = i % 2 === 0;
+      
+      gsap.to(layer, {
+        scrollTrigger: {
+          trigger: burgerStage,
+          start: 'top center',
+          end: 'bottom center',
+          scrub: 1
+        },
+        x: isLeft ? -120 : 120,
+        y: gap,
+        rotation: isLeft ? -8 : 8,
+        onEnter: () => {
+          const lbl = layer.querySelector('.lbl');
+          if (lbl) gsap.to(lbl, { opacity: 1, x: 0, duration: .5, delay: .2 });
+        },
+        onLeaveBack: () => {
+          const lbl = layer.querySelector('.lbl');
+          if (lbl) gsap.to(lbl, { opacity: 0, duration: .3 });
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     HORIZONTAL COOKIE SCROLL
+     ------------------------------------------------------------------------ */
+  const ccTrack = $('#ccTrack');
+  if (ccTrack && hasST && !prefersReduced) {
+    gsap.to(ccTrack, {
+      x: () => -(ccTrack.scrollWidth - window.innerWidth + 40),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#cookies',
+        start: 'top top',
+        end: () => '+=' + (ccTrack.scrollWidth - window.innerWidth + 200),
+        pin: true,
+        scrub: 1,
+        invalidateOnRefresh: true
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     MARQUEE SPEED
+     STEPS LINE ANIMATION
      ------------------------------------------------------------------------ */
-  function initMarquee() {
-    const track = $('#marqueeTrack');
-    if (!track || prefersReduced) return;
-
-    let lastScroll = window.scrollY;
-    let currentDur = 26;
-
-    window.addEventListener('scroll', () => {
-      const now = window.scrollY;
-      const delta = Math.abs(now - lastScroll);
-      lastScroll = now;
-      const target = Math.max(9, 26 - Math.min(delta * 0.35, 17));
-      currentDur += (target - currentDur) * 0.12;
-      track.style.animationDuration = currentDur + 's';
-    }, { passive: true });
+  const stepsLine = $('#stepsLine');
+  if (stepsLine && hasST && !prefersReduced) {
+    gsap.to(stepsLine, {
+      height: '100%',
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#stepsWrap',
+        start: 'top 70%',
+        end: 'bottom 80%',
+        scrub: 1
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
-     ADD TO CART
+     COUNTDOWN TIMERS
      ------------------------------------------------------------------------ */
-  let cartItems = 0;
-  const cartCountEl = $('#cartCount');
-  const cartBtnEl = $('#cartBtn');
+  $$('[data-countdown]').forEach(el => {
+    let target = new Date().getTime() + (3 * 24 * 60 * 60 * 1000) + Math.random() * 1000000;
+    
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = target - now;
+      
+      if (diff < 0) {
+        el.innerHTML = '<span style="font-size:0.9rem;font-weight:600;color:var(--pink)">Offer Expired</span>';
+        return;
+      }
 
-  function bumpBadge() {
-    cartCountEl.textContent = cartItems;
-    cartBtnEl.setAttribute('aria-label', `Shopping cart, ${cartItems} item${cartItems === 1 ? '' : 's'}`);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      el.innerHTML = `
+        <div class="cd-box"><b>${days}</b><small>Days</small></div>
+        <div class="cd-box"><b>${hours.toString().padStart(2, '0')}</b><small>Hrs</small></div>
+        <div class="cd-box"><b>${mins.toString().padStart(2, '0')}</b><small>Min</small></div>
+        <div class="cd-box"><b>${secs.toString().padStart(2, '0')}</b><small>Sec</small></div>
+      `;
+    }
+    
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  });
+
+  /* ------------------------------------------------------------------------
+     ADD TO CART & FLY ANIMATION
+     ------------------------------------------------------------------------ */
+  let cartCount = 0;
+  const cartBtn = $('#cartBtn');
+  const cartCountEl = $('#cartCount');
+  const flyOrbs = [];
+
+  function updateCartUI() {
+    cartCountEl.textContent = cartCount;
     cartCountEl.classList.remove('bump');
     void cartCountEl.offsetWidth;
     cartCountEl.classList.add('bump');
+    cartBtn.setAttribute('aria-label', `Shopping cart, ${cartCount} items`);
   }
 
-  function flyToCart(startEl) {
-    if (!hasGSAP || prefersReduced) { bumpBadge(); return; }
-    const startRect = startEl.getBoundingClientRect();
-    const endRect = cartBtnEl.getBoundingClientRect();
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.add-btn');
+    if (!btn) return;
+    
+    cartCount++;
+    updateCartUI();
 
-    const orb = document.createElement('span');
-    orb.className = 'fly-orb';
-    orb.style.left = (startRect.left + startRect.width / 2) + 'px';
-    orb.style.top  = (startRect.top + startRect.height / 2) + 'px';
-    document.body.appendChild(orb);
+    if (!prefersReduced) {
+      const rect = btn.getBoundingClientRect();
+      const cartRect = cartBtn.getBoundingClientRect();
+      const orb = document.createElement('div');
+      orb.className = 'fly-orb';
+      orb.style.left = (rect.left + rect.width/2 - 8) + 'px';
+      orb.style.top  = (rect.top + rect.height/2 - 8) + 'px';
+      document.body.appendChild(orb);
+      flyOrbs.push(orb);
 
-    const dx = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
-    const dy = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
+      const dx = (cartRect.left + cartRect.width/2) - (rect.left + rect.width/2);
+      const dy = (cartRect.top + cartRect.height/2) - (rect.top + rect.height/2);
 
-    gsap.timeline({
-      onComplete: () => {
-        orb.remove();
-        bumpBadge();
-        gsap.fromTo(cartBtnEl, { scale: 1 }, { scale: 1.22, duration: 0.22, yoyo: true, repeat: 1, ease: 'power2.out' });
+      if (hasGSAP) {
+        gsap.to(orb, {
+          x: dx, y: dy, scale: 0.4, opacity: 0,
+          duration: 0.75, ease: 'power2.inOut',
+          onComplete: () => {
+            orb.remove();
+            flyOrbs.splice(flyOrbs.indexOf(orb), 1);
+          }
+        });
+      } else {
+        orb.style.transition = 'transform 0.75s ease-in-out, opacity 0.75s';
+        orb.style.transform = `translate(${dx}px, ${dy}px) scale(0.4)`;
+        orb.style.opacity = '0';
+        setTimeout(() => {
+          orb.remove();
+          flyOrbs.splice(flyOrbs.indexOf(orb), 1);
+        }, 750);
       }
-    })
-    .to(orb, { x: dx * 0.35, y: dy * 0.35 - 90, scale: 1.25, duration: 0.34, ease: 'power2.out' })
-    .to(orb, { x: dx, y: dy, scale: 0.35, duration: 0.42, ease: 'power2.in' });
-  }
-
-  $$('.add-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      cartItems += 1;
-      flyToCart(btn);
-    });
+    }
   });
 
   /* ------------------------------------------------------------------------
@@ -2857,221 +2509,159 @@ h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter
   const lightbox = $('#lightbox');
   const lbImg = $('#lbImg');
   const lbClose = $('#lbClose');
-  let lastFocused = null;
-
-  function openLightbox(src, alt) {
-    lastFocused = document.activeElement;
-    lbImg.src = src;
-    lbImg.alt = alt || 'Enlarged food photo';
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    lbClose.focus();
-  }
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
-    if (lastFocused) lastFocused.focus();
-  }
 
   $$('.gallery-item').forEach(item => {
     item.addEventListener('click', () => {
-      const img = item.querySelector('img');
-      openLightbox(item.dataset.full || img.src, img.alt);
+      const fullSrc = item.getAttribute('data-full');
+      if (fullSrc && lightbox && lbImg) {
+        lbImg.src = fullSrc;
+        lightbox.classList.add('open');
+      }
     });
   });
-  lbClose.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
-  });
 
-  /* ------------------------------------------------------------------------
-     TESTIMONIALS CAROUSEL
-     ------------------------------------------------------------------------ */
-  function initTestimonials() {
-    const track = $('#tstTrack');
-    if (!track) return;
-
-    const slides = $$('.tst-slide', track);
-    const dotsWrap = $('#tstDots');
-    const prevBtn = $('#tstPrev');
-    const nextBtn = $('#tstNext');
-    let index = 0;
-    let autoTimer = null;
-
-    slides.forEach((_, i) => {
-      const dot = document.createElement('button');
-      dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-label', `Go to testimonial ${i + 1}`);
-      if (i === 0) dot.classList.add('active');
-      dot.addEventListener('click', () => { go(i); restartAuto(); });
-      dotsWrap.appendChild(dot);
-    });
-
-    const dots = $$('button', dotsWrap);
-
-    function go(i) {
-      index = (i + slides.length) % slides.length;
-      track.style.transform = `translateX(-${index * 100}%)`;
-      dots.forEach((d, di) => d.classList.toggle('active', di === index));
+  function closeLightbox() {
+    if (lightbox) {
+      lightbox.classList.remove('open');
+      setTimeout(() => { if (lbImg) lbImg.src = ''; }, 400);
     }
-    function next() { go(index + 1); }
-    function prev() { go(index - 1); }
-    function restartAuto() {
-      clearInterval(autoTimer);
-      if (!prefersReduced) autoTimer = setInterval(next, 5200);
-    }
-
-    nextBtn.addEventListener('click', () => { next(); restartAuto(); });
-    prevBtn.addEventListener('click', () => { prev(); restartAuto(); });
-
-    let startX = 0, isDown = false;
-    track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; isDown = true; }, { passive: true });
-    track.addEventListener('touchend', (e) => {
-      if (!isDown) return;
-      isDown = false;
-      const dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 45) { dx < 0 ? next() : prev(); restartAuto(); }
-    }, { passive: true });
-
-    restartAuto();
   }
 
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lightbox) lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) closeLightbox();
+  });
+
   /* ------------------------------------------------------------------------
-     COUNTDOWN TIMERS
+     TESTIMONIALS SLIDER
      ------------------------------------------------------------------------ */
-  function initCountdowns() {
-    const boxes = $$('[data-countdown]');
-    if (!boxes.length) return;
+  const tstTrack = $('#tstTrack');
+  const tstDots = $('#tstDots');
+  const tstSlides = $$('.tst-slide');
+  let tstIndex = 0;
 
-    const endTime = Date.now() + (3 * 24 * 60 * 60 * 1000) + (7 * 60 * 60 * 1000);
-
-    boxes.forEach(box => {
-      box.innerHTML = `
-        <div class="cd-box"><b data-d>00</b><small>Days</small></div>
-        <div class="cd-box"><b data-h>00</b><small>Hrs</small></div>
-        <div class="cd-box"><b data-m>00</b><small>Min</small></div>
-        <div class="cd-box"><b data-s>00</b><small>Sec</small></div>`;
+  if (tstTrack && tstSlides.length > 0) {
+    tstSlides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Testimonial ${i + 1}`);
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      if (tstDots) tstDots.appendChild(dot);
     });
 
-    function tick() {
-      let diff = Math.max(0, endTime - Date.now());
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      const pad = (n) => String(n).padStart(2, '0');
-
-      boxes.forEach(box => {
-        box.querySelector('[data-d]').textContent = pad(d);
-        box.querySelector('[data-h]').textContent = pad(h);
-        box.querySelector('[data-m]').textContent = pad(m);
-        box.querySelector('[data-s]').textContent = pad(s);
-      });
+    function goToSlide(index) {
+      tstIndex = index;
+      if (tstTrack) tstTrack.style.transform = `translateX(-${index * 100}%)`;
+      if (tstDots) {
+        Array.from(tstDots.children).forEach((dot, i) => {
+          dot.classList.toggle('active', i === index);
+        });
+      }
     }
-    tick();
-    setInterval(tick, 1000);
+
+    const tstPrev = $('#tstPrev');
+    const tstNext = $('#tstNext');
+
+    if (tstPrev) tstPrev.addEventListener('click', () => {
+      tstIndex = (tstIndex - 1 + tstSlides.length) % tstSlides.length;
+      goToSlide(tstIndex);
+    });
+
+    if (tstNext) tstNext.addEventListener('click', () => {
+      tstIndex = (tstIndex + 1) % tstSlides.length;
+      goToSlide(tstIndex);
+    });
+
+    let tstAuto = setInterval(() => {
+      tstIndex = (tstIndex + 1) % tstSlides.length;
+      goToSlide(tstIndex);
+    }, 6000);
+
+    tstTrack.addEventListener('mouseenter', () => clearInterval(tstAuto));
+    tstTrack.addEventListener('mouseleave', () => {
+      tstAuto = setInterval(() => {
+        tstIndex = (tstIndex + 1) % tstSlides.length;
+        goToSlide(tstIndex);
+      }, 6000);
+    });
   }
 
   /* ------------------------------------------------------------------------
      NEWSLETTER
      ------------------------------------------------------------------------ */
-  function initNewsletter() {
-    const form = $('#nlForm');
-    if (!form) return;
+  const nlForm = $('#nlForm');
+  const nlField = $('#nlField');
+  const nlMsg = $('#nlMsg');
+  const nlEmail = $('#nlEmail');
 
-    const field = $('#nlField');
-    const input = $('#nlEmail');
-    const msg = $('#nlMsg');
-    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-    form.addEventListener('submit', (e) => {
+  if (nlForm) {
+    nlForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const value = input.value.trim();
+      const val = nlEmail.value.trim();
+      const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
 
-      if (!emailRe.test(value)) {
-        field.classList.add('error');
-        input.focus();
+      if (!isValid) {
+        nlField.classList.add('error');
         return;
       }
 
-      field.classList.remove('error');
-      msg.classList.add('show');
-      form.reset();
-
-      spawnConfetti(input.getBoundingClientRect());
-
-      if (hasGSAP && !prefersReduced) {
-        gsap.fromTo(msg, { scale: 0.85 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.5)' });
+      nlField.classList.remove('error');
+      nlEmail.value = '';
+      
+      if (nlMsg) {
+        nlMsg.classList.add('show');
+        createConfetti();
+        setTimeout(() => nlMsg.classList.remove('show'), 5000);
       }
     });
 
-    input.addEventListener('input', () => field.classList.remove('error'));
+    nlEmail.addEventListener('input', () => {
+      nlField.classList.remove('error');
+    });
   }
 
-  function spawnConfetti(rect) {
-    const colors = ['#FF5FA2', '#FFD6E7', '#E0357F', '#FFFFFF', '#111111'];
-    const originX = rect.left + rect.width / 2;
-    const originY = rect.top + rect.height / 2;
+  function createConfetti() {
+    if (prefersReduced) return;
+    const colors = ['#FF5FA2', '#FFD6E7', '#111111', '#FFFFFF'];
+    const container = document.body;
 
-    for (let i = 0; i < 44; i++) {
-      const el = document.createElement('span');
-      el.className = 'confetti';
-      el.style.background = colors[i % colors.length];
-      el.style.left = originX + 'px';
-      el.style.top = originY + 'px';
-      el.style.width = (6 + Math.random() * 8) + 'px';
-      el.style.height = (4 + Math.random() * 5) + 'px';
-      if (i % 3 === 0) el.style.borderRadius = '2px';
-      document.body.appendChild(el); 
+    for (let i = 0; i < 40; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.top = '-10px';
+      confetti.style.opacity = '1';
+      container.appendChild(confetti);
 
-      const angle = Math.random() * Math.PI * 2;
-      const dist = 90 + Math.random() * 240;
-
-      if (hasGSAP && !prefersReduced) {
-        gsap.to(el, {
-          x: Math.cos(angle) * dist,
-          y: Math.sin(angle) * dist - 70 + Math.random() * 130,
-          rotation: Math.random() * 720 - 360,
-          duration: 1.1 + Math.random() * 0.6, ease: 'power2.out',
-          onComplete: () => {
-            gsap.to(el, {
-              y: '+=220', opacity: 0, duration: 0.9, ease: 'power1.in',
-              onComplete: () => el.remove()
-            });
-          }
+      if (hasGSAP) {
+        gsap.to(confetti, {
+          y: window.innerHeight + 50,
+          x: (Math.random() - 0.5) * 300,
+          rotation: Math.random() * 720,
+          opacity: 0,
+          duration: 2 + Math.random() * 2,
+          ease: 'power1.out',
+          onComplete: () => confetti.remove()
         });
       } else {
-        setTimeout(() => el.remove(), 900);
+        confetti.style.transition = `transform ${2 + Math.random() * 2}s ease-in, opacity ${2 + Math.random() * 2}s ease-in`;
+        confetti.style.transform = `translateY(${window.innerHeight + 50}px)`;
+        confetti.style.opacity = '0';
+        setTimeout(() => confetti.remove(), 4000);
       }
     }
   }
 
   /* ------------------------------------------------------------------------
-     BOOT
+     YEAR
      ------------------------------------------------------------------------ */
-  function boot() {
-    initCounters();
-    initMarquee();
-    initTestimonials();
-    initCountdowns();
-    initNewsletter();
-    initScrollAnimations();
-
-    const yearEl = $('#year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-    if (hasST) {
-      window.addEventListener('load', () => setTimeout(() => ScrollTrigger.refresh(), 400));
-      setTimeout(() => ScrollTrigger.refresh(), 1400);
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
+  const yearEl = $('#year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 })();
 </script>

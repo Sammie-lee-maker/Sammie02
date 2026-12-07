@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRAVEBITE — Gallery · Bite Into Happiness</title>
+<meta name="description" content="The CRAVEBITE gallery — beautiful food, real moments, and the art of the perfect bite." />
+<meta name="theme-color" content="#FF5FA2" />
+
+<!-- ============ FAVICON ============ -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='19' fill='none' stroke='%23FF5FA2' stroke-width='18'/%3E%3Ccircle cx='32' cy='34' r='9' fill='%23FFF7FA'/%3E%3C/svg%3E" />
+
+<!-- ============ FONTS ============ -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- ============ ICONS ============ -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS
+   ========================================================================== */
+:root{
+  --white:#FFFFFF;
+  --off:#FFF7FA;
+  --pink:#FF5FA2;
+  --pink-light:#FFD6E7;
+  --pink-deep:#E0357F;
+  --black:#111111;
+
+  --font-h:'Fredoka', system-ui, sans-serif;
+  --font-b:'Poppins', system-ui, sans-serif;
+
+  --r-sm:14px;
+  --r-md:22px;
+  --r-lg:32px;
+  --r-pill:999px;
+  --sh-sm:0 6px 18px rgba(17,17,17,.06);
+  --sh-md:0 18px 40px rgba(17,17,17,.08);
+  --sh-lg:0 30px 70px rgba(224,53,127,.20);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-bounce:cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ==========================================================================
+   2. RESET & BASE
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{
+  font-family:var(--font-b);
+  font-size:16px;
+  line-height:1.65;
+  color:var(--black);
+  background:var(--white);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  cursor:auto; 
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul,ol{list-style:none}
+h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+::selection{background:var(--pink);color:#fff}
+
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--off)}
+::-webkit-scrollbar-thumb{background:var(--pink-light);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--pink)}
+
+/* ==========================================================================
+   3. LAYOUT HELPERS
+   ========================================================================== */
+.container{
+  width:100%;
+  max-width:1280px;
+  margin-inline:auto;
+  padding-inline:22px;
+}
+.section{padding:88px 0;position:relative}
+.section--off{background:var(--off)}
+.section--black{background:var(--black);color:#fff}
+
+.section-head{margin-bottom:52px;max-width:720px}
+.section-head--center{margin-inline:auto;text-align:center}
+.section-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--pink);background:var(--pink-light);
+  padding:7px 16px;border-radius:var(--r-pill);margin-bottom:16px;
+}
+.section-label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.section-title{font-size:clamp(2rem,5vw,3.4rem);font-weight:700}
+.section-title span{color:var(--pink)}
+.section-sub{margin-top:16px;color:#6b6b6b;font-size:1.02rem;max-width:560px}
+.section--black .section-sub{color:#b9b9b9}
+.section-head--center .section-sub{margin-inline:auto}
+
+/* ==========================================================================
+   4. BUTTONS
+   ========================================================================== */
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 32px;border-radius:var(--r-pill);
+  font-family:var(--font-b);font-weight:600;font-size:.95rem;
+  line-height:1;white-space:nowrap;
+  transition:transform .35s var(--ease-bounce), box-shadow .35s var(--ease), background .3s, color .3s, border-color .3s;
+  will-change:transform;
+}
+.btn:hover{transform:translateY(-3px) scale(1.035)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn i{font-size:.9em}
+
+.btn--dark{background:var(--black);color:#fff;box-shadow:0 12px 28px rgba(17,17,17,.22)}
+.btn--dark:hover{background:#000;box-shadow:0 18px 36px rgba(17,17,17,.3)}
+
+.btn--pink{background:var(--pink);color:#fff;box-shadow:0 12px 28px rgba(255,95,162,.35)}
+.btn--pink:hover{background:var(--pink-deep);box-shadow:0 18px 38px rgba(224,53,127,.4)}
+
+.btn--white{background:#fff;color:var(--black);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.btn--white:hover{background:var(--off)}
+
+.btn--sm{padding:12px 24px;font-size:.85rem}
+
+/* ==========================================================================
+   5. PRELOADER
+   ========================================================================== */
+#loader{
+  position:fixed;inset:0;z-index:100000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  background:var(--off);
+  transition:opacity .7s var(--ease), visibility .7s;
+}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-donut{width:96px;height:96px;animation:loaderSpin 1.4s var(--ease) infinite}
+@keyframes loaderSpin{
+  0%{transform:rotate(0) scale(1)}
+  50%{transform:rotate(180deg) scale(1.12)}
+  100%{transform:rotate(360deg) scale(1)}
+}
+.loader-logo{font-family:var(--font-h);font-size:1.6rem;font-weight:700;letter-spacing:.04em}
+.loader-logo .crave{color:var(--black)}
+.loader-logo .bite{color:var(--pink)}
+.loader-bar{width:min(260px,60vw);height:8px;border-radius:99px;background:var(--pink-light);overflow:hidden}
+.loader-bar span{display:block;height:100%;width:0%;border-radius:99px;background:var(--pink);transition:width .25s linear}
+.loader-hint{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:#b39aa6}
+
+/* ==========================================================================
+   6. SCROLL PROGRESS & HEADER
+   ========================================================================== */
+#scrollProgress{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--pink),var(--pink-deep));
+  z-index:10000;border-radius:0 4px 4px 0;
+  transition:width .08s linear;
+}
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  padding:18px 0;
+  background:transparent;
+  transition:background .45s var(--ease), box-shadow .45s var(--ease), padding .45s var(--ease), backdrop-filter .45s;
+}
+.site-header.scrolled{
+  padding:8px 0;
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 10px 34px rgba(17,17,17,.09);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-mark{width:42px;height:42px;flex-shrink:0;transition:transform .5s var(--ease-bounce)}
+.logo:hover .logo-mark{transform:rotate(-18deg) scale(1.08)}
+.logo-text{font-family:var(--font-h);font-weight:700;font-size:1.32rem;letter-spacing:.01em;line-height:1;}
+.logo-text .crave{color:var(--black)}
+.logo-text .bite{color:var(--pink)}
+
+.nav{display:none}
+.nav ul{display:flex;align-items:center;gap:30px}
+.nav a{position:relative;font-size:.9rem;font-weight:500;color:var(--black);padding:4px 0;transition:color .3s;}
+.nav a::after{content:'';position:absolute;left:0;bottom:-2px;height:2.5px;width:0;background:var(--pink);border-radius:99px;transition:width .38s var(--ease);}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.nav a:hover{color:var(--pink)}
+
+.header-actions{display:flex;align-items:center;gap:12px}
+.cart-btn{
+  position:relative;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.7);
+  border:1.5px solid rgba(17,17,17,.07);
+  transition:background .3s, transform .35s var(--ease-bounce), border-color .3s;
+}
+.cart-btn:hover{background:var(--pink-light);transform:translateY(-2px) scale(1.06);border-color:var(--pink-light)}
+.cart-count{
+  position:absolute;top:-4px;right:-5px;
+  min-width:21px;height:21px;padding:0 5px;border-radius:99px;
+  background:var(--pink);color:#fff;
+  font-size:.68rem;font-weight:600;line-height:21px;text-align:center;
+  box-shadow:0 4px 12px rgba(255,95,162,.5);
+}
+.header-actions .btn--dark{display:none}
+.hamburger{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;gap:5px;background:var(--black);flex-shrink:0;}
+.hamburger span{display:block;width:19px;height:2.2px;border-radius:99px;background:#fff;transition:transform .4s var(--ease), opacity .3s;}
+.hamburger.active span:nth-child(1){transform:translateY(7.2px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7.2px) rotate(-45deg)}
+
+/* ==========================================================================
+   7. MOBILE MENU
+   ========================================================================== */
+.mobile-menu{
+  position:fixed;inset:0;z-index:950;
+  background:var(--pink);
+  transform:translateX(100%);
+  transition:transform .65s var(--ease);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:100px 32px 48px;
+  overflow-y:auto;
+}
+.mobile-menu.open{transform:translateX(0)}
+.mm-close{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:1.2rem;display:grid;place-items:center;transition:background .3s, transform .4s var(--ease-bounce);}
+.mm-close:hover{background:rgba(255,255,255,.4);transform:rotate(90deg)}
+.mobile-menu ul{display:flex;flex-direction:column;gap:4px;margin-bottom:34px}
+.mobile-menu li{overflow:hidden}
+.mobile-menu a.mm-link{display:block;font-family:var(--font-h);font-weight:600;font-size:clamp(2rem,9vw,2.9rem);color:#fff;line-height:1.35;transition:color .3s;}
+.mobile-menu a.mm-link:hover{color:var(--black)}
+.mobile-menu .btn{opacity:0;transform:translateY(20px);transition:all .5s var(--ease) .5s}
+.mobile-menu.open .btn{opacity:1;transform:translateY(0)}
+.mm-foot{margin-top:26px;color:#fff;opacity:.85;font-size:.85rem;letter-spacing:.05em}
+
+/* ==========================================================================
+   8. SECTION 1: HERO
+   ========================================================================== */
+.gallery-hero{
+  position:relative;
+  padding:160px 0 80px;
+  background:radial-gradient(circle at 50% 20%, var(--off) 0%, var(--white) 45%, var(--pink-light) 100%);
+  text-align:center;
+  overflow:hidden;
+}
+.gallery-hero-inner{position:relative;z-index:3;max-width:760px;margin-inline:auto}
+.gallery-hero .badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--pink-light);color:var(--pink-deep);
+  font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  padding:9px 18px;border-radius:var(--r-pill);margin-bottom:22px;
+}
+.gallery-hero .badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--pink);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.5}}
+.gallery-hero h1{
+  font-size:clamp(2.8rem,7vw,4.8rem);
+  font-weight:700;line-height:1.05;letter-spacing:-.03em;margin-bottom:20px;
+}
+.gallery-hero h1 span{color:var(--pink)}
+.gallery-hero p{font-size:clamp(.95rem,2vw,1.1rem);color:#5c5c5c;max-width:560px;margin-inline:auto}
+
+/* ==========================================================================
+   9. SECTION 2: INFINITE SCROLL MARQUEE
+   ========================================================================== */
+.marquee-section{
+  background:var(--off);
+  padding:40px 0;
+  overflow:hidden;
+  border-top:1px solid rgba(17,17,17,.05);
+  border-bottom:1px solid rgba(17,17,17,.05);
+}
+.marquee-track{
+  display:flex;gap:16px;width:max-content;
+  animation:marquee 40s linear infinite;
+}
+.marquee-section:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  width:240px;height:300px;flex-shrink:0;
+  border-radius:var(--r-md);overflow:hidden;
+  box-shadow:var(--sh-sm);
+}
+.marquee-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.marquee-item:hover img{transform:scale(1.1)}
+
+/* ==========================================================================
+   10. SECTION 3: SPOTLIGHT (Split)
+   ========================================================================== */
+.spotlight-section{background:var(--white)}
+.spotlight-grid{display:grid;gap:40px;align-items:center}
+.spotlight-media{
+  position:relative;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  box-shadow:var(--sh-lg);
+  aspect-ratio:4/5;
+}
+.spotlight-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.spotlight-media:hover img{transform:scale(1.05)}
+.spotlight-media::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(17,17,17,.4) 0%, transparent 60%);
+  pointer-events:none;
+}
+.spotlight-content h2{font-size:clamp(2.2rem,4.5vw,3.4rem);margin-bottom:20px;line-height:1.1}
+.spotlight-content h2 span{color:var(--pink)}
+.spotlight-content p{font-size:1.05rem;color:#5f5f5f;margin-bottom:28px;max-width:460px}
+.spotlight-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.spotlight-tag{
+  background:var(--off);
+  padding:8px 16px;border-radius:var(--r-pill);
+  font-size:.8rem;font-weight:600;color:var(--pink-deep);
+  border:1px solid var(--pink-light);
+}
+@media (min-width:768px){
+  .spotlight-grid{grid-template-columns:1fr 1fr;gap:60px}
+}
+
+/* ==========================================================================
+   11. SECTION 4: THE WALL OF SMILES (People Portrait Grid)
+   ========================================================================== */
+.smiles-section{background:var(--off)}
+.smiles-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+.smile-card{
+  position:relative;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  aspect-ratio:1/1;
+  box-shadow:var(--sh-md);
+  transition:transform .5s var(--ease-bounce);
+}
+.smile-card:hover{transform:translateY(-6px)}
+.smile-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.smile-card:hover img{transform:scale(1.08)}
+.smile-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(17,17,17,.8) 0%, transparent 50%);
+  opacity:0;transition:opacity .4s var(--ease);
+}
+.smile-card:hover::after{opacity:1}
+.smile-name{
+  position:absolute;bottom:20px;left:20px;right:20px;z-index:2;
+  color:#fff;font-family:var(--font-h);font-weight:600;font-size:1rem;
+  opacity:0;transform:translateY(10px);transition:all .4s var(--ease);
+}
+.smile-card:hover .smile-name{opacity:1;transform:translateY(0)}
+
+@media (min-width:768px){
+  .smiles-grid{grid-template-columns:repeat(4,1fr)}
+  .smile-card:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .smile-card:nth-child(4){grid-column:span 2}
+  .smile-card:nth-child(7){grid-column:span 2}
+}
+
+/* ==========================================================================
+   12. SECTION 5: MASONRY (Food)
+   ========================================================================== */
+.masonry-section{background:var(--white)}
+.masonry-grid{columns:2;column-gap:16px;}
+.masonry-item{
+  display:block;width:100%;margin-bottom:16px;
+  border-radius:var(--r-md);overflow:hidden;
+  position:relative;
+  background:linear-gradient(140deg,var(--pink-light),var(--off));
+  box-shadow:var(--sh-sm);
+  break-inside:avoid;
+  cursor:pointer;
+}
+.masonry-item img{width:100%;transition:transform .75s var(--ease);display:block}
+.masonry-item::after{
+  content:'\f00e';font-family:'Font Awesome 6 Free';font-weight:900;
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(255,95,162,.75);color:#fff;font-size:1.4rem;
+  opacity:0;transition:opacity .4s var(--ease);
+}
+.masonry-item:hover::after{opacity:1}
+.masonry-item:hover img{transform:scale(1.08)}
+@media (min-width:768px){
+  .masonry-grid{columns:3}
+}
+
+/* ==========================================================================
+   13. SECTION 6: FEATURE STORY (People)
+   ========================================================================== */
+.story-section{background:var(--black);color:#fff;overflow:hidden}
+.story-grid{display:grid;gap:40px;align-items:center}
+.story-media{
+  position:relative;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  aspect-ratio:4/3;
+  box-shadow:0 30px 60px rgba(0,0,0,.5);
+}
+.story-media img{width:100%;height:100%;object-fit:cover}
+.story-media::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center, transparent 30%, rgba(17,17,17,.6) 100%);
+  pointer-events:none;z-index:1;
+}
+.story-quote{
+  position:absolute;bottom:30px;left:30px;right:30px;z-index:2;
+  font-family:var(--font-h);font-size:1.1rem;font-weight:500;line-height:1.4;
+  text-shadow:0 2px 4px rgba(0,0,0,.5);
+}
+.story-quote span{color:var(--pink-light)}
+.story-content h2{font-size:clamp(2.2rem,4.5vw,3.2rem);margin-bottom:20px;line-height:1.1}
+.story-content h2 span{color:var(--pink)}
+.story-content p{color:#b9b9b9;font-size:1.05rem;margin-bottom:28px;max-width:460px}
+.story-author{display:flex;align-items:center;gap:14px}
+.story-author img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)}
+.story-author b{display:block;font-size:.95rem}
+.story-author small{font-size:.8rem;color:#9a9a9a}
+@media (min-width:768px){
+  .story-grid{grid-template-columns:1fr 1fr;gap:60px}
+}
+
+/* ==========================================================================
+   14. SECTION 7: SPLIT SCROLL (Food)
+   ========================================================================== */
+.split-scroll{background:var(--off);padding:0;overflow:hidden}
+.ss-grid{display:flex;flex-direction:column;gap:0;min-height:100vh}
+.ss-pane{
+  position:relative;flex:1;
+  display:flex;align-items:center;justify-content:center;
+  padding:60px 20px;
+  overflow:hidden;
+}
+.ss-pane::before{
+  content:'';position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  transition:transform 1s var(--ease);
+  z-index:1;
+}
+.ss-pane:hover::before{transform:scale(1.05)}
+.ss-content{
+  position:relative;z-index:2;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);
+  padding:40px 30px;
+  border-radius:var(--r-lg);
+  max-width:420px;text-align:center;
+  box-shadow:var(--sh-lg);
+}
+.ss-content h3{font-size:1.6rem;margin-bottom:10px;color:var(--black)}
+.ss-content p{font-size:.9rem;color:#7a7a7a;margin-bottom:20px}
+.ss-content .btn{width:100%}
+
+.ss-pane:nth-child(1)::before{background-image:url('https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1400&q=80')}
+.ss-pane:nth-child(2)::before{background-image:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=80')}
+.ss-pane:nth-child(3)::before{background-image:url('https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1400&q=80')}
+
+@media (min-width:768px){
+  .ss-grid{flex-direction:row;min-height:600px}
+  .ss-pane{flex:1;padding:0}
+  .ss-pane::before{filter:brightness(.6)}
+  .ss-pane:hover::before{filter:brightness(.7)}
+  .ss-content{background:rgba(255,255,255,.95)}
+}
+
+/* ==========================================================================
+   15. SECTION 8: STATS / QUOTE STRIP
+   ========================================================================== */
+.quote-strip{background:var(--pink);color:#fff;padding:80px 0;text-align:center;position:relative;overflow:hidden}
+.quote-strip::before{content:'';position:absolute;top:-50%;right:-10%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 70%);pointer-events:none}
+.quote-strip-inner{max-width:800px;margin-inline:auto;position:relative;z-index:2}
+.quote-icon{font-size:3rem;color:var(--black);opacity:.2;margin-bottom:20px}
+.quote-strip-text{font-family:var(--font-h);font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:600;line-height:1.4;margin-bottom:30px;color:var(--black)}
+.quote-strip-author{display:inline-flex;align-items:center;gap:12px;color:#fff}
+.quote-strip-author .qs-av{width:44px;height:44px;border-radius:50%;background:var(--black);color:#fff;display:grid;place-items:center;font-family:var(--font-h);font-weight:700}
+.quote-strip-author b{display:block;font-size:.95rem;color:#fff;text-align:left}
+.quote-strip-author small{font-size:.8rem;color:rgba(255,255,255,.8)}
+
+/* ==========================================================================
+   16. SECTION 9: LOOKBOOK CAROUSEL
+   ========================================================================== */
+.lookbook-section{background:var(--white);overflow:hidden}
+.lookbook-track{
+  display:flex;gap:20px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding-bottom:20px;
+  scrollbar-width:none;
+}
+.lookbook-track::-webkit-scrollbar{display:none}
+.lookbook-card{
+  flex:0 0 300px;
+  scroll-snap-align:start;
+  position:relative;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  aspect-ratio:3/4;
+  box-shadow:var(--sh-md);
+  transition:transform .4s var(--ease-bounce);
+}
+.lookbook-card:hover{transform:translateY(-8px)}
+.lookbook-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.lookbook-card:hover img{transform:scale(1.06)}
+.lookbook-tag{
+  position:absolute;top:20px;left:20px;
+  background:var(--pink);color:#fff;
+  font-family:var(--font-h);font-weight:600;font-size:.8rem;
+  padding:6px 14px;border-radius:var(--r-pill);
+}
+.lookbook-info{
+  position:absolute;bottom:20px;left:20px;right:20px;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(6px);
+  border-radius:var(--r-md);
+  padding:16px;
+  transform:translateY(10px);opacity:.95;transition:all .4s var(--ease);
+}
+.lookbook-card:hover .lookbook-info{transform:translateY(0);opacity:1}
+.lookbook-info h3{font-size:1rem;margin-bottom:4px}
+.lookbook-info p{font-size:.78rem;color:#7a7a7a}
+
+/* ==========================================================================
+   17. SECTION 10: CTA
+   ========================================================================== */
+.gallery-cta{background:var(--black);color:#fff;padding:100px 0;text-align:center;position:relative;overflow:hidden}
+.gallery-cta-inner{position:relative;z-index:2;max-width:680px;margin-inline:auto}
+.gallery-cta h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:20px}
+.gallery-cta h2 span{color:var(--pink)}
+.gallery-cta p{color:#b9b9b9;font-size:1.05rem;margin-bottom:36px}
+.cta-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.cta-bg{position:absolute;inset:0;pointer-events:none;opacity:.05;z-index:1;display:grid;place-items:center}
+.cta-bg svg{width:600px;height:600px}
+
+/* ==========================================================================
+   18. FOOTER
+   ========================================================================== */
+.site-footer{background:var(--black);color:#fff;padding:76px 0 0;position:relative;overflow:hidden}
+.footer-grid{display:grid;gap:40px;margin-bottom:56px}
+.footer-brand .logo-text .crave{color:#fff}
+.footer-brand p{color:#9a9a9a;font-size:.88rem;margin-top:18px;max-width:300px}
+.footer-social{display:flex;gap:10px;margin-top:22px}
+.footer-social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;font-size:.9rem;transition:background .3s, color .3s, transform .4s var(--ease-bounce)}
+.footer-social a:hover{background:var(--pink);color:#fff;transform:translateY(-6px) scale(1.1)}
+.footer-col h4{font-family:var(--font-h);font-size:1rem;font-weight:600;margin-bottom:18px;color:#fff}
+.footer-col ul{display:grid;gap:10px}
+.footer-col a,.footer-col li{font-size:.86rem;color:#9a9a9a;transition:color .3s, transform .3s;display:inline-block}
+.footer-col a:hover{color:var(--pink);transform:translateX(4px)}
+.footer-col .contact-li{display:flex;gap:10px;align-items:flex-start;color:#9a9a9a}
+.footer-col .contact-li i{color:var(--pink);margin-top:4px;font-size:.85rem}
+.footer-hours li{display:flex;justify-content:space-between;gap:16px;font-size:.86rem;color:#9a9a9a}
+.footer-hours li b{color:#fff;font-weight:500}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 0 28px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+.footer-bottom p{font-size:.78rem;color:#7d7d7d}
+.pay-icons{display:flex;gap:10px;color:#8f8f8f;font-size:1.3rem}
+.pay-icons i:hover{color:var(--pink)}
+.to-top{position:fixed;right:20px;bottom:22px;z-index:800;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 14px 34px rgba(17,17,17,.18);opacity:0;visibility:hidden;transform:translateY(16px) scale(.85);transition:all .45s var(--ease-bounce)}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.to-top:hover{transform:translateY(-5px) scale(1.08) rotate(12deg)}
+.to-top svg{width:30px;height:30px}
+
+/* ==========================================================================
+   19. RESPONSIVE
+   ========================================================================== */
+@media (min-width:480px){
+  .container{padding-inline:26px}
+}
+@media (min-width:768px){
+  .section{padding:104px 0}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+  .footer-bottom{flex-direction:row;justify-content:space-between;text-align:left}
+  .header-actions .btn--dark{display:inline-flex}
+}
+@media (min-width:1024px){
+  .container{padding-inline:32px}
+  .nav{display:block}
+  .hamburger{display:none}
+  .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:44px}
+  .cart-btn{width:50px;height:50px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="donut-mark" viewBox="0 0 64 64">
+    <defs>
+      <mask id="cb-bite">
+        <rect width="64" height="64" fill="#fff"/>
+        <circle cx="60" cy="5" r="12" fill="#000"/>
+        <circle cx="49" cy="1" r="8" fill="#000"/>
+        <circle cx="65" cy="17" r="8" fill="#000"/>
+      </mask>
+    </defs>
+    <g mask="url(#cb-bite)">
+      <circle cx="32" cy="34" r="19" fill="none" stroke="#FF5FA2" stroke-width="18"/>
+      <path d="M18 22a20 20 0 0 1 12-7" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <g>
+        <g transform="rotate(0 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#FFFFFF"/></g>
+        <g transform="rotate(40 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#111111"/></g>
+        <g transform="rotate(78 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#FFFFFF"/></g>
+        <g transform="rotate(125 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#111111"/></g>
+        <g transform="rotate(168 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#FFFFFF"/></g>
+        <g transform="rotate(210 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#111111"/></g>
+        <g transform="rotate(255 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#FFFFFF"/></g>
+        <g transform="rotate(300 32 34)"><rect x="30.8" y="11.6" width="2.4" height="7" rx="1.2" fill="#111111"/></g>
+      </g>
+    </g>
+  </symbol>
+</svg>
+
+<!-- Preloader -->
+<div id="loader" role="status" aria-live="polite">
+  <svg class="loader-donut" aria-hidden="true"><use href="#donut-mark"/></svg>
+  <div class="loader-logo"><span class="crave">CRAVE</span><span class="bite">BITE</span></div>
+  <div class="loader-bar"><span id="loaderBar"></span></div>
+  <div class="loader-hint">Loading gallery…</div>
+</div>
+
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<!-- Header -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="CRAVEBITE — home">
+      <svg class="logo-mark" aria-hidden="true"><use href="#donut-mark"/></svg>
+      <span class="logo-text"><span class="crave">CRAVE</span><span class="bite">BITE</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="offers.html">Offers</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" id="cartBtn" aria-label="Shopping cart, 0 items">
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+        <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+      </button>
+      <a href="menu.html" class="btn btn--dark btn--sm">Order Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="mm-close" id="mmClose" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <ul>
+    <li><a class="mm-link" href="index.html">Home</a></li>
+    <li><a class="mm-link" href="menu.html">Menu</a></li>
+    <li><a class="mm-link" href="about.html">About</a></li>
+    <li><a class="mm-link" href="offers.html">Offers</a></li>
+    <li><a class="mm-link" href="gallery.html">Gallery</a></li>
+    <li><a class="mm-link" href="contact.html">Contact</a></li>
+  </ul>
+  <a href="menu.html" class="btn btn--dark">Order Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  <p class="mm-foot">Open daily · 8:00 – 22:00</p>
+</div>
+
+<main>
+
+<!-- ===== SECTION 1: HERO ===== -->
+<section class="gallery-hero">
+  <div class="container">
+    <div class="gallery-hero-inner">
+      <span class="badge">Food · People · Moments</span>
+      <h1>A Feast For <span>The Eyes</span></h1>
+      <p>Step inside the CRAVEBITE world — where every donut is a masterpiece, every bite is a memory, and every face tells a story.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2: INFINITE SCROLL MARQUEE ===== -->
+<section class="marquee-section">
+  <div class="marquee-track">
+    <!-- Group 1 -->
+    <div class="marquee-item"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80" alt="Donuts"></div>
+    <div class="marquee-item"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" alt="Burger"></div>
+    <div class="marquee-item"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=80" alt="Cookies"></div>
+    <div class="marquee-item"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80" alt="Burger"></div>
+    <div class="marquee-item"><img src="https://images.unsplash.com/photo-1527904324834-3bda86da6771?auto=format&fit=crop&w=400&q=80" alt="Donuts"></div>
+    <div class="marquee-item"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80" alt="Fries"></div>
+    <!-- Group 2 (Duplicate) -->
+    <div class="marquee-item"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80" alt="Donuts"></div>
+    <div class="marquee-item"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" alt="Burger"></div>
+    <div class="marquee-item"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=80" alt="Cookies"></div>
+    <div class="marquee-item"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80" alt="Burger"></div>
+    <div class="marquee-item"><img src="https://images.unsplash.com/photo-1527904324834-3bda86da6771?auto=format&fit=crop&w=400&q=80" alt="Donuts"></div>
+    <div class="marquee-item"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80" alt="Fries"></div>
+  </div>
+</section>
+
+<!-- ===== SECTION 3: SPOTLIGHT ===== -->
+<section class="section spotlight-section">
+  <div class="container">
+    <div class="spotlight-grid">
+      <div class="spotlight-media">
+        <img src="https://images.unsplash.com/photo-1533910534207-90f31029a78e?auto=format&fit=crop&w=800&q=80" alt="Chocolate Lava Donut">
+      </div>
+      <div class="spotlight-content">
+        <span class="section-label">This Week's Star</span>
+        <h2>The Choco Lava <span>Masterpiece</span></h2>
+        <p>It takes exactly 36 hours to create the perfect bite. From the slow-proofed dough to the molten Belgian chocolate centre — this is what obsession tastes like.</p>
+        <div class="spotlight-tags">
+          <span class="spotlight-tag">Belgian Cocoa</span>
+          <span class="spotlight-tag">36-Hour Dough</span>
+          <span class="spotlight-tag">Served Warm</span>
+        </div>
+        <a href="menu.html" class="btn btn--pink">Try It Today <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4: THE WALL OF SMILES (People Grid) ===== -->
+<section class="section smiles-section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">The People</span>
+      <h2 class="section-title">The Wall Of <span>Smiles</span></h2>
+      <p class="section-sub">A few of the faces who make every morning behind the counter worth it.</p>
+    </div>
+
+    <div class="smiles-grid">
+      <div class="smile-card">
+        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=80" alt="Smiling woman">
+        <div class="smile-name">Hannah, Regular</div>
+      </div>
+      <div class="smile-card">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80" alt="Man portrait">
+        <div class="smile-name">David, Burger Lover</div>
+      </div>
+      <div class="smile-card">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80" alt="Woman portrait">
+        <div class="smile-name">Priya, First Visit</div>
+      </div>
+      <div class="smile-card">
+        <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?auto=format&fit=crop&w=600&q=80" alt="Man smiling">
+        <div class="smile-name">Kevin, Cookie Fanatic</div>
+      </div>
+      <div class="smile-card">
+        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80" alt="Woman portrait">
+        <div class="smile-name">Nina, Donut Devotee</div>
+      </div>
+      <div class="smile-card">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Man with burger">
+        <div class="smile-name">Omar, Birthday Guest</div>
+      </div>
+      <div class="smile-card">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Woman smiling">
+        <div class="smile-name">Lara, Weekend Regular</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 5: MASONRY (Food) ===== -->
+<section class="section masonry-section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">Close Ups</span>
+      <h2 class="section-title">The Art Of <span>The Bite</span></h2>
+      <p class="section-sub">Click any photo to take a closer look at the details.</p>
+    </div>
+
+    <div class="masonry-grid">
+      <button class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" alt="Glazed donuts">
+      </button>
+      <button class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" alt="Burger stack">
+      </button>
+      <button class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80" alt="Cookies">
+      </button>
+      <button class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1533910534207-90f31029a78e?auto=format&fit=crop&w=600&q=80" alt="Chocolate donut">
+      </button>
+      <button class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Cheeseburger">
+      </button>
+      <button class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Cake slice">
+      </button>
+      <button class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="Loaded fries">
+      </button>
+      <button class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1527904324834-3bda86da6771?auto=format&fit=crop&w=600&q=80" alt="Pink donuts">
+      </button>
+      <button class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" alt="Milkshake">
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 6: FEATURE STORY (People) ===== -->
+<section class="section story-section">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-media">
+        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" alt="Family enjoying meal">
+        <div class="story-quote">"It's become our Sunday tradition. <span>Three generations</span>, one table, zero leftovers."</div>
+      </div>
+      <div class="story-content">
+        <span class="section-label" style="background:rgba(255,255,255,.15);color:#fff">Family Feature</span>
+        <h2>More Than <span>Just Food</span></h2>
+        <p>For the Rodriguez family, CRAVEBITE isn't just a weekend stop — it's where they celebrate birthdays, share news, and watch the kids grow up, one donut at a time.</p>
+        <div class="story-author">
+          <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=150&q=80" alt="The Rodriguez Family">
+          <div>
+            <b>The Rodriguez Family</b>
+            <small>Regulars since 2016</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 7: SPLIT SCROLL (Food) ===== -->
+<section class="split-scroll">
+  <div class="ss-grid">
+    <div class="ss-pane">
+      <div class="ss-content">
+        <h3>Fresh Donuts</h3>
+        <p>Glazed, filled &amp; fluffy — straight out of the fryer.</p>
+        <a href="menu.html" class="btn btn--dark btn--sm">Explore</a>
+      </div>
+    </div>
+    <div class="ss-pane">
+      <div class="ss-content">
+        <h3>Smashed Burgers</h3>
+        <p>Crispy edges, juicy centers, perfect cheese melt.</p>
+        <a href="menu.html" class="btn btn--dark btn--sm">Explore</a>
+      </div>
+    </div>
+    <div class="ss-pane">
+      <div class="ss-content">
+        <h3>Warm Cookies</h3>
+        <p>Gooey in the middle, crisp at the edges.</p>
+        <a href="menu.html" class="btn btn--dark btn--sm">Explore</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 8: QUOTE STRIP ===== -->
+<section class="quote-strip">
+  <div class="container">
+    <div class="quote-strip-inner">
+      <i class="fa-solid fa-quote-left quote-icon"></i>
+      <p class="quote-strip-text">"CRAVEBITE is the only place where my diet doesn't stand a chance. And honestly, I'm okay with that."</p>
+      <div class="quote-strip-author">
+        <span class="qs-av">MJ</span>
+        <div>
+          <b>Marcus J.</b>
+          <small>Burger Enthusiast</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 9: LOOKBOOK CAROUSEL ===== -->
+<section class="section lookbook-section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">Lookbook</span>
+      <h2 class="section-title">Styled By <span>Cravings</span></h2>
+      <p class="section-sub">Swipe through the food that's been flying off the shelves.</p>
+    </div>
+
+    <div class="lookbook-track">
+      <div class="lookbook-card">
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" alt="Donut box">
+        <div class="lookbook-tag">Fan Favourite</div>
+        <div class="lookbook-info"><h3>Glazed Box</h3><p>Six pillowy classics</p></div>
+      </div>
+      <div class="lookbook-card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Burger">
+        <div class="lookbook-tag">#1 Seller</div>
+        <div class="lookbook-info"><h3>Classic Cheeseburger</h3><p>Smash patty perfection</p></div>
+      </div>
+      <div class="lookbook-card">
+        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80" alt="Cookies">
+        <div class="lookbook-tag">New Drop</div>
+        <div class="lookbook-info"><h3>Double Choc</h3><p>Gooey centre</p></div>
+      </div>
+      <div class="lookbook-card">
+        <img src="https://images.unsplash.com/photo-1533910534207-90f31029a78e?auto=format&fit=crop&w=600&q=80" alt="Chocolate donut">
+        <div class="lookbook-tag">Best Seller</div>
+        <div class="lookbook-info"><h3>Choco Lava</h3><p>Molten centre</p></div>
+      </div>
+      <div class="lookbook-card">
+        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="Loaded fries">
+        <div class="lookbook-tag">Combo Deal</div>
+        <div class="lookbook-info"><h3>Loaded Fries</h3><p>Crispy &amp; cheesy</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 10: CTA ===== -->
+<section class="section gallery-cta">
+  <div class="cta-bg" aria-hidden="true">
+    <svg viewBox="0 0 64 64" style="color:var(--pink)"><use href="#donut-mark"/></svg>
+  </div>
+  <div class="container">
+    <div class="gallery-cta-inner">
+      <h2>Taste What You <span>Just Saw</span></h2>
+      <p>Head to the menu and find your new favourite. Or tag us <b>@cravebite</b> in your photos for a chance to be featured on our wall.</p>
+      <div class="cta-btns">
+        <a href="menu.html" class="btn btn--pink">Order Now <i class="fa-solid fa-bag-shopping"></i></a>
+        <a href="contact.html" class="btn btn--white">Contact Us <i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="CRAVEBITE home">
+          <svg class="logo-mark" aria-hidden="true"><use href="#donut-mark"/></svg>
+          <span class="logo-text"><span class="crave">CRAVE</span><span class="bite">BITE</span></span>
+        </a>
+        <p>Handcrafted donuts, cookies and burgers — baked fresh every morning since 2014. Bite into happiness.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li class="contact-li"><i class="fa-solid fa-location-dot"></i><span>128 Sugar Lane,<br />Sweet District, NY 10012</span></li>
+          <li class="contact-li"><i class="fa-solid fa-phone"></i><span>+1 (555) 018-2024</span></li>
+          <li class="contact-li"><i class="fa-solid fa-envelope"></i><span>hello@cravebite.com</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <ul class="footer-hours">
+          <li><span>Mon – Thu</span><b>08:00 – 21:00</b></li>
+          <li><span>Fri – Sat</span><b>08:00 – 23:00</b></li>
+          <li><span>Sunday</span><b>09:00 – 20:00</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2025</span> CRAVEBITE. All rights reserved. Made with 🍩 and love.</p>
+      <div class="pay-icons" aria-label="Accepted payment methods">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-amex"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+        <i class="fa-brands fa-cc-apple-pay"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#donut-mark"/></svg></button>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+/* ============================================================
+   CRAVEBITE GALLERY — JS
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var $  = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  var prefersReduced = false;
+  try { prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+  var hasGSAP = typeof window.gsap !== 'undefined';
+  var hasST = hasGSAP && typeof window.ScrollTrigger !== 'undefined';
+  if (hasST) gsap.registerPlugin(ScrollTrigger);
+
+  /* PRELOADER */
+  var loader = $('#loader');
+  var loaderBar = $('#loaderBar');
+  var loaderKilled = false;
+  if (loader) {
+    var prog = 0;
+    var tick = setInterval(function(){
+      prog = Math.min(prog + 12, 90);
+      if (loaderBar) loaderBar.style.width = prog + '%';
+    }, 120);
+    var finishLoader = function(){
+      if (loaderKilled) return;
+      loaderKilled = true;
+      clearInterval(tick);
+      if (loaderBar) loaderBar.style.width = '100%';
+      setTimeout(function(){ loader.classList.add('done'); }, 250);
+    };
+    window.addEventListener('load', function(){ setTimeout(finishLoader, 400); });
+    setTimeout(finishLoader, 2500);
+  }
+
+  /* HEADER / SCROLL */
+  var header = $('#siteHeader');
+  var progressEl = $('#scrollProgress');
+  var toTop = $('#toTop');
+
+  function onScrollUI(){
+    var s = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressEl) progressEl.style.width = (h > 0 ? (s/h)*100 : 0) + '%';
+    if (header) header.classList.toggle('scrolled', s > 60);
+    if (toTop) toTop.classList.toggle('show', s > 600);
+  }
+  window.addEventListener('scroll', onScrollUI, { passive: true });
+  onScrollUI();
+  if (toTop) toTop.addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
+
+  /* MOBILE MENU */
+  var hamburger = $('#hamburger');
+  var mobileMenu = $('#mobileMenu');
+  var mmClose = $('#mmClose');
+  function openMenu(){ if (!mobileMenu) return; mobileMenu.classList.add('open'); mobileMenu.setAttribute('aria-hidden','false'); if (hamburger) { hamburger.classList.add('active'); hamburger.setAttribute('aria-expanded','true'); } document.body.style.overflow = 'hidden'; }
+  function closeMenu(){ if (!mobileMenu) return; mobileMenu.classList.remove('open'); mobileMenu.setAttribute('aria-hidden','true'); if (hamburger) { hamburger.classList.remove('active'); hamburger.setAttribute('aria-expanded','false'); } document.body.style.overflow = ''; }
+  if (hamburger) hamburger.addEventListener('click', function(){ if (mobileMenu && mobileMenu.classList.contains('open')) closeMenu(); else openMenu(); });
+  if (mmClose) mmClose.addEventListener('click', closeMenu);
+  $$('.mm-link').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* LIGHTBOX LOGIC */
+  var lightbox = $('#lightbox');
+  var lbImg = $('#lbImg');
+  var lbClose = $('#lbClose');
+
+  $$('.masonry-item').forEach(function(item) {
+    item.addEventListener('click', function() {
+      var img = item.querySelector('img');
+      if (img && lightbox && lbImg) {
+        lbImg.src = img.src.replace('w=600', 'w=1400');
+        lightbox.classList.add('open');
+      }
+    });
+  });
+
+  function closeLightbox() {
+    if (lightbox) {
+      lightbox.classList.remove('open');
+      setTimeout(function() { if (lbImg) lbImg.src = ''; }, 400);
+    }
+  }
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lightbox) lightbox.addEventListener('click', function(e) { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) closeLightbox(); });
+
+  /* GSAP ANIMATIONS */
+  if (hasGSAP && hasST && !prefersReduced) {
+    // Fade up for section heads
+    gsap.utils.toArray('.section-head').forEach(function(elem) {
+      gsap.from(elem, {
+        scrollTrigger: { trigger: elem, start: 'top 85%' },
+        y: 30, opacity: 0, duration: 0.8, ease: 'power3.out'
+      });
+    });
+
+    // Spotlight media reveal
+    gsap.from('.spotlight-media', {
+      scrollTrigger: { trigger: '.spotlight-section', start: 'top 75%' },
+      scale: 0.95, opacity: 0, duration: 1, ease: 'power3.out'
+    });
+
+    // Smile cards stagger
+    gsap.from('.smile-card', {
+      scrollTrigger: { trigger: '.smiles-grid', start: 'top 80%' },
+      y: 40, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out'
+    });
+
+    // Story media reveal
+    gsap.from('.story-media', {
+      scrollTrigger: { trigger: '.story-section', start: 'top 75%' },
+      x: -50, opacity: 0, duration: 1, ease: 'power3.out'
+    });
+    gsap.from('.story-content', {
+      scrollTrigger: { trigger: '.story-section', start: 'top 75%' },
+      x: 50, opacity: 0, duration: 1, ease: 'power3.out'
+    });
+  }
+
+  /* YEAR */
+  var yr = $('#year');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+})();
+</script>
+</body>
+</html>
