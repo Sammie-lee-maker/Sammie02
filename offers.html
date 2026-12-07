@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRAVEBITE — Offers & Deals · Bite Into Happiness</title>
+<meta name="description" content="Grab the latest CRAVEBITE offers — combo deals, happy hour, student discounts and exclusive drops." />
+<meta name="theme-color" content="#FF5FA2" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='19' fill='none' stroke='%23FF5FA2' stroke-width='18'/%3E%3Ccircle cx='32' cy='34' r='9' fill='%23FFF7FA'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+/* ===== TOKENS ===== */
+:root{
+  --white:#FFFFFF; --off:#FFF7FA; --pink:#FF5FA2; --pink-light:#FFD6E7;
+  --pink-deep:#E0357F; --black:#111111;
+  --font-h:'Fredoka', system-ui, sans-serif;
+  --font-b:'Poppins', system-ui, sans-serif;
+  --r-sm:14px; --r-md:22px; --r-lg:32px; --r-pill:999px;
+  --sh-sm:0 6px 18px rgba(17,17,17,.06);
+  --sh-md:0 18px 40px rgba(17,17,17,.08);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-bounce:cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-b);font-size:16px;line-height:1.65;color:var(--black);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul,ol{list-style:none}
+h1,h2,h3,h4,h5{font-family:var(--font-h);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+::selection{background:var(--pink);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--off)}
+::-webkit-scrollbar-thumb{background:var(--pink-light);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--pink)}
+
+/* ===== LAYOUT ===== */
+.container{width:100%;max-width:1280px;margin-inline:auto;padding-inline:22px}
+.section{padding:88px 0;position:relative;overflow:hidden}
+.section--off{background:var(--off)}
+.section--black{background:var(--black);color:#fff}
+.section--pink{background:var(--pink);color:#fff}
+
+.section-head{margin-bottom:52px;max-width:720px}
+.section-head--center{margin-inline:auto;text-align:center}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);background:var(--pink-light);padding:7px 16px;border-radius:var(--r-pill);margin-bottom:16px}
+.section-label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.section-title{font-size:clamp(2rem,5vw,3.4rem);font-weight:700}
+.section-title span{color:var(--pink)}
+.section--black .section-title span{color:var(--pink-light)}
+.section--pink .section-title span{color:var(--black)}
+.section-sub{margin-top:16px;color:#6b6b6b;font-size:1.02rem;max-width:560px}
+.section--black .section-sub{color:#b9b9b9}
+.section--pink .section-sub{color:#fff;opacity:.9}
+.section-head--center .section-sub{margin-inline:auto}
+
+/* ===== BUTTONS ===== */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;border-radius:var(--r-pill);font-family:var(--font-b);font-weight:600;font-size:.95rem;line-height:1;white-space:nowrap;transition:transform .35s var(--ease-bounce), box-shadow .35s var(--ease), background .3s, color .3s, border-color .3s;will-change:transform}
+.btn:hover{transform:translateY(-3px) scale(1.035)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn i{font-size:.9em}
+.btn--dark{background:var(--black);color:#fff;box-shadow:0 12px 28px rgba(17,17,17,.22)}
+.btn--dark:hover{background:#000}
+.btn--pink{background:var(--pink);color:#fff;box-shadow:0 12px 28px rgba(255,95,162,.35)}
+.btn--pink:hover{background:var(--pink-deep)}
+.btn--white{background:#fff;color:var(--black);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.btn--white:hover{background:var(--off)}
+.btn--outline{background:transparent;color:var(--pink);border:2px solid var(--pink)}
+.btn--outline:hover{background:var(--pink);color:#fff}
+.btn--sm{padding:12px 24px;font-size:.85rem}
+
+/* ===== PRELOADER ===== */
+#loader{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:var(--off);transition:opacity .7s var(--ease), visibility .7s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-donut{width:96px;height:96px;animation:loaderSpin 1.4s var(--ease) infinite}
+@keyframes loaderSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
+.loader-logo{font-family:var(--font-h);font-size:1.6rem;font-weight:700;letter-spacing:.04em}
+.loader-logo .crave{color:var(--black)}
+.loader-logo .bite{color:var(--pink)}
+.loader-bar{width:min(260px,60vw);height:8px;border-radius:99px;background:var(--pink-light);overflow:hidden}
+.loader-bar span{display:block;height:100%;width:0%;border-radius:99px;background:var(--pink);transition:width .25s linear}
+.loader-hint{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:#b39aa6}
+
+/* ===== SCROLL PROGRESS & HEADER ===== */
+#scrollProgress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--pink),var(--pink-deep));z-index:10000;border-radius:0 4px 4px 0;transition:width .08s linear}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:900;padding:18px 0;background:transparent;transition:background .45s var(--ease), box-shadow .45s var(--ease), padding .45s var(--ease), backdrop-filter .45s}
+.site-header.scrolled{padding:8px 0;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 10px 34px rgba(17,17,17,.09)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-mark{width:42px;height:42px;flex-shrink:0;transition:transform .5s var(--ease-bounce)}
+.logo:hover .logo-mark{transform:rotate(-18deg) scale(1.08)}
+.logo-text{font-family:var(--font-h);font-weight:700;font-size:1.32rem;letter-spacing:.01em;line-height:1}
+.logo-text .crave{color:var(--black)}
+.logo-text .bite{color:var(--pink)}
+.nav{display:none}
+.nav ul{display:flex;align-items:center;gap:30px}
+.nav a{position:relative;font-size:.9rem;font-weight:500;color:var(--black);padding:4px 0;transition:color .3s}
+.nav a::after{content:'';position:absolute;left:0;bottom:-2px;height:2.5px;width:0;background:var(--pink);border-radius:99px;transition:width .38s var(--ease)}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.nav a:hover{color:var(--pink)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.cart-btn{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.7);border:1.5px solid rgba(17,17,17,.07);transition:background .3s, transform .35s var(--ease-bounce)}
+.cart-btn:hover{background:var(--pink-light);transform:translateY(-2px) scale(1.06)}
+.cart-count{position:absolute;top:-4px;right:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:var(--pink);color:#fff;font-size:.68rem;font-weight:600;line-height:21px;text-align:center}
+.header-actions .btn--dark{display:none}
+.hamburger{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;gap:5px;background:var(--black);flex-shrink:0}
+.hamburger span{display:block;width:19px;height:2.2px;border-radius:99px;background:#fff;transition:transform .4s var(--ease), opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7.2px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7.2px) rotate(-45deg)}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu{position:fixed;inset:0;z-index:950;background:var(--pink);transform:translateX(100%);transition:transform .65s var(--ease);display:flex;flex-direction:column;justify-content:center;padding:100px 32px 48px;overflow-y:auto}
+.mobile-menu.open{transform:translateX(0)}
+.mm-close{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:1.2rem;display:grid;place-items:center;transition:background .3s, transform .4s var(--ease-bounce)}
+.mm-close:hover{background:rgba(255,255,255,.4);transform:rotate(90deg)}
+.mobile-menu ul{display:flex;flex-direction:column;gap:4px;margin-bottom:34px}
+.mobile-menu a.mm-link{display:block;font-family:var(--font-h);font-weight:600;font-size:clamp(2rem,9vw,2.9rem);color:#fff;line-height:1.35;transition:color .3s}
+.mobile-menu a.mm-link:hover{color:var(--black)}
+.mm-foot{margin-top:26px;color:#fff;opacity:.85;font-size:.85rem;letter-spacing:.05em}
+
+/* ===== SECTION 1: HERO ===== */
+.offers-hero{position:relative;padding:160px 0 80px;background:radial-gradient(circle at 50% 30%, var(--off) 0%, var(--white) 45%, var(--pink-light) 100%);text-align:center;overflow:hidden}
+.offers-hero-inner{position:relative;z-index:3;max-width:760px;margin-inline:auto}
+.offers-hero .badge{display:inline-flex;align-items:center;gap:8px;background:var(--pink-light);color:var(--pink-deep);font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:9px 18px;border-radius:var(--r-pill);margin-bottom:22px}
+.offers-hero .badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--pink);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.5}}
+.offers-hero h1{font-size:clamp(2.8rem,7vw,4.8rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;margin-bottom:20px}
+.offers-hero h1 span{color:var(--pink)}
+.offers-hero p{font-size:clamp(.95rem,2vw,1.1rem);color:#5c5c5c;max-width:560px;margin-inline:auto}
+
+/* ===== SECTION 2: COUNTDOWN TICKER ===== */
+.ticker-section{background:var(--black);color:#fff;padding:24px 0;border-top:3px solid var(--pink);border-bottom:3px solid var(--pink);overflow:hidden}
+.ticker-track{display:flex;width:max-content;animation:marqueeScroll 24s linear infinite}
+.ticker-section:hover .ticker-track{animation-play-state:paused}
+.ticker-group{display:flex;align-items:center;gap:40px;padding-right:40px}
+.ticker-group span{font-family:var(--font-h);font-weight:600;font-size:clamp(1.2rem,3vw,1.8rem);letter-spacing:.05em;white-space:nowrap;color:#fff}
+.ticker-group span i{color:var(--pink);margin:0 15px;font-size:.8em;vertical-align:middle}
+@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== SECTION 3: FEATURED DEAL ===== */
+.featured-deal{position:relative;padding:80px 0;background:var(--white)}
+.fd-grid{display:grid;gap:40px;align-items:center}
+.fd-media{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 60px rgba(224,53,127,.2);aspect-ratio:1/1;background:var(--off)}
+.fd-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.fd-media:hover img{transform:scale(1.05)}
+.fd-floating-tag{position:absolute;top:24px;left:24px;background:var(--pink);color:#fff;font-family:var(--font-h);font-weight:700;font-size:1.2rem;padding:12px 24px;border-radius:var(--r-pill);box-shadow:0 10px 20px rgba(255,95,162,.4);animation:float 4s ease-in-out infinite;z-index:2}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fd-content{padding:20px 0}
+.fd-title{font-size:clamp(2.4rem,5vw,4rem);line-height:1.1;margin-bottom:16px}
+.fd-title span{color:var(--pink)}
+.fd-desc{font-size:1.05rem;color:#5f5f5f;margin-bottom:24px;max-width:480px}
+.fd-price{display:flex;align-items:baseline;gap:14px;margin-bottom:30px}
+.fd-price b{font-family:var(--font-h);font-size:3rem;font-weight:700;color:var(--pink)}
+.fd-price small{font-size:1.2rem;text-decoration:line-through;color:#a0a0a0}
+.fd-timer{display:flex;gap:12px;margin-bottom:30px}
+.fd-time-box{background:var(--off);border:1px solid rgba(17,17,17,.06);border-radius:var(--r-md);padding:12px 18px;text-align:center;min-width:70px}
+.fd-time-box b{display:block;font-family:var(--font-h);font-weight:700;font-size:1.6rem;color:var(--black);line-height:1}
+.fd-time-box small{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#9a9a9a}
+
+/* ===== SECTION 4: COMBO GRID ===== */
+.combo-grid-section{background:var(--off)}
+.combo-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.combo-card{position:relative;background:#fff;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-sm);border:1.5px solid rgba(17,17,17,.05);transition:transform .5s var(--ease), box-shadow .5s;display:flex;flex-direction:column}
+.combo-card:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(224,53,127,.15);border-color:var(--pink-light)}
+.combo-badge{position:absolute;top:16px;right:16px;background:var(--pink-deep);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:var(--r-pill);z-index:2}
+.combo-media{aspect-ratio:16/10;overflow:hidden;background:linear-gradient(140deg,var(--pink-light),var(--off))}
+.combo-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.combo-card:hover .combo-media img{transform:scale(1.08)}
+.combo-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.combo-body h3{font-size:1.25rem;font-weight:600;margin-bottom:8px}
+.combo-body p{font-size:.85rem;color:#7a7a7a;margin-bottom:20px;flex:1}
+.combo-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto}
+.combo-price{display:flex;flex-direction:column}
+.combo-price b{font-family:var(--font-h);font-size:1.6rem;color:var(--black);line-height:1}
+.combo-price small{font-size:.85rem;text-decoration:line-through;color:#a0a0a0}
+
+/* ===== SECTION 5: HAPPY HOUR ===== */
+.happy-hour{background:var(--black);color:#fff;position:relative}
+.hh-grid{display:grid;gap:40px;align-items:center}
+.hh-content{position:relative;z-index:2}
+.hh-title{font-size:clamp(2.4rem,5vw,4rem);line-height:1.1;margin-bottom:16px}
+.hh-title span{color:var(--pink-light)}
+.hh-sub{color:#b9b9b9;font-size:1.05rem;margin-bottom:30px;max-width:460px}
+.hh-clock-wrap{display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:24px 30px;display:inline-flex;backdrop-filter:blur(10px)}
+.hh-icon{font-size:2.5rem;color:var(--pink)}
+.hh-time{font-family:var(--font-h);font-size:2.2rem;font-weight:700;line-height:1}
+.hh-time small{display:block;font-family:var(--font-b);font-size:.8rem;color:#b9b9b9;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.hh-media{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1)}
+.hh-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.hh-glow{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(255,95,162,.4) 0%,transparent 60%);mix-blend-mode:overlay;pointer-events:none}
+
+/* ===== SECTION 6: PROMO CODES ===== */
+.promo-section{background:var(--white);position:relative}
+.promo-grid{display:grid;grid-template-columns:1fr;gap:20px;max-width:900px;margin-inline:auto}
+.promo-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--off);border:2px dashed var(--pink-light);border-radius:var(--r-lg);padding:24px;transition:background .3s, border-color .3s, transform .4s var(--ease)}
+.promo-card:hover{background:#fff;border-color:var(--pink);transform:translateY(-4px)}
+.promo-info h3{font-size:1.2rem;margin-bottom:4px}
+.promo-info p{font-size:.85rem;color:#7a7a7a}
+.promo-code{background:#fff;border:1px solid rgba(17,17,17,.08);padding:10px 20px;border-radius:var(--r-md);font-family:monospace;font-size:1.1rem;font-weight:700;color:var(--pink-deep);letter-spacing:.1em;position:relative;cursor:pointer;box-shadow:var(--sh-sm);transition:all .3s}
+.promo-code:hover{background:var(--pink-light);border-color:var(--pink)}
+.promo-code::after{content:'Copy';position:absolute;top:-8px;right:-8px;background:var(--black);color:#fff;font-size:.55rem;padding:2px 6px;border-radius:4px;letter-spacing:.05em;opacity:0;transition:opacity .3s}
+.promo-code:hover::after{opacity:1}
+
+/* ===== SECTION 7: LOYALTY PROGRAM ===== */
+.loyalty-section{background:var(--pink-light);color:var(--black);text-align:center}
+.loyalty-title{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:16px}
+.loyalty-title span{color:var(--pink-deep)}
+.loyalty-sub{font-size:1.05rem;color:#5f5f5f;margin-bottom:44px;max-width:560px;margin-inline:auto}
+.loyalty-steps{display:flex;flex-direction:column;gap:24px;max-width:800px;margin-inline:auto}
+.step-row{display:flex;align-items:center;gap:20px;background:#fff;padding:20px;border-radius:var(--r-lg);box-shadow:var(--sh-sm);text-align:left;transition:transform .4s var(--ease)}
+.step-row:hover{transform:translateX(10px)}
+.step-num{width:50px;height:50px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-family:var(--font-h);font-weight:700;font-size:1.2rem;flex-shrink:0}
+.step-text h4{font-size:1.1rem;margin-bottom:4px}
+.step-text p{font-size:.85rem;color:#7a7a7a}
+
+/* ===== SECTION 8: FAQ ===== */
+.offers-faq{background:var(--white)}
+.faq-list{max-width:780px;margin-inline:auto;display:grid;gap:12px}
+.faq-item{background:var(--off);border-radius:var(--r-md);border:1.5px solid rgba(17,17,17,.06);overflow:hidden;transition:all .3s}
+.faq-item[open]{border-color:var(--pink-light);background:#fff;box-shadow:0 14px 34px rgba(224,53,127,.08)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font-family:var(--font-h);font-weight:600;font-size:1rem;transition:color .3s}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--pink)}
+.faq-item summary i{color:var(--pink);transition:transform .4s var(--ease)}
+.faq-item[open] summary i{transform:rotate(180deg)}
+.faq-answer{padding:0 22px 22px;font-size:.9rem;color:#7a7a7a;line-height:1.7}
+
+/* ===== SECTION 9: FINAL CTA ===== */
+.offers-cta{position:relative;overflow:hidden;background:var(--pink);color:#fff;padding:92px 0;text-align:center}
+.offers-cta h2{font-size:clamp(2.2rem,6vw,3.8rem);margin-bottom:16px;position:relative;z-index:2}
+.offers-cta h2 span{color:var(--black)}
+.offers-cta p{font-size:1.1rem;opacity:.95;margin-bottom:32px;position:relative;z-index:2}
+.offers-cta .btn-group{display:flex;justify-content:center;gap:12px;position:relative;z-index:2}
+.cta-floaters{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.cta-floaters span{position:absolute;font-size:2rem;opacity:.15;animation:floatUp 8s ease-in-out infinite}
+@keyframes floatUp{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-40px) rotate(15deg)}}
+
+/* ===== FOOTER ===== */
+.site-footer{background:var(--black);color:#fff;padding:76px 0 0;position:relative;overflow:hidden}
+.footer-grid{display:grid;gap:40px;margin-bottom:56px}
+.footer-brand .logo-text .crave{color:#fff}
+.footer-brand p{color:#9a9a9a;font-size:.88rem;margin-top:18px;max-width:300px}
+.footer-social{display:flex;gap:10px;margin-top:22px}
+.footer-social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;font-size:.9rem;transition:background .3s, color .3s, transform .4s var(--ease-bounce)}
+.footer-social a:hover{background:var(--pink);color:#fff;transform:translateY(-6px) scale(1.1)}
+.footer-col h4{font-family:var(--font-h);font-size:1rem;font-weight:600;margin-bottom:18px;color:#fff}
+.footer-col ul{display:grid;gap:10px}
+.footer-col a,.footer-col li{font-size:.86rem;color:#9a9a9a;transition:color .3s;display:inline-block}
+.footer-col a:hover{color:var(--pink)}
+.footer-col .contact-li{display:flex;gap:10px;align-items:flex-start;color:#9a9a9a}
+.footer-col .contact-li i{color:var(--pink);margin-top:4px;font-size:.85rem}
+.footer-hours li{display:flex;justify-content:space-between;gap:16px;font-size:.86rem;color:#9a9a9a}
+.footer-hours li b{color:#fff;font-weight:500}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 0 28px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+.footer-bottom p{font-size:.78rem;color:#7d7d7d}
+.pay-icons{display:flex;gap:10px;color:#8f8f8f;font-size:1.3rem}
+.pay-icons i:hover{color:var(--pink)}
+.to-top{position:fixed;right:20px;bottom:22px;z-index:800;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 14px 34px rgba(17,17,17,.18);opacity:0;visibility:hidden;transform:translateY(16px) scale(.85);transition:all .45s var(--ease-bounce)}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.to-top:hover{transform:translateY(-5px) scale(1.08) rotate(12deg)}
+.to-top svg{width:30px;height:30px}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width:480px){
+  .container{padding-inline:26px}
+  .combo-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:768px){
+  .section{padding:104px 0}
+  .fd-grid{grid-template-columns:1fr 1fr;gap:60px}
+  .hh-grid{grid-template-columns:1fr 1fr}
+  .combo-grid{grid-template-columns:repeat(2,1fr)}
+  .loyalty-steps{flex-direction:row;text-align:center}
+  .step-row{flex-direction:column;justify-content:center}
+  .step-row:hover{transform:translateY(-10px)}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+  .footer-bottom{flex-direction:row;justify-content:space-between;text-align:left}
+  .header-actions .btn--dark{display:inline-flex}
+}
+@media (min-width:1024px){
+  .container{padding-inline:32px}
+  .nav{display:block}
+  .hamburger{display:none}
+  .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:44px}
+  .combo-grid{grid-template-columns:repeat(3,1fr)}
+  .cart-btn{width:50px;height:50px}
+}
+@media (max-width:767px){
+  .offers-hero{padding-top:130px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="donut-mark" viewBox="0 0 64 64">
+    <defs>
+      <mask id="cb-bite">
+        <rect width="64" height="64" fill="#fff"/>
+        <circle cx="60" cy="5" r="12" fill="#000"/>
+        <circle cx="49" cy="1" r="8" fill="#000"/>
+        <circle cx="65" cy="17" r="8" fill="#000"/>
+      </mask>
+    </defs>
+    <g mask="url(#cb-bite)">
+      <circle cx="32" cy="34" r="19" fill="none" stroke="#FF5FA2" stroke-width="18"/>
+      <path d="M18 22a20 20 0 0 1 12-7" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- Loader -->
+<div id="loader" role="status" aria-live="polite">
+  <svg class="loader-donut" aria-hidden="true"><use href="#donut-mark"/></svg>
+  <div class="loader-logo"><span class="crave">CRAVE</span><span class="bite">BITE</span></div>
+  <div class="loader-bar"><span id="loaderBar"></span></div>
+  <div class="loader-hint">Loading offers…</div>
+</div>
+
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<!-- Header -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="CRAVEBITE — home">
+      <svg class="logo-mark" aria-hidden="true"><use href="#donut-mark"/></svg>
+      <span class="logo-text"><span class="crave">CRAVE</span><span class="bite">BITE</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="offers.html" class="active">Offers</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" id="cartBtn" aria-label="Shopping cart, 0 items">
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+        <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+      </button>
+      <a href="menu.html" class="btn btn--dark btn--sm">Order Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="mm-close" id="mmClose" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <ul>
+    <li><a class="mm-link" href="index.html">Home</a></li>
+    <li><a class="mm-link" href="menu.html">Menu</a></li>
+    <li><a class="mm-link" href="about.html">About</a></li>
+    <li><a class="mm-link" href="offers.html">Offers</a></li>
+    <li><a class="mm-link" href="gallery.html">Gallery</a></li>
+    <li><a class="mm-link" href="contact.html">Contact</a></li>
+  </ul>
+  <a href="menu.html" class="btn btn--dark">Order Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  <p class="mm-foot">Open daily · 8:00 – 22:00</p>
+</div>
+
+<main>
+
+<!-- ===== SECTION 1: HERO ===== -->
+<section class="offers-hero">
+  <div class="container">
+    <div class="offers-hero-inner reveal">
+      <span class="badge">Limited Time Only</span>
+      <h1>Sweet Deals &amp;<br><span>Big Savings</span></h1>
+      <p>Grab a box, build a combo, or flash your student ID. Whatever your craving, there's an offer with your name on it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2: TICKER ===== -->
+<section class="ticker-section" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span>FREE DELIVERY OVER $25 <i class="fa-solid fa-star"></i></span>
+      <span>STUDENT DISCOUNT 15% OFF <i class="fa-solid fa-star"></i></span>
+      <span>HAPPY HOUR 2PM-4PM <i class="fa-solid fa-star"></i></span>
+      <span>BUY 6 DONUTS GET 2 FREE <i class="fa-solid fa-star"></i></span>
+    </div>
+    <div class="ticker-group">
+      <span>FREE DELIVERY OVER $25 <i class="fa-solid fa-star"></i></span>
+      <span>STUDENT DISCOUNT 15% OFF <i class="fa-solid fa-star"></i></span>
+      <span>HAPPY HOUR 2PM-4PM <i class="fa-solid fa-star"></i></span>
+      <span>BUY 6 DONUTS GET 2 FREE <i class="fa-solid fa-star"></i></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 3: FEATURED DEAL ===== -->
+<section class="featured-deal">
+  <div class="container">
+    <div class="fd-grid">
+      <div class="fd-media reveal-up">
+        <span class="fd-floating-tag">-30% OFF</span>
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Burger and Cookie Combo" />
+      </div>
+      <div class="fd-content reveal-right">
+        <span class="section-label">Deal of the Week</span>
+        <h2 class="fd-title">The Ultimate <br><span>Burger Combo</span></h2>
+        <p class="fd-desc">Signature smash burger, crispy golden fries, a warm Double Choc cookie, and a fountain drink. The full CRAVEBITE experience.</p>
+        <div class="fd-price">
+          <b>$13.90</b>
+          <small>$19.90</small>
+        </div>
+        <div class="fd-timer">
+          <div class="fd-time-box"><b>02</b><small>Days</small></div>
+          <div class="fd-time-box"><b>14</b><small>Hours</small></div>
+          <div class="fd-time-box"><b>38</b><small>Mins</small></div>
+          <div class="fd-time-box"><b>12</b><small>Secs</small></div>
+        </div>
+        <a href="menu.html" class="btn btn--pink">Grab This Deal <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4: COMBO GRID ===== -->
+<section class="section combo-grid-section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">More To Share</span>
+      <h2 class="section-title">Combo <span>Boxes</span></h2>
+      <p class="section-sub">Handpicked combos for every mood, sized for one or for the whole crew.</p>
+    </div>
+
+    <div class="combo-grid">
+      <article class="combo-card reveal-up" style="transition-delay: 0s;">
+        <span class="combo-badge">Save 20%</span>
+        <div class="combo-media"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" alt="Donut Box" /></div>
+        <div class="combo-body">
+          <h3>Dozen Donut Box</h3>
+          <p>12 hand-picked donuts. Perfect for the office, or a very good weekend.</p>
+          <div class="combo-foot">
+            <div class="combo-price"><b>$24.00</b><small>$32.00</small></div>
+            <a href="menu.html" class="btn btn--dark btn--sm">Add</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="combo-card reveal-up" style="transition-delay: 0.1s;">
+        <span class="combo-badge">Best Seller</span>
+        <div class="combo-media"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80" alt="Cookie Box" /></div>
+        <div class="combo-body">
+          <h3>Cookie Lovers Box</h3>
+          <p>8 warm cookies, including Double Choc, Red Velvet, and Strawberry.</p>
+          <div class="combo-foot">
+            <div class="combo-price"><b>$18.00</b><small>$24.00</small></div>
+            <a href="menu.html" class="btn btn--dark btn--sm">Add</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="combo-card reveal-up" style="transition-delay: 0.2s;">
+        <span class="combo-badge">Save 25%</span>
+        <div class="combo-media"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="Family Feast" /></div>
+        <div class="combo-body">
+          <h3>Family Feast</h3>
+          <p>4 burgers, 4 fries, 8 donuts, and a small cookie box. Feed the crew.</p>
+          <div class="combo-foot">
+            <div class="combo-price"><b>$48.00</b><small>$64.00</small></div>
+            <a href="menu.html" class="btn btn--dark btn--sm">Add</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 5: HAPPY HOUR ===== -->
+<section class="section happy-hour">
+  <div class="container">
+    <div class="hh-grid">
+      <div class="hh-content reveal-right">
+        <span class="section-label" style="background:rgba(255,255,255,.15);color:#fff">Daily 2PM – 4PM</span>
+        <h2 class="hh-title">The Afternoon <br><span>Slump Fix</span></h2>
+        <p class="hh-sub">When the clock hits 2, the prices drop. Grab any single donut or cookie for just $2, and any coffee for $1.50.</p>
+        <div class="hh-clock-wrap">
+          <i class="fa-regular fa-clock hh-icon"></i>
+          <div class="hh-time" id="happyHourTimer">02:00:00<small>Until Happy Hour Ends</small></div>
+        </div>
+      </div>
+      <div class="hh-media reveal-left">
+        <div class="hh-glow"></div>
+        <img src="https://images.unsplash.com/photo-1533910534207-90f31029a78e?auto=format&fit=crop&w=800&q=80" alt="Happy Hour Donuts" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 6: PROMO CODES ===== -->
+<section class="section promo-section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">Secret Codes</span>
+      <h2 class="section-title">Copy, Paste, <span>Save</span></h2>
+      <p class="section-sub">Use these codes at checkout. Tap to copy.</p>
+    </div>
+
+    <div class="promo-grid reveal-up">
+      <div class="promo-card">
+        <div class="promo-info">
+          <h3>15% Off Your First Order</h3>
+          <p>New customers only. Min spend $15.</p>
+        </div>
+        <div class="promo-code" onclick="navigator.clipboard.writeText('CRAVE15'); this.innerHTML='Copied!'; setTimeout(()=>this.innerHTML='CRAVE15', 2000);">CRAVE15</div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-info">
+          <h3>Free Delivery</h3>
+          <p>On any order over $25.</p>
+        </div>
+        <div class="promo-code" onclick="navigator.clipboard.writeText('FREESHIP'); this.innerHTML='Copied!'; setTimeout(()=>this.innerHTML='FREESHIP', 2000);">FREESHIP</div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-info">
+          <h3>Student Discount 15%</h3>
+          <p>Valid with a valid student ID.</p>
+        </div>
+        <div class="promo-code" onclick="navigator.clipboard.writeText('STUDENT15'); this.innerHTML='Copied!'; setTimeout(()=>this.innerHTML='STUDENT15', 2000);">STUDENT15</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 7: LOYALTY ===== -->
+<section class="section loyalty-section">
+  <div class="container">
+    <h2 class="loyalty-title">The <span>Sweet Club</span></h2>
+    <p class="loyalty-sub">Earn points every time you order, and unlock free treats, secret menu items, and birthday surprises.</p>
+
+    <div class="loyalty-steps">
+      <div class="step-row reveal-up" style="transition-delay: 0s;">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>Join Free</h4>
+          <p>Sign up in 10 seconds at the counter or online.</p>
+        </div>
+      </div>
+      <div class="step-row reveal-up" style="transition-delay: 0.1s;">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>Earn Points</h4>
+          <p>$1 spent = 10 points. Stack them up fast.</p>
+        </div>
+      </div>
+      <div class="step-row reveal-up" style="transition-delay: 0.2s;">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>Get Rewards</h4>
+          <p>Trade 500 points for a free donut or cookie.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div style="margin-top: 40px;">
+      <a href="contact.html" class="btn btn--dark reveal-up" style="transition-delay: 0.3s;">Join The Club <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 8: FAQ ===== -->
+<section class="section offers-faq">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="section-label">Fine Print</span>
+      <h2 class="section-title">Offer <span>Questions</span></h2>
+      <p class="section-sub">The things you need to know before you grab a deal.</p>
+    </div>
+
+    <div class="faq-list reveal-up">
+      <details class="faq-item" open>
+        <summary>Can I combine multiple offers?<i class="fa-solid fa-chevron-down"></i></summary>
+        <div class="faq-answer">No, offers cannot be stacked. Only one promo code or discount can be applied per order. The system will automatically apply the best available offer at checkout.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How long do the combo boxes last?<i class="fa-solid fa-chevron-down"></i></summary>
+        <div class="faq-answer">The combo boxes are a permanent menu item, but the current discounted pricing is only guaranteed for this month. After that, regular pricing applies.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Is the Happy Hour valid on delivery?<i class="fa-solid fa-chevron-down"></i></summary>
+        <div class="faq-answer">Happy Hour pricing is available for both dine-in and delivery, but only between 2:00 PM and 4:00 PM local time. Delivery orders must be placed within that window to qualify.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Do student discounts apply to all items?<i class="fa-solid fa-chevron-down"></i></summary>
+        <div class="faq-answer">The 15% student discount applies to all food and drink items, but excludes gift cards and already-discounted combo boxes.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 9: FINAL CTA ===== -->
+<section class="offers-cta">
+  <div class="cta-floaters" aria-hidden="true">
+    <span style="top:10%;left:10%;animation-delay:0s"><svg width="50" height="50"><use href="#donut-mark"/></svg></span>
+    <span style="top:70%;left:20%;animation-delay:1s"><svg width="40" height="40"><use href="#donut-mark"/></svg></span>
+    <span style="top:20%;left:80%;animation-delay:2s"><svg width="60" height="60"><use href="#donut-mark"/></svg></span>
+    <span style="top:80%;left:85%;animation-delay:.5s"><svg width="35" height="35"><use href="#donut-mark"/></svg></span>
+  </div>
+  <div class="container">
+    <h2 class="reveal">Hungry Yet? <span>Order Now.</span></h2>
+    <p class="reveal">The offers are live, the kitchen is hot, and the timer is running. Don't miss out.</p>
+    <div class="btn-group reveal">
+      <a href="menu.html" class="btn btn--dark">View Full Menu <i class="fa-solid fa-utensils"></i></a>
+      <a href="contact.html" class="btn btn--white">Find A Store <i class="fa-solid fa-location-dot"></i></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="CRAVEBITE home">
+          <svg class="logo-mark" aria-hidden="true"><use href="#donut-mark"/></svg>
+          <span class="logo-text"><span class="crave">CRAVE</span><span class="bite">BITE</span></span>
+        </a>
+        <p>Handcrafted donuts, cookies and burgers — baked fresh every morning since 2014. Bite into happiness.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li class="contact-li"><i class="fa-solid fa-location-dot"></i><span>128 Sugar Lane,<br />Sweet District, NY 10012</span></li>
+          <li class="contact-li"><i class="fa-solid fa-phone"></i><span>+1 (555) 018-2024</span></li>
+          <li class="contact-li"><i class="fa-solid fa-envelope"></i><span>hello@cravebite.com</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <ul class="footer-hours">
+          <li><span>Mon – Thu</span><b>08:00 – 21:00</b></li>
+          <li><span>Fri – Sat</span><b>08:00 – 23:00</b></li>
+          <li><span>Sunday</span><b>09:00 – 20:00</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2025</span> CRAVEBITE. All rights reserved. Made with 🍩 and love.</p>
+      <div class="pay-icons" aria-label="Accepted payment methods">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-amex"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+        <i class="fa-brands fa-cc-apple-pay"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#donut-mark"/></svg></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+/* ============================================================
+   CRAVEBITE OFFERS — GSAP Animations + Defensive JS
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var $  = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  var prefersReduced = false;
+  try { prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+  var hasGSAP = typeof window.gsap !== 'undefined';
+  var hasST = hasGSAP && typeof window.ScrollTrigger !== 'undefined';
+  if (hasST) gsap.registerPlugin(ScrollTrigger);
+
+  var storage = {
+    get: function(k, fb){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch(e){ return fb; } },
+    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  };
+
+  /* PRELOADER */
+  var loader = $('#loader');
+  var loaderBar = $('#loaderBar');
+  var loaderKilled = false;
+  if (loader) {
+    var prog = 0;
+    var tick = setInterval(function(){
+      prog = Math.min(prog + 12, 90);
+      if (loaderBar) loaderBar.style.width = prog + '%';
+    }, 120);
+    var finishLoader = function(){
+      if (loaderKilled) return;
+      loaderKilled = true;
+      clearInterval(tick);
+      if (loaderBar) loaderBar.style.width = '100%';
+      setTimeout(function(){ loader.classList.add('done'); }, 250);
+    };
+    window.addEventListener('load', function(){ setTimeout(finishLoader, 400); });
+    setTimeout(finishLoader, 2500);
+  }
+
+  /* CART & UI */
+  var cart = storage.get('cb_cart', []);
+  var cartBtn = $('#cartBtn');
+  var cartCountEl = $('#cartCount');
+  function updateCartUI(){
+    var q = 0; for (var i=0;i<cart.length;i++) q += cart[i].qty;
+    if (cartCountEl) cartCountEl.textContent = q;
+    if (cartBtn) cartBtn.setAttribute('aria-label', 'Shopping cart, ' + q + ' items');
+  }
+  updateCartUI();
+
+  var header = $('#siteHeader');
+  var progressEl = $('#scrollProgress');
+  var toTop = $('#toTop');
+
+  function onScrollUI(){
+    var s = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressEl) progressEl.style.width = (h > 0 ? (s/h)*100 : 0) + '%';
+    if (header) header.classList.toggle('scrolled', s > 60);
+    if (toTop) toTop.classList.toggle('show', s > 600);
+  }
+  window.addEventListener('scroll', onScrollUI, { passive: true });
+  onScrollUI();
+  if (toTop) toTop.addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
+
+  /* MOBILE MENU */
+  var hamburger = $('#hamburger');
+  var mobileMenu = $('#mobileMenu');
+  var mmClose = $('#mmClose');
+  function openMenu(){ if (!mobileMenu) return; mobileMenu.classList.add('open'); mobileMenu.setAttribute('aria-hidden','false'); if (hamburger) { hamburger.classList.add('active'); hamburger.setAttribute('aria-expanded','true'); } document.body.style.overflow = 'hidden'; }
+  function closeMenu(){ if (!mobileMenu) return; mobileMenu.classList.remove('open'); mobileMenu.setAttribute('aria-hidden','true'); if (hamburger) { hamburger.classList.remove('active'); hamburger.setAttribute('aria-expanded','false'); } document.body.style.overflow = ''; }
+  if (hamburger) hamburger.addEventListener('click', function(){ if (mobileMenu && mobileMenu.classList.contains('open')) closeMenu(); else openMenu(); });
+  if (mmClose) mmClose.addEventListener('click', closeMenu);
+  $$('.mm-link').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* ============================================================
+     SECTION ANIMATIONS (GSAP ScrollTrigger)
+     ============================================================ */
+  if (hasGSAP && hasST && !prefersReduced) {
+    
+    // Simple fade up
+    gsap.utils.toArray('.reveal-up').forEach(function(elem) {
+      gsap.from(elem, {
+        scrollTrigger: {
+          trigger: elem,
+          start: "top 85%",
+        },
+        y: 50,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out"
+      });
+    });
+
+    // Simple fade (no movement)
+    gsap.utils.toArray('.reveal').forEach(function(elem) {
+      gsap.from(elem, {
+        scrollTrigger: {
+          trigger: elem,
+          start: "top 85%",
+        },
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out"
+      });
+    });
+
+    // Slide in from right
+    gsap.utils.toArray('.reveal-right').forEach(function(elem) {
+      gsap.from(elem, {
+        scrollTrigger: {
+          trigger: elem,
+          start: "top 80%",
+        },
+        x: 60,
+        opacity: 0,
+        duration: 0.9,
+        ease: "power3.out"
+      });
+    });
+
+    // Slide in from left
+    gsap.utils.toArray('.reveal-left').forEach(function(elem) {
+      gsap.from(elem, {
+        scrollTrigger: {
+          trigger: elem,
+          start: "top 80%",
+        },
+        x: -60,
+        opacity: 0,
+        duration: 0.9,
+        ease: "power3.out"
+      });
+    });
+  }
+
+  /* ============================================================
+     HAPPY HOUR LIVE TIMER
+     ============================================================ */
+  var hhTimer = $('#happyHourTimer');
+  if (hhTimer) {
+    function updateTimer() {
+      var now = new Date();
+      var end = new Date();
+      end.setHours(16, 0, 0, 0); // 4 PM
+      
+      if (now.getHours() >= 16) {
+        // If past 4 PM, countdown to tomorrow 2 PM
+        end.setDate(end.getDate() + 1);
+        end.setHours(14, 0, 0, 0);
+      } else if (now.getHours() < 14) {
+        // If before 2 PM, countdown to today 2 PM
+        end.setHours(14, 0, 0, 0);
+      }
+
+      var diff = end - now;
+      if (diff > 0) {
+        var h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        var m = Math.floor((diff / 1000 / 60) % 60);
+        var s = Math.floor((diff / 1000) % 60);
+        
+        var timeStr = 
+          (h < 10 ? "0" + h : h) + ":" + 
+          (m < 10 ? "0" + m : m) + ":" + 
+          (s < 10 ? "0" + s : s);
+          
+        hhTimer.innerHTML = timeStr + '<small>Until Happy Hour Ends</small>';
+      }
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+  }
+
+  /* INIT */
+  var yr = $('#year');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+})();
+</script>
+</body>
+</html>
